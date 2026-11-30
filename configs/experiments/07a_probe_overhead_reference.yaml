@@ -1,0 +1,16 @@
+# Probe-overhead check, part A: ORIGINAL codec builds. Run 07b with the probe builds and
+# compare encode/decode energy and time (same frame, settings and repetitions). The
+# difference must be within the repetition noise for the probe results to be trusted.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+quality: {enabled: false}
+experiment:
+  id: probe_overhead_reference_v1
+  description: "Probe overhead check A: original TMC13/TMC2, longdress 1300, one operating point each, 10 repetitions."
+  codecs: [gpcc, vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: ctc}
+  operating_points:
+    gpcc: [lossygeom_raht_r04]
+    vpcc: [ai_r3]
+  repetitions: 10

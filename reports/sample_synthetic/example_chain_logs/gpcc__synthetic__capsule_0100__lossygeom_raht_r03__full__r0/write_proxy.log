@@ -1,0 +1,1 @@
+# CMD: /usr/local/bin/python3 -m ecopcc.pipeline.stages write --input /tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/decoded.ply --output /tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/proxy.ply --repeat 2

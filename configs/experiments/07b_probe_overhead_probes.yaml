@@ -1,0 +1,22 @@
+# Probe-overhead check, part B: PROBE builds (identical settings to 07a).
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+quality: {enabled: false}
+gpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc13-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc13/cfg
+  implementation: TMC13+probes
+vpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc2/cfg
+  implementation: TMC2+probes
+experiment:
+  id: probe_overhead_probes_v1
+  description: "Probe overhead check B: probe builds of TMC13/TMC2, same settings as 07a."
+  codecs: [gpcc, vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: ctc}
+  operating_points:
+    gpcc: [lossygeom_raht_r04]
+    vpcc: [ai_r3]
+  repetitions: 10

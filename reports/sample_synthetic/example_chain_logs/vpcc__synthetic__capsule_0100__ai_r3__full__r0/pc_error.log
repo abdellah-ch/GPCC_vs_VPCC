@@ -1,0 +1,8 @@
+# CMD: /tmp/sample2/bin/pc_error --fileA=/tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/input_0100.ply --fileB=/tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/decoded/dec_0100.ply --inputNorm=/tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/ref_normals.ply --resolution=1023 --color=1 --mseSpace=1 --nbThreads=1
+PCC quality measurement software, MOCK
+   mse1,PSNR (p2point): 63.27884254884797
+   mseF,PSNR (p2point): 63.27884254884797
+   mseF,PSNR (p2plane): 68.23583809629427
+   c[0],PSNRF         : 38.2103678453973
+   c[1],PSNRF         : 42.777086510796266
+   c[2],PSNRF         : 41.7477062172502

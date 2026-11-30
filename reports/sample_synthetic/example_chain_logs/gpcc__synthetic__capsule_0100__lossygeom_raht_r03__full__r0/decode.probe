@@ -1,0 +1,8 @@
+B dec.read_bitstream 2569581322402
+E dec.read_bitstream 2569581378198
+B dec.geometry 2569581389085
+E dec.geometry 2569592953599
+B dec.attribute 2569592977313
+E dec.attribute 2569615526350
+B dec.write_output 2569615549103
+E dec.write_output 2569616269207

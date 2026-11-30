@@ -1,0 +1,37 @@
+# Energy measurement
+# ----------------------------------------------------------------------------
+# Run `python -m ecopcc detect-energy` first: it lists the counters present on
+# THIS machine, their scope, readability, update period and a load sanity check.
+energy:
+  # auto     : powercap RAPL (Intel, and AMD Zen since Linux 5.11 - same 'intel-rapl'
+  #            sysfs name), then amd_energy hwmon if present
+  # powercap | hwmon | battery | none
+  # external_csv: keep a RAPL backend for the run and add an external meter
+  #            afterwards with `ecopcc attach-external` (whole-system energy)
+  backend: auto
+  require_energy: true               # refuse to run when no counter is readable (permissions reset at reboot)
+  powercap_root: /sys/class/powercap
+  hwmon_root: /sys/class/hwmon
+  power_supply_root: /sys/class/power_supply
+  vendor_override: null              # tests only
+  exclude_reliability: [unreliable]  # drops the AMD 'core' powercap zone (known to under-report)
+  include_battery: false             # also sample the battery gauge (only meaningful when unplugged)
+  primary_domain: null               # domain used in figures; null = first cpu package domain
+
+  sampling_interval_s: 0.02          # background sampler period (AMD/Intel RAPL updates every ~1 ms)
+  min_reliable_window_s: 0.2         # windows shorter than this are flagged 'below_resolution'
+  save_traces: true                  # keep the power trace of every chain (traces/*.npz)
+
+  idle_baseline_s: 60                # idle windows at campaign start and end
+  idle_every_n_chains: 20            # + a short idle window every N chains (drift monitoring)
+  idle_interleaved_s: 20
+
+  preflight:
+    governor: performance            # the slow sweep in the original work came from a non-performance state
+    require_ac: true                 # charger connected (false = battery mode, for whole-laptop battery energy)
+    max_busy_cores: 0.3              # background activity: busy cores measured over 1 s before each chain
+                                     # (the load average is only recorded: it stays ~1 after every long encode)
+    max_temp_c: 80
+    on_fail: wait                    # wait (re-check every wait_s, up to max_wait_s) | abort | warn
+    wait_s: 30
+    max_wait_s: 600

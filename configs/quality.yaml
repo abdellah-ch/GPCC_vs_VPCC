@@ -1,0 +1,17 @@
+# Quality evaluation
+# ----------------------------------------------------------------------------
+quality:
+  enabled: true
+  metrics: [d1, d2, color]       # d1 point-to-point, d2 point-to-plane, color (Y/U/V PSNR, BT.709)
+  k_normals: 12                  # neighbours for PCA normals when the reference has none (D2)
+  # Official MPEG metric software (mpeg-pcc-dmetric). Built by scripts/build_codecs.sh
+  # (--with-pcerror) and linked to external/bin/pc_error. When enabled, its values are
+  # used in the figures and ecopcc's own values are kept alongside for validation.
+  pc_error:
+    enabled: false
+    executable: ${ECOPCC_HOME}/external/bin/pc_error
+    mse_space: 1                 # 1 = ITU-R BT.709 (as listed by pc_error --help)
+    threads: 1
+    normals: estimated           # estimated = write PCA normals for --inputNorm ; none = no D2 from pc_error
+    extra_args: []
+    patterns: {}                 # override output regexes if your dmetric version prints differently

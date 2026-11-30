@@ -1,0 +1,8 @@
+B enc.read_input 2569291622337
+E enc.read_input 2569292384307
+B enc.geometry 2569292404701
+E enc.geometry 2569378255364
+B enc.attribute 2569378297698
+E enc.attribute 2569429396885
+B enc.write_bitstream 2569429432944
+E enc.write_bitstream 2569429555529

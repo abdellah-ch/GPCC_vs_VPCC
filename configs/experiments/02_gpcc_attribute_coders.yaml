@@ -1,0 +1,18 @@
+# The existing colour experiment (RAHT / RAHT without prediction / Lifting, lossless
+# geometry, CTC qp 51..22), now on several frames of two sequences. This is the
+# Fig. 20(a)-style comparison of Graziosi et al. (they used head_00039_vox12 and
+# ford_01_q1mm with TMC13 v7.0; here: 8i content with TMC13 v23).
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+experiment:
+  id: gpcc_attr_coders_v1
+  description: "G-PCC attribute coders on 3 frames x 2 sequences, lossless geometry."
+  codecs: [gpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: uniform, count: 3, include_ctc_frame: true}
+    - {dataset: 8iVFBv2, sequence: soldier, strategy: uniform, count: 3, include_ctc_frame: true}
+  operating_points:
+    gpcc: [raht_r01, raht_r02, raht_r03, raht_r04, raht_r05, raht_r06,
+           raht_nopred_r01, raht_nopred_r02, raht_nopred_r03, raht_nopred_r04, raht_nopred_r05, raht_nopred_r06,
+           lifting_r01, lifting_r02, lifting_r03, lifting_r04, lifting_r05, lifting_r06]
+  repetitions: 3

@@ -1,0 +1,41 @@
+# EcoPCC-Bench - main benchmark (= the MINIMUM VIABLE EXPERIMENT)
+# ----------------------------------------------------------------------------
+#   python -m ecopcc validate-env configs/benchmark.yaml
+#   python -m ecopcc run configs/benchmark.yaml
+# Other experiments: configs/experiments/*.yaml (same structure).
+include:
+  - datasets.yaml
+  - gpcc.yaml
+  - vpcc.yaml
+  - energy.yaml
+  - quality.yaml
+
+results_dir: ${ECOPCC_HOME}/results
+
+experiment:
+  id: mve_8i_intra_v1
+  description: >
+    G-PCC (TMC13, lossy geometry + lossy colour, RAHT, CTC r01-r06, plus lossless) vs
+    V-PCC (TMC2, all-intra, CTC r1-r5) on 3 frames of Longdress and 3 of Soldier,
+    5 repetitions, full pipeline energy (prep, encode, decode, evaluation).
+  codecs: [gpcc, vpcc]
+  frames:
+    # 3 frames spread uniformly over the frames present on disk, plus the CTC frame.
+    # Download at least 3 frames per sequence (see docs/datasets.md).
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: uniform, count: 3, include_ctc_frame: true}
+    - {dataset: 8iVFBv2, sequence: soldier, strategy: uniform, count: 3, include_ctc_frame: true}
+  operating_points:
+    gpcc: [lossygeom_raht_r01, lossygeom_raht_r02, lossygeom_raht_r03, lossygeom_raht_r04,
+           lossygeom_raht_r05, lossygeom_raht_r06, lossless]
+    vpcc: [ai_r1, ai_r2, ai_r3, ai_r4, ai_r5]
+  repetitions: 5
+  randomize_order: true
+  seed: 2627
+  warmup_chains_per_codec: 1
+  cooldown_s: 5
+  noop_repetitions: 5
+  measure_output_write_proxy: true
+  proxy_repeat: 3
+  keep_bitstreams: true
+  keep_decoded: false
+  process_timeout_s: 7200

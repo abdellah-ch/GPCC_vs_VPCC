@@ -1,0 +1,391 @@
+datasets:
+  synthetic:
+    description: SYNTHETIC capsule surfaces (tests only)
+    root: /tmp/sample2/data
+    attribute: rgb
+    geometry_bitdepth: 10
+    frame_rate: 30
+    codecs:
+    - gpcc
+    - vpcc
+    sequences:
+      capsule:
+        path_pattern: capsule/capsule_vox10_{frame:04d}.ply
+        frame_range:
+        - 100
+        - 101
+        ctc_frame: 100
+        gpcc_cfg_name: capsule_vox10_0100
+        vpcc_sequence_cfg: sequence/capsule_vox10.cfg
+        geometry_peak: 1023
+      capsule_dense:
+        path_pattern: capsule_dense/capsule_dense_vox10_{frame:04d}.ply
+        frame_range:
+        - 100
+        - 101
+        ctc_frame: 100
+        gpcc_cfg_name: capsule_dense_vox10_0100
+        vpcc_sequence_cfg: sequence/capsule_dense_vox10.cfg
+        geometry_peak: 1023
+gpcc:
+  name: G-PCC
+  implementation: TMC13
+  version: release-v23.0-rc2
+  source_dir: /tmp/sample2/mpeg-pcc-tmc13
+  executable: '{source_dir}/build/tmc3/tmc3'
+  cfg_root: '{source_dir}/cfg'
+  differential:
+    enabled: true
+    geometry_only_encoder_args:
+    - --disableAttributeCoding=1
+  log_patterns:
+    encode:
+      geometry_bytes: positions bitstream size (\d+) B
+      attribute_bytes: (?:colors|reflectances) bitstream size (\d+) B
+      geometry_time_s: 'positions processing time \(user\): ([\d.]+) s'
+      attribute_time_s: '(?:colors|reflectances) processing time \(user\): ([\d.]+)
+        s'
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_s: 'Processing time \(user\): ([\d.]+) s'
+    decode:
+      geometry_time_s: 'positions processing time \(user\): ([\d.]+) s'
+      attribute_time_s: '(?:colors|reflectances) processing time \(user\): ([\d.]+)
+        s'
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_s: 'Processing time \(user\): ([\d.]+) s'
+  operating_points:
+    lossygeom_raht_r01:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 1
+    lossygeom_raht_r02:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 2
+    lossygeom_raht_r03:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 3
+    lossygeom_raht_r04:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 4
+    lossygeom_raht_r05:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 5
+    lossygeom_raht_r06:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 6
+    raht_r01:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 1
+      qp: 51
+    raht_r02:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 2
+      qp: 46
+    raht_r03:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 3
+      qp: 40
+    raht_r04:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 4
+      qp: 34
+    raht_r05:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 5
+      qp: 28
+    raht_r06:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 6
+      qp: 22
+    raht_nopred_r01:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 1
+      qp: 51
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r02:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 2
+      qp: 46
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r03:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 3
+      qp: 40
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r04:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 4
+      qp: 34
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r05:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 5
+      qp: 28
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r06:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 6
+      qp: 22
+      extra_args:
+      - --rahtPredictionEnabled=0
+    lifting_r01:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 1
+      qp: 51
+    lifting_r02:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 2
+      qp: 46
+    lifting_r03:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 3
+      qp: 40
+    lifting_r04:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 4
+      qp: 34
+    lifting_r05:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 5
+      qp: 28
+    lifting_r06:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 6
+      qp: 22
+    lossless:
+      cfg: octree-predlift/lossless-geom-lossless-attrs/{gpcc_cfg_name}
+      kind: lossless
+      family: lossless
+vpcc:
+  name: V-PCC
+  implementation: TMC2
+  version: release-v25.0
+  source_dir: /tmp/sample2/mpeg-pcc-tmc2
+  encoder: '{source_dir}/bin/PccAppEncoder'
+  decoder: '{source_dir}/bin/PccAppDecoder'
+  cfg_root: '{source_dir}/cfg'
+  common_cfg: common/ctc-common.cfg
+  threads: 1
+  encoder_extra_args: []
+  decoder_extra_args:
+  - --inverseColorSpaceConversionConfig={cfg_root}/hdrconvert/yuv420torgb444.cfg
+  differential:
+    enabled: true
+    geometry_only_encoder_args:
+    - --noAttributes=1
+  log_patterns:
+    encode:
+      processing_time_s: Processing time\s*[=:]\s*([\d.]+)\s*s
+    decode:
+      processing_time_s: Processing time\s*[=:]\s*([\d.]+)\s*s
+  operating_points:
+    ai_r1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r1.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 1
+    ai_r2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r2.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 2
+    ai_r3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 3
+    ai_r4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r4.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 4
+    ai_r5:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r5.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 5
+    ra32_r1:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r1.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 1
+    ra32_r2:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r2.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 2
+    ra32_r3:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 3
+    ra32_r4:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r4.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 4
+    ra32_r5:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r5.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 5
+    lossless:
+      enabled: false
+      condition: condition/REPLACE-with-lossless-condition.cfg
+      rate: null
+      frame_count: 1
+      kind: lossless
+      family: lossless
+energy:
+  backend: auto
+  powercap_root: /tmp/sample2/powercap
+  hwmon_root: /sys/class/hwmon
+  power_supply_root: /sys/class/power_supply
+  vendor_override: amd
+  exclude_reliability:
+  - unreliable
+  include_battery: false
+  primary_domain: null
+  sampling_interval_s: 0.02
+  min_reliable_window_s: 0.1
+  save_traces: true
+  idle_baseline_s: 4
+  idle_every_n_chains: 15
+  idle_interleaved_s: 2
+  preflight:
+    on_fail: warn
+quality:
+  enabled: true
+  metrics:
+  - d1
+  - d2
+  - color
+  k_normals: 12
+  pc_error:
+    enabled: true
+    executable: /tmp/sample2/bin/pc_error
+    mse_space: 1
+    threads: 1
+    normals: estimated
+    extra_args: []
+    patterns: {}
+experiment:
+  id: sample_synthetic
+  synthetic: true
+  description: Self-test of the framework on SYNTHETIC data with MOCK codecs and a
+    SIMULATED energy counter.
+  codecs:
+  - gpcc
+  - vpcc
+  repetitions: 3
+  randomize_order: true
+  seed: 2627
+  warmup_chains_per_codec: 1
+  cooldown_s: 0.2
+  noop_repetitions: 3
+  measure_output_write_proxy: true
+  proxy_repeat: 2
+  frames:
+  - dataset: synthetic
+    sequence: capsule
+    strategy: uniform
+    count: 2
+  - dataset: synthetic
+    sequence: capsule_dense
+    strategy: uniform
+    count: 2
+  operating_points:
+    gpcc:
+    - lossygeom_raht_r01
+    - lossygeom_raht_r02
+    - lossygeom_raht_r03
+    - lossygeom_raht_r04
+    - lossygeom_raht_r05
+    - lossygeom_raht_r06
+    - lossless
+    vpcc:
+    - ai_r1
+    - ai_r2
+    - ai_r3
+    - ai_r4
+    - ai_r5
+results_dir: /tmp/sample2/results
+_sources:
+- /tmp/sample2/selftest.yaml

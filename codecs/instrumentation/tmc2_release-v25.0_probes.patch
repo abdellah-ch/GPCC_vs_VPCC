@@ -1,0 +1,387 @@
+diff --git a/source/app/PccAppDecoder/PccAppDecoder.cpp b/source/app/PccAppDecoder/PccAppDecoder.cpp
+index e3288962..42a2bb88 100644
+--- a/source/app/PccAppDecoder/PccAppDecoder.cpp
++++ b/source/app/PccAppDecoder/PccAppDecoder.cpp
+@@ -34,6 +34,7 @@
+ #define _CRT_SECURE_NO_WARNINGS
+ #endif
+ #include "PCCCommon.h"
++#include "ecopcc_probe.h"
+ #include "PCCChrono.h"
+ #include "PCCMemory.h"
+ #include "PCCDecoder.h"
+@@ -287,7 +288,10 @@ int decompressVideo( PCCDecoderParameters&       decoderParams,
+   bitstream.setLogger( logger );
+   bitstream.setTrace( true );
+ #endif
+-  if ( !bitstream.initialize( decoderParams.compressedStreamPath_ ) ) { return -1; }
++  ECOPCC_BEGIN( "dec.read_bitstream" );
++  bool ecopccReadOk = bitstream.initialize( decoderParams.compressedStreamPath_ );
++  ECOPCC_END( "dec.read_bitstream" );
++  if ( !ecopccReadOk ) { return -1; }
+   bitstream.computeMD5();
+   bitstreamStat.setHeader( bitstream.size() );
+   size_t         frameNumber = decoderParams.startFrameNumber_;
+@@ -314,7 +318,10 @@ int decompressVideo( PCCDecoderParameters&       decoderParams,
+ #ifdef BITSTREAM_TRACE
+     bitstreamReader.setLogger( logger );
+ #endif
+-    if ( bitstreamReader.decode( ssvu, context ) == 0 ) { return 0; }
++    ECOPCC_BEGIN( "dec.parse_bitstream" );
++    auto ecopccParsed = bitstreamReader.decode( ssvu, context );
++    ECOPCC_END( "dec.parse_bitstream" );
++    if ( ecopccParsed == 0 ) { return 0; }
+ #if 1
+     if ( context.checkProfile() != 0 ) {
+       printf( "Profile not correct... \n" );
+@@ -348,7 +355,9 @@ int decompressVideo( PCCDecoderParameters&       decoderParams,
+             return -1;
+           }
+         }
++        ECOPCC_BEGIN( "dec.in_decoder_metrics" );
+         metrics.compute( sources, reconstructs, normals );
++        ECOPCC_END( "dec.in_decoder_metrics" );
+         sources.clear();
+         normals.clear();
+       }
+@@ -361,7 +370,9 @@ int decompressVideo( PCCDecoderParameters&       decoderParams,
+ #endif
+ 
+       if ( !decoderParams.reconstructedDataPath_.empty() ) {
++        ECOPCC_BEGIN( "dec.write_output" );
+         reconstructs.write( decoderParams.reconstructedDataPath_, frameNumber, decoderParams.nbThread_ );
++        ECOPCC_END( "dec.write_output" );
+       } else {
+         frameNumber += reconstructs.getFrameCount();
+       }
+diff --git a/source/app/PccAppEncoder/PccAppEncoder.cpp b/source/app/PccAppEncoder/PccAppEncoder.cpp
+index a3a58a55..e8114dce 100644
+--- a/source/app/PccAppEncoder/PccAppEncoder.cpp
++++ b/source/app/PccAppEncoder/PccAppEncoder.cpp
+@@ -34,6 +34,7 @@
+ #define _CRT_SECURE_NO_WARNINGS
+ #endif
+ #include "PCCCommon.h"
++#include "ecopcc_probe.h"
+ #include "PCCChrono.h"
+ #include "PCCMemory.h"
+ #include "PCCEncoder.h"
+@@ -1045,10 +1046,11 @@ int compressVideo( const PCCEncoderParameters& encoderParams,
+     PCCGroupOfFrames sources;
+     PCCGroupOfFrames reconstructs;
+     clock.start();
+-    if ( !sources.load( encoderParams.uncompressedDataPath_, startFrameNumber, endFrameNumber,
+-                        encoderParams.colorTransform_, false, encoderParams.nbThread_ ) ) {
+-      return -1;
+-    }
++    ECOPCC_BEGIN( "enc.read_input" );
++    bool ecopccLoadOk = sources.load( encoderParams.uncompressedDataPath_, startFrameNumber, endFrameNumber,
++                                      encoderParams.colorTransform_, false, encoderParams.nbThread_ );
++    ECOPCC_END( "enc.read_input" );
++    if ( !ecopccLoadOk ) { return -1; }
+     if ( sources.getFrameCount() < endFrameNumber - startFrameNumber ) {
+       endFrameNumber  = startFrameNumber + sources.getFrameCount();
+       endFrameNumber0 = endFrameNumber;
+@@ -1060,7 +1062,9 @@ int compressVideo( const PCCEncoderParameters& encoderParams,
+ #ifdef BITSTREAM_TRACE
+     bitstreamWriter.setLogger( logger );
+ #endif
++    ECOPCC_BEGIN( "enc.bitstream_assembly" );
+     ret |= bitstreamWriter.encode( context, ssvu );
++    ECOPCC_END( "enc.bitstream_assembly" );
+     clock.stop();
+     PCCGroupOfFrames normals;
+     if ( metricsParams.computeMetrics_ ) {
+@@ -1071,7 +1075,10 @@ int compressVideo( const PCCEncoderParameters& encoderParams,
+           bRunMetric = false;
+         }
+       }
+-      if ( bRunMetric ) { metrics.compute( sources, reconstructs, normals ); }
++      if ( bRunMetric ) {
++        ECOPCC_STAGE( "enc.in_encoder_metrics" );
++        metrics.compute( sources, reconstructs, normals );
++      }
+     }
+     if ( metricsParams.computeChecksum_ ) {
+       if ( encoderParams.rawPointsPatch_ && encoderParams.reconstructRawType_ != 0 ) {
+@@ -1082,7 +1089,9 @@ int compressVideo( const PCCEncoderParameters& encoderParams,
+     }
+     if ( ret != 0 ) { return ret; }
+     if ( !encoderParams.reconstructedDataPath_.empty() ) {
++      ECOPCC_BEGIN( "enc.write_recon" );
+       reconstructs.write( encoderParams.reconstructedDataPath_, reconstructedFrameNumber );
++      ECOPCC_END( "enc.write_recon" );
+     }
+     normals.clear();
+     sources.clear();
+@@ -1099,9 +1108,11 @@ int compressVideo( const PCCEncoderParameters& encoderParams,
+ 
+   bitstreamStat.setHeader( bitstream.size() );
+   PCCBitstreamWriter bitstreamWriter;
++  ECOPCC_BEGIN( "enc.write_bitstream" );
+   size_t headerSize = bitstreamWriter.write( ssvu, bitstream, encoderParams.forcedSsvhUnitSizePrecisionBytes_ );
+   bitstreamStat.incrHeader( headerSize );
+   bitstream.write( encoderParams.compressedStreamPath_ );
++  ECOPCC_END( "enc.write_bitstream" );
+   bitstreamStat.trace();
+   std::cout << "Total bitstream size " << bitstream.size() << " B" << std::endl;
+   bitstream.computeMD5();
+diff --git a/source/lib/PccLibCommon/include/ecopcc_probe.h b/source/lib/PccLibCommon/include/ecopcc_probe.h
+new file mode 100644
+index 00000000..702d00a6
+--- /dev/null
++++ b/source/lib/PccLibCommon/include/ecopcc_probe.h
+@@ -0,0 +1,72 @@
++/*
++ * ecopcc_probe.h - stage markers for energy profiling of TMC13 / TMC2.
++ *
++ * Header-only C++11. Writes "B <name> <ns>" / "E <name> <ns>" lines
++ * (CLOCK_MONOTONIC) to the file named by the environment variable
++ * ECOPCC_PROBE_FILE. If the variable is unset, every probe is a no-op.
++ *
++ * Usage inside the codec:
++ *     #include "ecopcc_probe.h"
++ *     {
++ *       ECOPCC_STAGE("enc.geometry");     // RAII: B at construction, E at scope exit
++ *       ... geometry coding ...
++ *     }
++ *
++ * The energy is NOT read inside the codec: the EcoPCC-Bench orchestrator
++ * samples the energy counter continuously and integrates it between the
++ * markers. This keeps the patch minimal and identical for both codecs.
++ *
++ * Thread safety: markers are written under a mutex. Stage names must not
++ * contain spaces. Nested stages are allowed (inner time is also counted in
++ * the outer stage; the analysis reports the nesting depth).
++ */
++#ifndef ECOPCC_PROBE_H
++#define ECOPCC_PROBE_H
++
++#include <cstdio>
++#include <cstdlib>
++#include <ctime>
++#include <mutex>
++
++namespace ecopcc {
++
++inline std::FILE* probe_file() {
++  static std::FILE* f = [] () -> std::FILE* {
++    const char* p = std::getenv("ECOPCC_PROBE_FILE");
++    if (!p || !*p) return nullptr;
++    std::FILE* fh = std::fopen(p, "a");
++    if (fh) std::setvbuf(fh, nullptr, _IOLBF, 0);
++    return fh;
++  }();
++  return f;
++}
++
++inline void probe_mark(char kind, const char* name) {
++  std::FILE* f = probe_file();
++  if (!f) return;
++  static std::mutex m;
++  timespec ts;
++  clock_gettime(CLOCK_MONOTONIC, &ts);
++  long long ns = (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
++  std::lock_guard<std::mutex> lock(m);
++  std::fprintf(f, "%c %s %lld\n", kind, name, ns);
++  std::fflush(f);
++}
++
++struct StageScope {
++  const char* name;
++  explicit StageScope(const char* n) : name(n) { probe_mark('B', name); }
++  ~StageScope() { probe_mark('E', name); }
++  StageScope(const StageScope&) = delete;
++  StageScope& operator=(const StageScope&) = delete;
++};
++
++}  // namespace ecopcc
++
++#define ECOPCC_CAT2(a, b) a##b
++#define ECOPCC_CAT(a, b) ECOPCC_CAT2(a, b)
++#define ECOPCC_STAGE(name) ::ecopcc::StageScope ECOPCC_CAT(_ecopcc_stage_, __LINE__)(name)
++#define ECOPCC_BEGIN(name) ::ecopcc::probe_mark('B', name)
++#define ECOPCC_END(name) ::ecopcc::probe_mark('E', name)
++
++#endif  // ECOPCC_PROBE_H
+diff --git a/source/lib/PccLibDecoder/source/PCCDecoder.cpp b/source/lib/PccLibDecoder/source/PCCDecoder.cpp
+index 8ca45805..7f3e1094 100644
+--- a/source/lib/PccLibDecoder/source/PCCDecoder.cpp
++++ b/source/lib/PccLibDecoder/source/PCCDecoder.cpp
+@@ -31,6 +31,7 @@
+  * THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ #include "PCCCommon.h"
++#include "ecopcc_probe.h"
+ #include "PCCHighLevelSyntax.h"
+ #include "PCCBitstream.h"
+ #include "PCCVideoBitstream.h"
+@@ -297,6 +298,7 @@ int PCCDecoder::decode( PCCContext& context, PCCGroupOfFrames& reconstructs, int
+       }
+     }
+   }
++  ECOPCC_BEGIN( "dec.reconstruction" );
+   printf( "generate point cloud of %zu frames \n", frameCount );
+   fflush( stdout );
+   for ( size_t frameIdx = 0; frameIdx < frameCount; frameIdx++ ) {
+@@ -483,6 +485,7 @@ int PCCDecoder::decode( PCCContext& context, PCCGroupOfFrames& reconstructs, int
+     for ( auto& c : checksum ) { TRACE_RECFRAME( "%02x", c ); }
+     TRACE_RECFRAME( "\n" );
+   }
++  ECOPCC_END( "dec.reconstruction" );
+   return 0;
+ }
+ 
+diff --git a/source/lib/PccLibDecoder/source/PCCVideoDecoder.cpp b/source/lib/PccLibDecoder/source/PCCVideoDecoder.cpp
+index e3822aa3..ec5b4bbc 100644
+--- a/source/lib/PccLibDecoder/source/PCCVideoDecoder.cpp
++++ b/source/lib/PccLibDecoder/source/PCCVideoDecoder.cpp
+@@ -31,6 +31,7 @@
+  * THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ #include "PCCCommon.h"
++#include "ecopcc_probe.h"
+ #include "PCCVideo.h"
+ 
+ #include "PCCVideoDecoder.h"
+@@ -71,6 +72,10 @@ bool PCCVideoDecoder::decompress( PCCVideo<T, 3>&    video,
+                                   const std::string& inverseColorSpaceConversionConfig,
+                                   const std::string& colorSpaceConversionPath,
+                                   const size_t       upsamplingFilter ) {
++  const char* ecopccStage = bitstream.type() == VIDEO_OCCUPANCY      ? "dec.video_occupancy"
++                            : bitstream.type() <= VIDEO_GEOMETRY_RAW ? "dec.video_geometry"
++                                                                     : "dec.video_attribute";
++  ECOPCC_STAGE( ecopccStage );
+   const std::string type        = bitstream.getExtension();
+   const std::string fileName    = path + type;
+   const std::string binFileName = fileName + ".bin";
+diff --git a/source/lib/PccLibEncoder/source/PCCEncoder.cpp b/source/lib/PccLibEncoder/source/PCCEncoder.cpp
+index b0bff6ed..28d6b725 100644
+--- a/source/lib/PccLibEncoder/source/PCCEncoder.cpp
++++ b/source/lib/PccLibEncoder/source/PCCEncoder.cpp
+@@ -31,6 +31,7 @@
+  * THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ #include "PCCCommon.h"
++#include "ecopcc_probe.h"
+ #include "PCCHighLevelSyntax.h"
+ #include "PCCBitstream.h"
+ #include "PCCContext.h"
+@@ -100,13 +101,16 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+   }
+ 
+   // Segmentation
++  ECOPCC_BEGIN( "enc.patch_generation" );
+   generateSegments( sources, context );
++  ECOPCC_END( "enc.patch_generation" );
+ 
+   printf("pointLocalReconstruction = %d / %zu \n", params_.pointLocalReconstruction_, pointLocalReconstructionOriginal );
+   // Init context and tiles
+   params_.initializeContext( context );
+ 
+   // Segment Placement
++  ECOPCC_BEGIN( "enc.packing" );
+   placeSegments( sources, context );
+ 
+   // updatePartitionInformation
+@@ -114,6 +118,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+     placeTiles( context, params_.minimumImageWidth_, params_.minimumImageHeight_ );
+   }
+   if ( params_.tileSegmentationType_ > 0 ) { replaceFrameContext( context ); }
++  ECOPCC_END( "enc.packing" );
+ 
+   PCCVideoEncoder videoEncoder;
+   videoEncoder.setLogger( *logger_ );
+@@ -130,6 +135,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+   }
+ 
+   // GENERATE OCCUPANCY MAP
++  ECOPCC_BEGIN( "enc.occupancy_map" );
+   generateOccupancyMap( context, true );
+ 
+   // ENCODE OCCUPANCY MAP
+@@ -137,6 +143,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+   TRACE_PICTURE( "MapIdx = 0, AuxiliaryVideoFlag = 0\n" );
+   auto& videoBitstream = context.createVideoBitstream( VIDEO_OCCUPANCY );
+   generateOccupancyMapVideo( sources, context );
++  ECOPCC_END( "enc.occupancy_map" );
+   auto& videoOccupancyMap = context.getVideoOccupancyMap();
+   videoEncoder.compress( videoOccupancyMap,                         // video
+                          path.str(),                                // path
+@@ -169,7 +176,9 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+   }
+ 
+   // Generate GEOMETRY IMAGE & dilation
++  ECOPCC_BEGIN( "enc.geometry_image" );
+   generateGeometryVideo( sources, context );
++  ECOPCC_END( "enc.geometry_image" );
+ 
+   // ENCODE GEOMETRY IMAGE
+   TRACE_PICTURE( "Geometry\n" );
+@@ -311,6 +320,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+   fflush( stdout );
+ 
+   // RECONSTRUCT POINT CLOUD GEOMETRY
++  ECOPCC_BEGIN( "enc.geometry_reconstruction" );
+   GeneratePointCloudParameters gpcParams;
+   setGeneratePointCloudParameters( gpcParams, context );
+   context.allocOneLayerData();
+@@ -333,9 +343,11 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+     }
+   }
+ 
++  ECOPCC_END( "enc.geometry_reconstruction" );
+   auto& ai = sps.getAttributeInformation( atlasIndex );
+   if ( ai.getAttributeCount() > 0 ) {
+     std::cout << "Attribute Coding starts" << std::endl;
++    ECOPCC_BEGIN( "enc.attribute_image" );
+     const size_t mapCount = params_.mapCountMinus1_ + 1;
+     // GENERATE ATTRIBUTE
+     generateAttributeVideo( sources, reconstructs, context, params_ );
+@@ -422,6 +434,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+       }
+ #endif
+     }
++    ECOPCC_END( "enc.attribute_image" );
+     // ENCODE ATTRIBUTE IMAGE
+     TRACE_PICTURE( "Attribute\n" );
+     std::cout << "attribute video " << std::endl;
+@@ -553,6 +566,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+     }
+   }  // attribute
+ 
++  ECOPCC_BEGIN( "enc.postprocess" );
+   if ( params_.flagGeometrySmoothing_ ) {
+     if ( params_.pbfEnableFlag_ ) {
+       gpcParams.pbfEnableFlag_    = true;
+@@ -717,6 +731,7 @@ int PCCEncoder::encode( const PCCGroupOfFrames& sources, PCCContext& context, PC
+     for ( auto& c : checksum ) { TRACE_RECFRAME( "%02x", c ); }
+     TRACE_RECFRAME( "\n" );
+   }  // frame
++  ECOPCC_END( "enc.postprocess" );
+   if ( !params_.keepIntermediateFiles_ && ( params_.use3dmc_ || params_.usePccRDO_ ) ) {
+     remove3DMotionEstimationFiles( path.str() );
+   }
+diff --git a/source/lib/PccLibEncoder/source/PCCVideoEncoder.cpp b/source/lib/PccLibEncoder/source/PCCVideoEncoder.cpp
+index 3c77fa5e..a07101d5 100644
+--- a/source/lib/PccLibEncoder/source/PCCVideoEncoder.cpp
++++ b/source/lib/PccLibEncoder/source/PCCVideoEncoder.cpp
+@@ -31,6 +31,7 @@
+  * THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ #include "PCCVideoEncoder.h"
++#include "ecopcc_probe.h"
+ 
+ #include "PCCVideoBitstream.h"
+ #include "PCCVideo.h"
+@@ -304,6 +305,10 @@ bool PCCVideoEncoder::compress( PCCVideo<T, 3>&    video,
+                                 const size_t       downsamplingFilter,
+                                 const size_t       upsamplingFilter,
+                                 const bool         patchColorSubsampling ) {
++  const char* ecopccStage = bitstream.type() == VIDEO_OCCUPANCY      ? "enc.video_occupancy"
++                            : bitstream.type() <= VIDEO_GEOMETRY_RAW ? "enc.video_geometry"
++                                                                     : "enc.video_attribute";
++  ECOPCC_STAGE( ecopccStage );
+   auto& frames = video.getFrames();
+   if ( frames.empty() || frames[0].getChannelCount() != 3 ) { return false; }
+   const size_t      width                = frames[0].getWidth();

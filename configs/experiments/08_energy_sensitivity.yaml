@@ -1,0 +1,369 @@
+# Sensitivity study: change ONE codec parameter at a time around a middle CTC point and measure
+# energy per internal stage (probe builds), time, rate and quality. Goal: find which parameter
+# controls the energy. Base points: G-PCC r04 (octree + RAHT), V-PCC r3 (all-intra).
+# Each operating point carries `sweeps: {parameter: value}`; the base point belongs to every sweep.
+# Run:      scripts/run_benchmark.sh configs/experiments/08_energy_sensitivity.yaml
+# Results:  results/energy_sensitivity_v1/  (report.md, tables/sensitivity*.csv, figures/sensitivity_*.png)
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+gpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc13-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc13/cfg
+  implementation: TMC13+probes
+  differential:
+    enabled: false
+  operating_points:
+    gsens_base:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:              # same values as CTC r04; written explicitly so the labels below are guaranteed
+        positionQuantizationScale: 0.75
+        qp: 34
+      sweeps:
+        positionQuantizationScale: 0.75
+        qp: 34
+        attributeTransform: RAHT
+    gsens_pqs_0p25:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        positionQuantizationScale: 0.25
+      sweeps:
+        positionQuantizationScale: 0.25
+    gsens_pqs_0p5:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        positionQuantizationScale: 0.5
+      sweeps:
+        positionQuantizationScale: 0.5
+    gsens_pqs_0p875:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        positionQuantizationScale: 0.875
+      sweeps:
+        positionQuantizationScale: 0.875
+    gsens_pqs_0p9375:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        positionQuantizationScale: 0.9375
+      sweeps:
+        positionQuantizationScale: 0.9375
+    gsens_qp_22:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        qp: 22
+      sweeps:
+        qp: 22
+    gsens_qp_28:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        qp: 28
+      sweeps:
+        qp: 28
+    gsens_qp_40:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        qp: 40
+      sweeps:
+        qp: 40
+    gsens_qp_46:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      cfg_edits:
+        qp: 46
+      sweeps:
+        qp: 46
+    gsens_lifting:
+      cfg: octree-predlift/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gsens
+      sweeps:
+        attributeTransform: Lifting
+vpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc2/cfg
+  implementation: TMC2+probes
+  differential:
+    enabled: false
+  operating_points:
+    vsens_base:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args: []
+      sweeps:
+        geometryQP: 24
+        attributeQP: 32
+        occupancyPrecision: 4
+        mapCountMinus1: 1
+        minimumImageSize: 1280
+        iterationCountRefineSegmentation: 10
+        nnNormalEstimation: 16
+        nbThread: 1
+    vsens_gqp_16:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --geometryQP=16
+      sweeps:
+        geometryQP: 16
+    vsens_gqp_20:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --geometryQP=20
+      sweeps:
+        geometryQP: 20
+    vsens_gqp_28:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --geometryQP=28
+      sweeps:
+        geometryQP: 28
+    vsens_gqp_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --geometryQP=32
+      sweeps:
+        geometryQP: 32
+    vsens_aqp_22:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --attributeQP=22
+      sweeps:
+        attributeQP: 22
+    vsens_aqp_27:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --attributeQP=27
+      sweeps:
+        attributeQP: 27
+    vsens_aqp_37:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --attributeQP=37
+      sweeps:
+        attributeQP: 37
+    vsens_aqp_42:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --attributeQP=42
+      sweeps:
+        attributeQP: 42
+    vsens_occ_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --occupancyPrecision=2
+      sweeps:
+        occupancyPrecision: 2
+    vsens_occ_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --occupancyPrecision=8
+      sweeps:
+        occupancyPrecision: 8
+    vsens_map_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --mapCountMinus1=0
+      sweeps:
+        mapCountMinus1: 0
+    vsens_img_1024:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --minimumImageWidth=1024
+      - --minimumImageHeight=1024
+      sweeps:
+        minimumImageSize: 1024
+    vsens_img_1536:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --minimumImageWidth=1536
+      - --minimumImageHeight=1536
+      sweeps:
+        minimumImageSize: 1536
+    vsens_seg_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --iterationCountRefineSegmentation=1
+      sweeps:
+        iterationCountRefineSegmentation: 1
+    vsens_seg_5:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --iterationCountRefineSegmentation=5
+      sweeps:
+        iterationCountRefineSegmentation: 5
+    vsens_seg_20:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --iterationCountRefineSegmentation=20
+      sweeps:
+        iterationCountRefineSegmentation: 20
+    vsens_nn_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --nnNormalEstimation=8
+      sweeps:
+        nnNormalEstimation: 8
+    vsens_nn_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --nnNormalEstimation=32
+      sweeps:
+        nnNormalEstimation: 32
+    vsens_thr_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --nbThread=2
+      sweeps:
+        nbThread: 2
+    vsens_thr_4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vsens
+      extra_args:
+      - --nbThread=4
+      sweeps:
+        nbThread: 4
+experiment:
+  id: energy_sensitivity_v1
+  description: One-factor-at-a-time sensitivity of energy per stage to codec parameters (G-PCC around r04, V-PCC around r3).
+  codecs:
+  - gpcc
+  - vpcc
+  frames:
+  - dataset: 8iVFBv2
+    sequence: longdress
+    strategy: ctc
+  - dataset: 8iVFBv2
+    sequence: soldier
+    strategy: ctc
+  operating_points:
+    gpcc:
+    - gsens_base
+    - gsens_pqs_0p25
+    - gsens_pqs_0p5
+    - gsens_pqs_0p875
+    - gsens_pqs_0p9375
+    - gsens_qp_22
+    - gsens_qp_28
+    - gsens_qp_40
+    - gsens_qp_46
+    - gsens_lifting
+    vpcc:
+    - vsens_base
+    - vsens_gqp_16
+    - vsens_gqp_20
+    - vsens_gqp_28
+    - vsens_gqp_32
+    - vsens_aqp_22
+    - vsens_aqp_27
+    - vsens_aqp_37
+    - vsens_aqp_42
+    - vsens_occ_2
+    - vsens_occ_8
+    - vsens_map_0
+    - vsens_img_1024
+    - vsens_img_1536
+    - vsens_seg_1
+    - vsens_seg_5
+    - vsens_seg_20
+    - vsens_nn_8
+    - vsens_nn_32
+    - vsens_thr_2
+    - vsens_thr_4
+  repetitions: 5

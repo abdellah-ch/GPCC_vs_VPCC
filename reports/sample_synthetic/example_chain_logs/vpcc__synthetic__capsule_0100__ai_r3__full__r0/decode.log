@@ -1,0 +1,2 @@
+# CMD: /tmp/sample2/mpeg-pcc-tmc2/bin/PccAppDecoder --compressedStreamPath=/tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/stream.bin --reconstructedDataPath=/tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/decoded/dec_%04d.ply --startFrameNumber=100 --nbThread=1 --inverseColorSpaceConversionConfig=/tmp/sample2/mpeg-pcc-tmc2/cfg/hdrconvert/yuv420torgb444.cfg
+Processing time = 0.096 s

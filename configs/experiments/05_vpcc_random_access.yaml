@@ -1,0 +1,19 @@
+# V-PCC with temporal prediction on a 32-frame group (the setting V-PCC was designed for).
+# Needs 32 CONSECUTIVE frames on disk. Report per-frame values (divide by 32) and
+# never put these points on the same curve as all-intra G-PCC without saying so.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+vpcc:
+  operating_points:
+    ra32_r1: {enabled: true}
+    ra32_r3: {enabled: true}
+    ra32_r5: {enabled: true}
+experiment:
+  id: vpcc_ra32_soldier_v1
+  description: "V-PCC random access, 32 frames of Soldier starting at 690."
+  codecs: [vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: soldier, strategy: explicit, frames: [690]}
+  operating_points:
+    vpcc: [ra32_r1, ra32_r3, ra32_r5]
+  repetitions: 2

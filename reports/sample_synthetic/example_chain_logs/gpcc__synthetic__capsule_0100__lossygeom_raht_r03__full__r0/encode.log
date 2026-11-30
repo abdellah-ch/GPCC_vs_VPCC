@@ -1,0 +1,6 @@
+# CMD: /tmp/sample2/mpeg-pcc-tmc13/build/tmc3/tmc3 -c /tmp/sample2/mpeg-pcc-tmc13/cfg/octree-raht/lossy-geom-lossy-attrs/capsule_vox10_0100/r03/encoder.cfg --uncompressedDataPath=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/input_0100.ply --compressedStreamPath=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/stream.bin
+positions bitstream size 31558 B (21.0387 bpp)
+colors bitstream size 14426 B (9.6173 bpp)
+positions processing time (user): 0.087 s
+colors processing time (user): 0.051 s
+Processing time (user): 0.201 s

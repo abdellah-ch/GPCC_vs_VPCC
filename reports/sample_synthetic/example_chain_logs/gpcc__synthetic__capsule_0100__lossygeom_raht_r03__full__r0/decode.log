@@ -1,0 +1,2 @@
+# CMD: /tmp/sample2/mpeg-pcc-tmc13/build/tmc3/tmc3 -c /tmp/sample2/mpeg-pcc-tmc13/cfg/octree-raht/lossy-geom-lossy-attrs/capsule_vox10_0100/r03/decoder.cfg --compressedStreamPath=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/stream.bin --reconstructedDataPath=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/decoded.ply
+positions processing time (user): 0.158 s

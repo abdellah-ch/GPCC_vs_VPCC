@@ -1,0 +1,5 @@
+dataset,sequence,band,best_bpp_total,best_encode_elapsed_s,best_decode_elapsed_s,best_encode_energy_above_idle_j,best_decode_energy_above_idle_j,best_codec_energy_above_idle_j,best_pipeline_energy_above_idle_j
+synthetic,capsule,D1 60.4-63.5 dB,gpcc:lossygeom_raht_r03,gpcc:lossygeom_raht_r04,vpcc:ai_r3,gpcc:lossygeom_raht_r04,vpcc:ai_r2,gpcc:lossygeom_raht_r04,gpcc:lossygeom_raht_r03
+synthetic,capsule,D1 66.6-69.7 dB,gpcc:lossygeom_raht_r05,gpcc:lossygeom_raht_r05,vpcc:ai_r4,gpcc:lossygeom_raht_r05,vpcc:ai_r4,gpcc:lossygeom_raht_r05,gpcc:lossygeom_raht_r06
+synthetic,capsule_dense,D1 60.4-63.5 dB,gpcc:lossygeom_raht_r03,gpcc:lossygeom_raht_r04,vpcc:ai_r1,gpcc:lossygeom_raht_r04,vpcc:ai_r1,gpcc:lossygeom_raht_r04,gpcc:lossygeom_raht_r03
+synthetic,capsule_dense,D1 66.6-69.7 dB,gpcc:lossygeom_raht_r05,gpcc:lossygeom_raht_r06,vpcc:ai_r4,gpcc:lossygeom_raht_r06,vpcc:ai_r4,gpcc:lossygeom_raht_r06,gpcc:lossygeom_raht_r06

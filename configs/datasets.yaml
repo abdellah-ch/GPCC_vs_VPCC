@@ -1,0 +1,79 @@
+# Datasets, sequences and frames
+# ----------------------------------------------------------------------------
+# dataset   a published collection             (8i Voxelized Full Bodies v2)
+# sequence  one object/scene inside it          (longdress)
+# frame     one point cloud of the sequence     (1300)
+# frame_id  "<sequence>_<frame:04d>", the same in every CSV and for every codec
+#
+# A frame is located with `files:` (explicit per-frame paths, checked first) or
+# `path_pattern` (relative to `root`, {frame} is the frame number). Only the frames
+# selected by an experiment need to exist on disk; you do NOT need the full
+# dataset (each 8i frame is ~20-25 MB as ASCII PLY).
+#
+# Per-sequence keys used by the codecs:
+#   gpcc_cfg_name      folder name produced by TMC13 gen-cfg.sh for this content
+#   vpcc_sequence_cfg  TMC2 cfg/sequence/... file for this content
+#   geometry_peak      peak for D1/D2 PSNR (pc_error --resolution). For 8i vox10
+#                      use the value in TMC13's generated pcerror.cfg (1023 expected).
+datasets:
+  8iVFBv2:
+    description: "8i Voxelized Full Bodies v2 (JPEG Pleno database / MPEG PCC CTC), 10-bit voxels, RGB, 30 fps"
+    root: ~/ecopcc/data/8iVFBv2
+    attribute: rgb
+    geometry_bitdepth: 10
+    frame_rate: 30
+    codecs: [gpcc, vpcc]
+    sequences:
+      longdress:
+        path_pattern: "longdress/Ply/longdress_vox10_{frame:04d}.ply"
+        files:
+          1300: ~/ecopcc/data/longdress_vox10_1300.ply     # the frame already used in the G-PCC work
+        frame_range: [1051, 1350]
+        ctc_frame: 1300
+        gpcc_cfg_name: longdress_vox10_1300
+        vpcc_sequence_cfg: sequence/longdress_vox10.cfg
+        geometry_peak: 1023
+      soldier:
+        path_pattern: "soldier/Ply/soldier_vox10_{frame:04d}.ply"
+        frame_range: [536, 835]
+        ctc_frame: 690
+        gpcc_cfg_name: soldier_vox10_0690
+        vpcc_sequence_cfg: sequence/soldier_vox10.cfg
+        geometry_peak: 1023
+      loot:
+        path_pattern: "loot/Ply/loot_vox10_{frame:04d}.ply"
+        frame_range: [1000, 1299]
+        ctc_frame: 1200
+        gpcc_cfg_name: loot_vox10_1200
+        vpcc_sequence_cfg: sequence/loot_vox10.cfg
+        geometry_peak: 1023
+      redandblack:
+        path_pattern: "redandblack/Ply/redandblack_vox10_{frame:04d}.ply"
+        frame_range: [1450, 1749]
+        ctc_frame: 1550
+        gpcc_cfg_name: redandblack_vox10_1550
+        vpcc_sequence_cfg: sequence/redandblack_vox10.cfg
+        geometry_peak: 1023
+
+  # OPTIONAL outdoor LiDAR extension (G-PCC only). KITTI-style .bin scans
+  # (float32 x y z intensity) are voxelised during input preparation; the
+  # voxelised cloud is the quality reference. 'reflectance' is NOT colour:
+  # never compare its PSNR with colour PSNR. V-PCC is disabled here (TMC2
+  # targets dense, coloured content). The G-PCC config reuses the CTC folder of
+  # an MPEG LiDAR sequence (generate it with gen-cfg.sh) - adjust gpcc_cfg_name.
+  kitti_sample:
+    description: "KITTI-style LiDAR scans (.bin), user-provided sample frames"
+    root: ~/ecopcc/data/kitti/velodyne_points/data
+    attribute: reflectance
+    attribute_peak: 65535
+    geometry_bitdepth: 18
+    frame_rate: 10
+    codecs: [gpcc]
+    sequences:
+      drive_sample:
+        path_pattern: "{frame:010d}.bin"
+        frame_range: [0, 107]
+        voxel_step_m: 0.001          # 1 mm grid, like the MPEG 'q1mm' LiDAR content
+        prep_xyz_type: int
+        gpcc_cfg_name: ford_01_q1mm  # VERIFY: name of a LiDAR folder produced by gen-cfg.sh
+        geometry_peak: 30000         # Ford CTC setting; recompute for your quantisation

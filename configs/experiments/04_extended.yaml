@@ -1,0 +1,20 @@
+# EXTENDED experiment (several days on a laptop): 4 sequences x 5 frames chosen by
+# point-count quantiles, all G-PCC families, V-PCC AI, official pc_error.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+quality:
+  pc_error: {enabled: true}
+experiment:
+  id: extended_8i_v1
+  description: "Extended: longdress, soldier, loot, redandblack; 5 frames each (stratified by point count)."
+  codecs: [gpcc, vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: stratified_points, count: 5}
+    - {dataset: 8iVFBv2, sequence: soldier, strategy: stratified_points, count: 5}
+    - {dataset: 8iVFBv2, sequence: loot, strategy: stratified_points, count: 5}
+    - {dataset: 8iVFBv2, sequence: redandblack, strategy: stratified_points, count: 5}
+  operating_points:
+    gpcc: [lossygeom_raht_r01, lossygeom_raht_r02, lossygeom_raht_r03, lossygeom_raht_r04,
+           lossygeom_raht_r05, lossygeom_raht_r06, lossless]
+    vpcc: [ai_r1, ai_r2, ai_r3, ai_r4, ai_r5]
+  repetitions: 3

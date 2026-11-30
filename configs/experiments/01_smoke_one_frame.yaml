@@ -1,0 +1,19 @@
+# Smoke test on the frame you already have (longdress 1300): one operating point
+# per codec, 2 repetitions, short idle windows. Run this FIRST on the real machine.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+energy:
+  idle_baseline_s: 20
+experiment:
+  id: smoke_longdress1300_v1
+  description: "Smoke test: G-PCC lossygeom r03 + lossless, V-PCC AI r3, Longdress 1300, 2 repetitions."
+  codecs: [gpcc, vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: explicit, frames: [1300]}
+  operating_points:
+    gpcc: [lossygeom_raht_r03, lossless]
+    vpcc: [ai_r3]
+  repetitions: 2
+  warmup_chains_per_codec: 1
+  cooldown_s: 3
+  noop_repetitions: 3

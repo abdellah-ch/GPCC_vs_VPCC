@@ -1,0 +1,29 @@
+# Pipeline-stage energy INSIDE the codecs (direct probe measurements).
+# Needs the probe builds:  scripts/build_probe_codecs.sh
+# Also runs geometry-only variants (differential estimate) and the output-write proxy,
+# with more repetitions, so the three stage methods can be compared.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+gpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc13-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc13/cfg        # the gen-cfg.sh folders live in your ORIGINAL copy
+  implementation: TMC13+probes
+  differential: {enabled: true}
+vpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc2/cfg
+  implementation: TMC2+probes
+  differential: {enabled: true}
+experiment:
+  id: stage_profiling_v1
+  description: "Stage-level energy inside TMC13/TMC2 (probe builds): CTC frame of Longdress and Soldier, 3 operating points per codec, 10 repetitions."
+  codecs: [gpcc, vpcc]
+  frames:
+    - {dataset: 8iVFBv2, sequence: longdress, strategy: ctc}
+    - {dataset: 8iVFBv2, sequence: soldier, strategy: ctc}
+  operating_points:
+    gpcc: [lossygeom_raht_r02, lossygeom_raht_r04, lossygeom_raht_r06]
+    vpcc: [ai_r1, ai_r3, ai_r5]
+  repetitions: 10
+  measure_output_write_proxy: true
+  proxy_repeat: 5

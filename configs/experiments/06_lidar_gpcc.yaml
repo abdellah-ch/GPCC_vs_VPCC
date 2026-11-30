@@ -1,0 +1,14 @@
+# OPTIONAL: G-PCC on outdoor LiDAR (reflectance attribute). See docs/datasets.md.
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+quality:
+  metrics: [d1, color]           # 'color' evaluates the dataset attribute (reflectance here)
+experiment:
+  id: lidar_gpcc_v1
+  description: "G-PCC on 5 KITTI-style scans, lossy geometry."
+  codecs: [gpcc]
+  frames:
+    - {dataset: kitti_sample, sequence: drive_sample, strategy: uniform, count: 5}
+  operating_points:
+    gpcc: [lossygeom_raht_r02, lossygeom_raht_r04, lossygeom_raht_r06, lossless]
+  repetitions: 3

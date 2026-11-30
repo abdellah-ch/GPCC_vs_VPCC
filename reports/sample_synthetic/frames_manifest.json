@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "synthetic",
+    "sequence": "capsule",
+    "frame": 100,
+    "path": "/tmp/sample2/data/capsule/capsule_vox10_0100.ply",
+    "frame_id": "capsule_0100",
+    "original_points": 12000,
+    "bytes": 528101,
+    "sha256": "3da631be10b2554cb3d1b04fd7e2d1acc96292a811ea3cee9582685b36b1d2ec"
+  },
+  {
+    "dataset": "synthetic",
+    "sequence": "capsule",
+    "frame": 101,
+    "path": "/tmp/sample2/data/capsule/capsule_vox10_0101.ply",
+    "frame_id": "capsule_0101",
+    "original_points": 12000,
+    "bytes": 528249,
+    "sha256": "8ed33441d3964a662547520180cb4f377a7173b3e795d132de87518516b2e067"
+  },
+  {
+    "dataset": "synthetic",
+    "sequence": "capsule_dense",
+    "frame": 100,
+    "path": "/tmp/sample2/data/capsule_dense/capsule_dense_vox10_0100.ply",
+    "frame_id": "capsule_dense_0100",
+    "original_points": 24000,
+    "bytes": 1056131,
+    "sha256": "9675a4cb788afe776fbd2cec781c7c711e323079cdfa981303b1ee223ca92eaa"
+  },
+  {
+    "dataset": "synthetic",
+    "sequence": "capsule_dense",
+    "frame": 101,
+    "path": "/tmp/sample2/data/capsule_dense/capsule_dense_vox10_0101.ply",
+    "frame_id": "capsule_dense_0101",
+    "original_points": 24000,
+    "bytes": 1056227,
+    "sha256": "983e9be63f6483aef4342058caadf3afe754e81088a53c19190c25a8e8681b24"
+  }
+]

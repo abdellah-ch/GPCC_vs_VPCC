@@ -1,0 +1,10 @@
+B enc.read_input 2514793297192
+E enc.read_input 2514794117596
+B enc.patch_generation 2514794143199
+E enc.patch_generation 2514842156527
+B enc.geometry_video 2514842190023
+E enc.geometry_video 2514920978480
+B enc.attribute_video 2514921025575
+E enc.attribute_video 2514983796478
+B enc.write_bitstream 2514983882188
+E enc.write_bitstream 2514984041914

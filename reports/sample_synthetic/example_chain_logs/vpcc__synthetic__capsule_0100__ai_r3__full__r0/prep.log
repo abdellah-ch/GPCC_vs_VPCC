@@ -1,0 +1,1 @@
+# CMD: /usr/local/bin/python3 -m ecopcc.pipeline.stages prep --result /tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/prep.json --xyz-type float --input /tmp/sample2/data/capsule/capsule_vox10_0100.ply --output /tmp/sample2/results/sample_synthetic/work/vpcc__synthetic__capsule_0100__ai_r3__full__r0/input_0100.ply

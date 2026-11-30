@@ -1,0 +1,8 @@
+# CMD: /tmp/sample2/bin/pc_error --fileA=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/input_0100.ply --fileB=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/decoded.ply --inputNorm=/tmp/sample2/results/sample_synthetic/work/gpcc__synthetic__capsule_0100__lossygeom_raht_r03__full__r0/ref_normals.ply --resolution=1023 --color=1 --mseSpace=1 --nbThreads=1
+PCC quality measurement software, MOCK
+   mse1,PSNR (p2point): 62.37499890209695
+   mseF,PSNR (p2point): 62.37499890209695
+   mseF,PSNR (p2plane): 67.13240927984533
+   c[0],PSNRF         : 36.47966511729743
+   c[1],PSNRF         : 37.951153622410445
+   c[2],PSNRF         : 37.10784238156204
