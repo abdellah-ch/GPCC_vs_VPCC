@@ -127,18 +127,27 @@ def cmd_analyze(a):
     res = analyze(a.result_dir)
     figs = all_figures(res, os.path.join(a.result_dir, "figures"))
     rp = write_report(a.result_dir, res, figs)
-    from .analysis.sensitivity import analyze_sensitivity, sensitivity_figures, sensitivity_markdown
-    sres = analyze_sensitivity(a.result_dir)
+    from .analysis.sweep import analyze_sweep, markdown
+    sres = analyze_sweep(a.result_dir)
     if sres:
-        sf = sensitivity_figures(sres, os.path.join(a.result_dir, "figures"))
-        md = sensitivity_markdown(sres)
-        if md or sf:
-            with open(rp, "a") as f:
-                f.write("\n" + md + "\n")
-                for x in sf:
-                    f.write(f"![{os.path.basename(x)}](figures/{os.path.basename(x)})\n\n")
-        figs = list(figs) + sf
+        with open(rp, "a") as f:
+            f.write("\n" + markdown(sres) + "\n")
+        figs = list(figs) + sres["figures"]
     print(f"tables -> {os.path.join(a.result_dir, 'tables')}\nfigures -> {len(figs)} files\nreport -> {rp}")
+    return 0
+
+
+def cmd_sweep_combine(a):
+    from .analysis.sweep import write_combined_config
+    out = a.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "configs", "experiments",
+                                "10_vpcc_combined.yaml")
+    out = os.path.abspath(out)
+    path, picked = write_combined_config(a.result_dir, out, a.repetitions, include_partly=not a.strict)
+    print("combined test written to", path)
+    for p in picked:
+        print(f"  {p['parameter']} = {p['value']}  (alone: {p['energy_saved_pct']} % energy saved)")
+    rel = os.path.relpath(path)
+    print("run it with: scripts/run_benchmark.sh", path if rel.startswith("..") else rel)
     return 0
 
 
@@ -249,6 +258,10 @@ def main(argv=None):
     p.add_argument("--skip-validation", action="store_true"); p.add_argument("--no-analyze", action="store_true")
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("analyze"); p.add_argument("result_dir"); p.set_defaults(fn=cmd_analyze)
+    p = sub.add_parser("sweep-combine", help="write the combined-test experiment from a finished parameter sweep")
+    p.add_argument("result_dir"); p.add_argument("--out"); p.add_argument("--repetitions", type=int, default=5)
+    p.add_argument("--strict", action="store_true", help="only parameters significant on every sequence")
+    p.set_defaults(fn=cmd_sweep_combine)
     p = sub.add_parser("compare-runs", help="compare two experiments with identical settings (A = reference, B = test)")
     p.add_argument("dir_a"); p.add_argument("dir_b"); p.add_argument("--out"); p.set_defaults(fn=cmd_compare_runs)
     p = sub.add_parser("validate-metrics"); p.add_argument("--ref", required=True); p.add_argument("--dec", required=True)

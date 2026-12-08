@@ -74,9 +74,42 @@ class VPCC(Codec):
             cmd.append(f"--nbThread={int(self.cfg['threads'])}")
         cmd += [self._p(a) for a in (self.cfg.get("encoder_extra_args") or [])]
         cmd += [self._p(a) for a in (op.get("extra_args") or [])]
+        if op.get("hm_cfg_edits"):
+            cmd += self._hm_cfg_args(seq, op, workdir)
         if variant == "geometry_only":
             cmd += [self._p(a) for a in ((self.cfg.get("differential") or {}).get("geometry_only_encoder_args") or [])]
         return EncodePlan(cmd, bit, workdir)
+
+    def hm_cfg_files(self, seq: dict, op: dict) -> dict:
+        """HM configuration files in effect for geometry / attribute video (last cfg file that sets them wins)."""
+        found = {}
+        for path in self._cfg_list(seq, op):
+            if not os.path.exists(path):
+                continue
+            for line in open(path):
+                line = line.split("#", 1)[0].strip()
+                for key, kind in (("geometryConfig", "geometry"), ("attributeConfig", "attribute"),
+                                  ("occupancyMapConfig", "occupancy")):
+                    if line.startswith(key) and ":" in line and line.split(":", 1)[0].strip() == key:
+                        found[kind] = line.split(":", 1)[1].strip()
+        return found
+
+    def _hm_cfg_args(self, seq: dict, op: dict, workdir: str) -> list[str]:
+        """Write edited copies of the HM cfg files (e.g. MaxPartitionDepth: 3) and point TMC2 to them.
+
+        TMC2 prepends --configurationFolder to these paths, so they are passed relative to cfg_root."""
+        from .gpcc import edit_cfg
+        targets = op.get("hm_cfg_targets") or ["geometry", "attribute"]
+        files = self.hm_cfg_files(seq, op)
+        args = []
+        for kind in targets:
+            if kind not in files:
+                raise ValueError(f"hm_cfg_edits: no {kind}Config found in the TMC2 cfg files of this operating point")
+            src = os.path.join(self.cfg_root(), files[kind])
+            dst = edit_cfg(src, op["hm_cfg_edits"], os.path.join(workdir, f"hm_{kind}_edited.cfg"))
+            rel = os.path.relpath(dst, self.cfg_root())
+            args.append(f"--{kind if kind != 'occupancy' else 'occupancyMap'}Config={rel}")
+        return args
 
     def decode_plan(self, frame, seq, op_name, op, bitstream, workdir, variant):
         outdir = os.path.join(workdir, "decoded")

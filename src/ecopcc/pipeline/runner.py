@@ -129,7 +129,8 @@ class Benchmark:
 
     # ------------------------------------------------------------------ energy helpers
     def _window_rows(self, ctx: dict, stage: str, group: str, method: str, t0: int, t1: int,
-                     proc: ProcResult | None = None, notes: str = "", depth: int = 0) -> list[dict]:
+                     proc: ProcResult | None = None, notes: str = "", depth: int = 0,
+                     path: str | None = None) -> list[dict]:
         if self.sampler.active:
             self.sampler.wait_until_after(t1)
             tr = self.sampler.trace().slice(t0, t1)
@@ -138,6 +139,7 @@ class Benchmark:
             w = None
         base = dict(ctx)
         base.update({"stage": stage, "stage_group": group, "measurement_method": method, "nesting_depth": depth,
+                     "stage_path": path or stage,
                      "t0_mono_ns": t0, "t1_mono_ns": t1, "elapsed_s": (t1 - t0) / 1e9,
                      "t0_unix_s": time.time() - (time.monotonic_ns() - t0) / 1e9,
                      "t1_unix_s": time.time() - (time.monotonic_ns() - t1) / 1e9})
@@ -175,7 +177,7 @@ class Benchmark:
             wins, problems = parse_probe_file(probe_file)
             for wdw in wins:
                 rows += self._window_rows(ctx, wdw.name, group, "probe_window", wdw.t0_ns, wdw.t1_ns,
-                                          notes="; ".join(problems), depth=wdw.depth)
+                                          notes="; ".join(problems), depth=wdw.depth, path=wdw.path)
         for r in rows:
             self.store.append("stages", r)
         return res, rows

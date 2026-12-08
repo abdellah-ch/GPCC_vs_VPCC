@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 # Build PROBE-INSTRUMENTED copies of TMC13 and TMC2 next to your original builds.
 #
-#   scripts/build_probe_codecs.sh [--dir ~/ecopcc] [--only tmc13|tmc2]
+#   scripts/build_probe_codecs.sh [--dir ~/ecopcc] [--only tmc13|tmc2] [--fine]
+#
+# --fine (TMC2 only) also splits the three largest V-PCC encoder stages into sub-steps
+#   (patch generation: normals, segmentation, refinement, adjacency, extraction; geometry / attribute
+#   video: colour conversion, HEVC with mode decision / loop filter / SAO / entropy coding inside HM).
+#   Needed by configs/experiments/09_vpcc_sweep.yaml. Safe to run on an already built probe copy:
+#   only the changed files are recompiled.
 #
 # For each codec:
 #   1. git worktree add <codec>-probes <pinned commit>   (a second working copy; original untouched)
@@ -14,11 +20,12 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 INST="$HERE/codecs/instrumentation"
-DIR="$HOME/ecopcc"; ONLY=""
+DIR="$HOME/ecopcc"; ONLY=""; FINE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dir) DIR="$2"; shift 2;;
     --only) ONLY="$2"; shift 2;;
+    --fine) FINE=1; shift;;
     *) echo "unknown option $1"; exit 2;;
   esac
 done
@@ -57,7 +64,18 @@ if [ -z "$ONLY" ] || [ "$ONLY" = tmc2 ]; then
     echo "   reusing your patched HM from $O/$HM"
     cp -r "$O/$HM" "$P/$HM"
   fi
+  if [ "$FINE" = 1 ]; then
+    if grep -q "enc.patch_generation.normals" "$P/source/lib/PccLibEncoder/source/PCCPatchSegmenter.cpp"; then
+      echo "   fine probes already present in TMC2"
+    else
+      python3 "$INST/apply_tmc2_fine_probes.py" "$P"
+    fi
+  fi
   cmake -S "$P" -B "$P/build" -DCMAKE_BUILD_TYPE=Release $POLICY -DCMAKE_CXX_FLAGS="-include cstdint -Wno-changes-meaning"
+  if [ "$FINE" = 1 ] && [ -f "$P/$HM/source/Lib/TLibEncoder/TEncGOP.cpp" ] && \
+     ! grep -q ecopcc_probe.h "$P/$HM/source/Lib/TLibEncoder/TEncGOP.cpp"; then
+    python3 "$INST/apply_tmc2_fine_probes.py" "$P" --hm-only     # HM was downloaded by cmake just now
+  fi
   cmake --build "$P/build" -j"$(nproc)"
   ls -l "$P/bin/PccAppEncoder" "$P/bin/PccAppDecoder"
 fi

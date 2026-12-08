@@ -71,7 +71,13 @@ def main():
     link(os.path.join(HERE, "mock_tmc2.py"), os.path.join(t2, "bin", "PccAppEncoder"))
     link(os.path.join(HERE, "mock_tmc2.py"), os.path.join(t2, "bin", "PccAppDecoder"))
     w(os.path.join(t2, "cfg", "common", "ctc-common.cfg"), "# mock\n")
-    w(os.path.join(t2, "cfg", "condition", "ctc-all-intra.cfg"), "# mock all-intra\n")
+    w(os.path.join(t2, "cfg", "condition", "ctc-all-intra.cfg"),
+      "# mock all-intra\ngeometryConfig: hm/ctc-hm-geometry-ai.cfg\nattributeConfig: hm/ctc-hm-attribute-ai.cfg\n")
+    for kind in ("geometry", "attribute"):
+        w(os.path.join(t2, "cfg", "hm", f"ctc-hm-{kind}-ai.cfg"),
+          "MaxPartitionDepth             : 4           # Maximum coding unit depth\n"
+          "QuadtreeTUMaxDepthIntra       : 3\nRDOQ                          : 1           # RDOQ\n"
+          "RDOQTS                        : 1\nSAO                           : 1\n")
     w(os.path.join(t2, "cfg", "hdrconvert", "yuv420torgb444.cfg"), "# mock\n")
     for s in SEQS:
         w(os.path.join(t2, "cfg", "sequence", f"{s}_vox10.cfg"), "geometry3dCoordinatesBitdepth: 10\n")

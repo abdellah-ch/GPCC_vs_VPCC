@@ -1,0 +1,959 @@
+# V-PCC parameter sweep: which parameters reduce energy the most without hurting quality,
+# and which encoder sub-steps use that energy (needs the FINE probe build, see docs/vpcc_sweep.md).
+#
+# One parameter changes at a time around the CTC point r3 (all-intra); every other parameter
+# keeps its base value. 79 configurations x 2 sequences x 3 repetitions = 474 runs
+# (about 9-11 h on a laptop; the run can be stopped and resumed).
+#
+# Parameters, values (base value in the `vswp_base` entry) and valid range:
+#   nnNormalEstimation                 [4, 8, 12, 16, 24, 32, 48, 64]                neighbours for normal estimation; any integer >= 3
+#   iterationCountRefineSegmentation   [0, 1, 2, 5, 10, 20, 40]                      refinement passes; 0 = no refinement
+#   maxNNCountRefineSegmentation       [64, 128, 256, 512, 1024, 2048]               neighbours used per refinement step
+#   voxelDimensionRefineSegmentation   [1, 2, 4, 8, 16, 32]                          grid size of the refinement; power of 2
+#   searchRadiusRefineSegmentation     [32, 64, 96, 128, 192, 256, 384]              search radius of the refinement
+#   gridBasedSegmentation              ['off', 2, 4, 8, 16]                          off, or voxel size of grid-based segmentation (power of 2)
+#   geometryQP                         [8, 12, 16, 20, 24, 28, 32, 40]               HEVC QP of the geometry video, 0..51
+#   attributeQP                        [12, 17, 22, 27, 32, 37, 42, 47]              HEVC QP of the attribute video, 0..51
+#   occupancyPrecision                 [1, 2, 4, 8, 16]                              occupancy map block size; power of 2 <= occupancyResolution (only 5 valid values)
+#   mapCountMinus1                     [0, 1]                                        number of depth layers - 1; TMC2 supports only 0 or 1
+#   minimumImageSize                   [512, 768, 1024, 1280, 1536, 1792, 2048]      minimum width = height of the 2D images
+#   occupancyResolution                [8, 16, 32, 64]                               packing block size; multiple of occupancyPrecision (4 valid values here)
+#   surfaceThickness                   [1, 2, 3, 4, 6, 8]                            max depth difference between the two layers
+#   hm.MaxPartitionDepth               [1, 2, 3, 4]                                  CU quadtree depth below 64x64; 1..4 (4 valid values)
+#   hm.QuadtreeTUMaxDepthIntra         [1, 2, 3]                                     transform quadtree depth for intra; 1..3 (3 valid values)
+#   hm.RDOQ                            [0, 1]                                        rate-distortion optimised quantisation on/off
+#   hm.SAO                             [0, 1]                                        sample adaptive offset filter on/off
+#   nbThread                           [1, 2, 3, 4, 6, 8]                            CPU threads (HM itself is single-threaded)
+#
+# Limits used to call a setting 'acceptable' (sweep_analysis below): quality may drop by at most
+# max_quality_drop_db on every metric listed, and the file may grow by at most max_bytes_increase_pct.
+# Run:     scripts/run_benchmark.sh configs/experiments/09_vpcc_sweep.yaml
+# Then:    PYTHONPATH=src python3 -m ecopcc sweep-combine results/vpcc_sweep_v1   (writes the combined test)
+include: [../datasets.yaml, ../gpcc.yaml, ../vpcc.yaml, ../energy.yaml, ../quality.yaml]
+results_dir: ${ECOPCC_HOME}/results
+vpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc2/cfg
+  implementation: TMC2+fine-probes
+  differential:
+    enabled: false
+  operating_points:
+    vswp_base:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args: []
+      sweeps:
+        geometryQP: 24
+        attributeQP: 32
+        occupancyPrecision: 4
+        mapCountMinus1: 1
+        minimumImageSize: 1280
+        occupancyResolution: 16
+        surfaceThickness: 4
+        nnNormalEstimation: 16
+        iterationCountRefineSegmentation: 10
+        maxNNCountRefineSegmentation: 1024
+        voxelDimensionRefineSegmentation: 4
+        searchRadiusRefineSegmentation: 192
+        gridBasedSegmentation: 'off'
+        hm.MaxPartitionDepth: 4
+        hm.QuadtreeTUMaxDepthIntra: 3
+        hm.RDOQ: 1
+        hm.SAO: 1
+        nbThread: 1
+    vswp_nnNormalEstimation_4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=4
+      sweeps:
+        nnNormalEstimation: 4
+    vswp_nnNormalEstimation_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=8
+      sweeps:
+        nnNormalEstimation: 8
+    vswp_nnNormalEstimation_12:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=12
+      sweeps:
+        nnNormalEstimation: 12
+    vswp_nnNormalEstimation_24:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=24
+      sweeps:
+        nnNormalEstimation: 24
+    vswp_nnNormalEstimation_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=32
+      sweeps:
+        nnNormalEstimation: 32
+    vswp_nnNormalEstimation_48:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=48
+      sweeps:
+        nnNormalEstimation: 48
+    vswp_nnNormalEstimation_64:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=64
+      sweeps:
+        nnNormalEstimation: 64
+    vswp_iterationCountRefineSegmentation_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=0
+      sweeps:
+        iterationCountRefineSegmentation: 0
+    vswp_iterationCountRefineSegmentation_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=1
+      sweeps:
+        iterationCountRefineSegmentation: 1
+    vswp_iterationCountRefineSegmentation_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=2
+      sweeps:
+        iterationCountRefineSegmentation: 2
+    vswp_iterationCountRefineSegmentation_5:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=5
+      sweeps:
+        iterationCountRefineSegmentation: 5
+    vswp_iterationCountRefineSegmentation_20:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=20
+      sweeps:
+        iterationCountRefineSegmentation: 20
+    vswp_iterationCountRefineSegmentation_40:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=40
+      sweeps:
+        iterationCountRefineSegmentation: 40
+    vswp_maxNNCountRefineSegmentation_64:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --maxNNCountRefineSegmentation=64
+      sweeps:
+        maxNNCountRefineSegmentation: 64
+    vswp_maxNNCountRefineSegmentation_128:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --maxNNCountRefineSegmentation=128
+      sweeps:
+        maxNNCountRefineSegmentation: 128
+    vswp_maxNNCountRefineSegmentation_256:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --maxNNCountRefineSegmentation=256
+      sweeps:
+        maxNNCountRefineSegmentation: 256
+    vswp_maxNNCountRefineSegmentation_512:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --maxNNCountRefineSegmentation=512
+      sweeps:
+        maxNNCountRefineSegmentation: 512
+    vswp_maxNNCountRefineSegmentation_2048:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --maxNNCountRefineSegmentation=2048
+      sweeps:
+        maxNNCountRefineSegmentation: 2048
+    vswp_voxelDimensionRefineSegmentation_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --voxelDimensionRefineSegmentation=1
+      sweeps:
+        voxelDimensionRefineSegmentation: 1
+    vswp_voxelDimensionRefineSegmentation_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --voxelDimensionRefineSegmentation=2
+      sweeps:
+        voxelDimensionRefineSegmentation: 2
+    vswp_voxelDimensionRefineSegmentation_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --voxelDimensionRefineSegmentation=8
+      sweeps:
+        voxelDimensionRefineSegmentation: 8
+    vswp_voxelDimensionRefineSegmentation_16:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --voxelDimensionRefineSegmentation=16
+      sweeps:
+        voxelDimensionRefineSegmentation: 16
+    vswp_voxelDimensionRefineSegmentation_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --voxelDimensionRefineSegmentation=32
+      sweeps:
+        voxelDimensionRefineSegmentation: 32
+    vswp_searchRadiusRefineSegmentation_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=32
+      sweeps:
+        searchRadiusRefineSegmentation: 32
+    vswp_searchRadiusRefineSegmentation_64:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=64
+      sweeps:
+        searchRadiusRefineSegmentation: 64
+    vswp_searchRadiusRefineSegmentation_96:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=96
+      sweeps:
+        searchRadiusRefineSegmentation: 96
+    vswp_searchRadiusRefineSegmentation_128:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=128
+      sweeps:
+        searchRadiusRefineSegmentation: 128
+    vswp_searchRadiusRefineSegmentation_256:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=256
+      sweeps:
+        searchRadiusRefineSegmentation: 256
+    vswp_searchRadiusRefineSegmentation_384:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --searchRadiusRefineSegmentation=384
+      sweeps:
+        searchRadiusRefineSegmentation: 384
+    vswp_gridBasedSegmentation_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --gridBasedSegmentation=1
+      - --voxelDimensionGridBasedSegmentation=2
+      sweeps:
+        gridBasedSegmentation: 2
+    vswp_gridBasedSegmentation_4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --gridBasedSegmentation=1
+      - --voxelDimensionGridBasedSegmentation=4
+      sweeps:
+        gridBasedSegmentation: 4
+    vswp_gridBasedSegmentation_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --gridBasedSegmentation=1
+      - --voxelDimensionGridBasedSegmentation=8
+      sweeps:
+        gridBasedSegmentation: 8
+    vswp_gridBasedSegmentation_16:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --gridBasedSegmentation=1
+      - --voxelDimensionGridBasedSegmentation=16
+      sweeps:
+        gridBasedSegmentation: 16
+    vswp_geometryQP_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=8
+      sweeps:
+        geometryQP: 8
+    vswp_geometryQP_12:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=12
+      sweeps:
+        geometryQP: 12
+    vswp_geometryQP_16:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=16
+      sweeps:
+        geometryQP: 16
+    vswp_geometryQP_20:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=20
+      sweeps:
+        geometryQP: 20
+    vswp_geometryQP_28:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=28
+      sweeps:
+        geometryQP: 28
+    vswp_geometryQP_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=32
+      sweeps:
+        geometryQP: 32
+    vswp_geometryQP_40:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --geometryQP=40
+      sweeps:
+        geometryQP: 40
+    vswp_attributeQP_12:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=12
+      sweeps:
+        attributeQP: 12
+    vswp_attributeQP_17:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=17
+      sweeps:
+        attributeQP: 17
+    vswp_attributeQP_22:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=22
+      sweeps:
+        attributeQP: 22
+    vswp_attributeQP_27:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=27
+      sweeps:
+        attributeQP: 27
+    vswp_attributeQP_37:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=37
+      sweeps:
+        attributeQP: 37
+    vswp_attributeQP_42:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=42
+      sweeps:
+        attributeQP: 42
+    vswp_attributeQP_47:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --attributeQP=47
+      sweeps:
+        attributeQP: 47
+    vswp_occupancyPrecision_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyPrecision=1
+      sweeps:
+        occupancyPrecision: 1
+    vswp_occupancyPrecision_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyPrecision=2
+      sweeps:
+        occupancyPrecision: 2
+    vswp_occupancyPrecision_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyPrecision=8
+      sweeps:
+        occupancyPrecision: 8
+    vswp_occupancyPrecision_16:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyPrecision=16
+      sweeps:
+        occupancyPrecision: 16
+    vswp_mapCountMinus1_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --mapCountMinus1=0
+      sweeps:
+        mapCountMinus1: 0
+    vswp_minimumImageSize_512:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=512
+      - --minimumImageHeight=512
+      sweeps:
+        minimumImageSize: 512
+    vswp_minimumImageSize_768:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=768
+      - --minimumImageHeight=768
+      sweeps:
+        minimumImageSize: 768
+    vswp_minimumImageSize_1024:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=1024
+      - --minimumImageHeight=1024
+      sweeps:
+        minimumImageSize: 1024
+    vswp_minimumImageSize_1536:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=1536
+      - --minimumImageHeight=1536
+      sweeps:
+        minimumImageSize: 1536
+    vswp_minimumImageSize_1792:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=1792
+      - --minimumImageHeight=1792
+      sweeps:
+        minimumImageSize: 1792
+    vswp_minimumImageSize_2048:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=2048
+      - --minimumImageHeight=2048
+      sweeps:
+        minimumImageSize: 2048
+    vswp_occupancyResolution_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyResolution=8
+      sweeps:
+        occupancyResolution: 8
+    vswp_occupancyResolution_32:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyResolution=32
+      sweeps:
+        occupancyResolution: 32
+    vswp_occupancyResolution_64:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --occupancyResolution=64
+      sweeps:
+        occupancyResolution: 64
+    vswp_surfaceThickness_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=1
+      sweeps:
+        surfaceThickness: 1
+    vswp_surfaceThickness_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=2
+      sweeps:
+        surfaceThickness: 2
+    vswp_surfaceThickness_3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=3
+      sweeps:
+        surfaceThickness: 3
+    vswp_surfaceThickness_6:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=6
+      sweeps:
+        surfaceThickness: 6
+    vswp_surfaceThickness_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=8
+      sweeps:
+        surfaceThickness: 8
+    vswp_hm_MaxPartitionDepth_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 1
+      sweeps:
+        hm.MaxPartitionDepth: 1
+    vswp_hm_MaxPartitionDepth_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 2
+      sweeps:
+        hm.MaxPartitionDepth: 2
+    vswp_hm_MaxPartitionDepth_3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 3
+      sweeps:
+        hm.MaxPartitionDepth: 3
+    vswp_hm_QuadtreeTUMaxDepthIntra_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        QuadtreeTUMaxDepthIntra: 1
+      sweeps:
+        hm.QuadtreeTUMaxDepthIntra: 1
+    vswp_hm_QuadtreeTUMaxDepthIntra_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        QuadtreeTUMaxDepthIntra: 2
+      sweeps:
+        hm.QuadtreeTUMaxDepthIntra: 2
+    vswp_hm_RDOQ_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        RDOQ: 0
+      sweeps:
+        hm.RDOQ: 0
+    vswp_hm_SAO_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        SAO: 0
+      sweeps:
+        hm.SAO: 0
+    vswp_nbThread_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=2
+      sweeps:
+        nbThread: 2
+    vswp_nbThread_3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=3
+      sweeps:
+        nbThread: 3
+    vswp_nbThread_4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=4
+      sweeps:
+        nbThread: 4
+    vswp_nbThread_6:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=6
+      sweeps:
+        nbThread: 6
+    vswp_nbThread_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=8
+      sweeps:
+        nbThread: 8
+experiment:
+  id: vpcc_sweep_v1
+  description: V-PCC one-factor-at-a-time sweep (6-8 values per parameter where the valid range allows), fine stage probes.
+  codecs:
+  - vpcc
+  frames:
+  - dataset: 8iVFBv2
+    sequence: longdress
+    strategy: ctc
+  - dataset: 8iVFBv2
+    sequence: soldier
+    strategy: ctc
+  operating_points:
+    vpcc:
+    - vswp_base
+    - vswp_nnNormalEstimation_4
+    - vswp_nnNormalEstimation_8
+    - vswp_nnNormalEstimation_12
+    - vswp_nnNormalEstimation_24
+    - vswp_nnNormalEstimation_32
+    - vswp_nnNormalEstimation_48
+    - vswp_nnNormalEstimation_64
+    - vswp_iterationCountRefineSegmentation_0
+    - vswp_iterationCountRefineSegmentation_1
+    - vswp_iterationCountRefineSegmentation_2
+    - vswp_iterationCountRefineSegmentation_5
+    - vswp_iterationCountRefineSegmentation_20
+    - vswp_iterationCountRefineSegmentation_40
+    - vswp_maxNNCountRefineSegmentation_64
+    - vswp_maxNNCountRefineSegmentation_128
+    - vswp_maxNNCountRefineSegmentation_256
+    - vswp_maxNNCountRefineSegmentation_512
+    - vswp_maxNNCountRefineSegmentation_2048
+    - vswp_voxelDimensionRefineSegmentation_1
+    - vswp_voxelDimensionRefineSegmentation_2
+    - vswp_voxelDimensionRefineSegmentation_8
+    - vswp_voxelDimensionRefineSegmentation_16
+    - vswp_voxelDimensionRefineSegmentation_32
+    - vswp_searchRadiusRefineSegmentation_32
+    - vswp_searchRadiusRefineSegmentation_64
+    - vswp_searchRadiusRefineSegmentation_96
+    - vswp_searchRadiusRefineSegmentation_128
+    - vswp_searchRadiusRefineSegmentation_256
+    - vswp_searchRadiusRefineSegmentation_384
+    - vswp_gridBasedSegmentation_2
+    - vswp_gridBasedSegmentation_4
+    - vswp_gridBasedSegmentation_8
+    - vswp_gridBasedSegmentation_16
+    - vswp_geometryQP_8
+    - vswp_geometryQP_12
+    - vswp_geometryQP_16
+    - vswp_geometryQP_20
+    - vswp_geometryQP_28
+    - vswp_geometryQP_32
+    - vswp_geometryQP_40
+    - vswp_attributeQP_12
+    - vswp_attributeQP_17
+    - vswp_attributeQP_22
+    - vswp_attributeQP_27
+    - vswp_attributeQP_37
+    - vswp_attributeQP_42
+    - vswp_attributeQP_47
+    - vswp_occupancyPrecision_1
+    - vswp_occupancyPrecision_2
+    - vswp_occupancyPrecision_8
+    - vswp_occupancyPrecision_16
+    - vswp_mapCountMinus1_0
+    - vswp_minimumImageSize_512
+    - vswp_minimumImageSize_768
+    - vswp_minimumImageSize_1024
+    - vswp_minimumImageSize_1536
+    - vswp_minimumImageSize_1792
+    - vswp_minimumImageSize_2048
+    - vswp_occupancyResolution_8
+    - vswp_occupancyResolution_32
+    - vswp_occupancyResolution_64
+    - vswp_surfaceThickness_1
+    - vswp_surfaceThickness_2
+    - vswp_surfaceThickness_3
+    - vswp_surfaceThickness_6
+    - vswp_surfaceThickness_8
+    - vswp_hm_MaxPartitionDepth_1
+    - vswp_hm_MaxPartitionDepth_2
+    - vswp_hm_MaxPartitionDepth_3
+    - vswp_hm_QuadtreeTUMaxDepthIntra_1
+    - vswp_hm_QuadtreeTUMaxDepthIntra_2
+    - vswp_hm_RDOQ_0
+    - vswp_hm_SAO_0
+    - vswp_nbThread_2
+    - vswp_nbThread_3
+    - vswp_nbThread_4
+    - vswp_nbThread_6
+    - vswp_nbThread_8
+  repetitions: 3
+  sweep_analysis:
+    energy_metric: encode_energy_above_idle_j
+    quality_metrics:
+    - d1_psnr
+    - d2_psnr
+    - y_psnr
+    max_quality_drop_db: 1.0
+    max_bytes_increase_pct: 5.0
+    top_n_stage_comparison: 3

@@ -53,6 +53,7 @@ class StageWindow:
     t0_ns: int
     t1_ns: int
     depth: int
+    path: str = ""          # names of the enclosing windows and this one, joined by "/"
 
     @property
     def duration_s(self):
@@ -78,7 +79,8 @@ def parse_probe_file(path: str) -> tuple[list[StageWindow], list[str]]:
                     problems.append(f"line {ln}: 'E {name}' without matching 'B'")
                     continue
                 n, t0 = stack.pop()
-                wins.append(StageWindow(n, t0, t, len(stack)))
+                wpath = "/".join([x[0] for x in stack] + [n])
+                wins.append(StageWindow(n, t0, t, len(stack), wpath))
     for n, _ in stack:
         problems.append(f"stage '{n}' never ended (process crashed?)")
     return sorted(wins, key=lambda w: w.t0_ns), problems

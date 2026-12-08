@@ -1,0 +1,220 @@
+# V-PCC confirmation run (after vpcc_sweep_v1).
+# BEFORE RUNNING: turn CPU boost OFF so the power is stable (the sweep ran with boost on and
+# encode energy varied 2x between identical repeats):
+#     echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+#     cat /sys/devices/system/cpu/cpufreq/boost        # must print 0
+# 15 settings x 2 sequences x 5 repetitions = 150 runs (~4 h with boost off).
+#   base / single / combined -> combined test (does depth2 + img768 + nn8 add up?)
+#   check -> confirm or reject the other sweep findings
+# Run: scripts/run_benchmark.sh configs/experiments/10_vpcc_confirm.yaml
+include:
+- ../datasets.yaml
+- ../gpcc.yaml
+- ../vpcc.yaml
+- ../energy.yaml
+- ../quality.yaml
+results_dir: ${ECOPCC_HOME}/results
+vpcc:
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2-probes
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc2/cfg
+  implementation: TMC2+fine-probes
+  differential:
+    enabled: false
+  operating_points:
+    conf_base:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args: []
+      combo_role: base
+      combo_label: base
+    conf_hm_MaxPartitionDepth_2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 2
+      combo_role: single
+      combo_label: hm.MaxPartitionDepth=2
+    conf_minimumImageSize_768:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=768
+      - --minimumImageHeight=768
+      combo_role: single
+      combo_label: minimumImageSize=768
+    conf_nnNormalEstimation_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=8
+      combo_role: single
+      combo_label: nnNormalEstimation=8
+    conf_hm_MaxPartitionDepth_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 1
+      combo_role: check
+      combo_label: hm.MaxPartitionDepth=1
+    conf_hm_MaxPartitionDepth_3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        MaxPartitionDepth: 3
+      combo_role: check
+      combo_label: hm.MaxPartitionDepth=3
+    conf_mapCountMinus1_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --mapCountMinus1=0
+      combo_role: check
+      combo_label: mapCountMinus1=0
+    conf_minimumImageSize_512:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=512
+      - --minimumImageHeight=512
+      combo_role: check
+      combo_label: minimumImageSize=512
+    conf_nnNormalEstimation_4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nnNormalEstimation=4
+      combo_role: check
+      combo_label: nnNormalEstimation=4
+    conf_hm_RDOQ_0:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      hm_cfg_edits:
+        RDOQ: 0
+      combo_role: check
+      combo_label: hm.RDOQ=0
+    conf_nbThread_8:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --nbThread=8
+      combo_role: check
+      combo_label: nbThread=8
+    conf_minimumImageSize_1024:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=1024
+      - --minimumImageHeight=1024
+      combo_role: check
+      combo_label: minimumImageSize=1024 (sweep rank 1)
+    conf_iterationCountRefineSegmentation_5:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --iterationCountRefineSegmentation=5
+      combo_role: check
+      combo_label: iterationCount=5 (sweep rank 2)
+    conf_surfaceThickness_1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --surfaceThickness=1
+      combo_role: check
+      combo_label: surfaceThickness=1 (sweep rank 3)
+    conf_combined:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: vswp
+      extra_args:
+      - --minimumImageWidth=768
+      - --minimumImageHeight=768
+      - --nnNormalEstimation=8
+      combo_role: combined
+      combo_label: depth2+img768+nn8
+      hm_cfg_edits:
+        MaxPartitionDepth: 2
+experiment:
+  id: vpcc_confirm_v1
+  description: 'Confirmation run (boost OFF, 5 repeats): parameters whose effect on encode TIME was clear in vpcc_sweep_v1,
+    the sweep''s energy top-3 (suspected noise), and the combined setting.'
+  codecs:
+  - vpcc
+  frames:
+  - dataset: 8iVFBv2
+    sequence: longdress
+    strategy: ctc
+  - dataset: 8iVFBv2
+    sequence: soldier
+    strategy: ctc
+  operating_points:
+    vpcc:
+    - conf_base
+    - conf_hm_MaxPartitionDepth_2
+    - conf_minimumImageSize_768
+    - conf_nnNormalEstimation_8
+    - conf_hm_MaxPartitionDepth_1
+    - conf_hm_MaxPartitionDepth_3
+    - conf_mapCountMinus1_0
+    - conf_minimumImageSize_512
+    - conf_nnNormalEstimation_4
+    - conf_hm_RDOQ_0
+    - conf_nbThread_8
+    - conf_minimumImageSize_1024
+    - conf_iterationCountRefineSegmentation_5
+    - conf_surfaceThickness_1
+    - conf_combined
+  repetitions: 5
+  sweep_analysis:
+    energy_metric: encode_energy_above_idle_j
+    quality_metrics:
+    - d1_psnr
+    - d2_psnr
+    - y_psnr
+    max_quality_drop_db: 1.0
+    max_bytes_increase_pct: 5.0
+    top_n_stage_comparison: 3
+    combined_test: true
