@@ -1,0 +1,334 @@
+ERROR: [Errno 2] No such file or directory: '/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/raw/failures.jsonl'
+WARNING: no readable energy counter: energy will be recorded as UNAVAILABLE (run `ecopcc detect-energy`)
+results -> /home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1
+[1/230] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r4
+[2/230] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r1
+[3/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r9
+[4/230] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r2
+[5/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r5
+[6/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r3
+[7/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r7
+[8/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r5
+[9/230] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r4
+[10/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r3
+[11/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r4
+[12/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r0
+[13/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r7
+[14/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r5
+[15/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r1
+[16/230] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r2
+[17/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r6
+[18/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r6
+[19/230] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r8
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[20/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r6
+[21/230] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r3
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[22/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r5
+[23/230] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r7
+[24/230] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r9
+[25/230] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r6
+[26/230] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r7
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[27/230] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r5
+[28/230] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r7
+[29/230] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r5
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[30/230] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r8
+WARNING: no readable energy counter: energy will be recorded as UNAVAILABLE (run `ecopcc detect-energy`)
+results -> /home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1
+[warmup] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r7
+[warmup] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r9
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[1/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r9
+[2/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r2
+[3/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r7
+[4/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r8
+[5/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r3
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[6/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r6
+[7/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[8/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[9/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r9
+[10/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r4
+[11/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r4
+[12/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r1
+[13/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r9
+[14/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r2
+[15/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r5
+[16/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r3
+[17/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r7
+[18/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r5
+[19/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r4
+[20/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r3
+[21/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r4
+[22/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r0
+[23/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r7
+[24/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r5
+[25/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r1
+[26/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[27/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r6
+[28/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r6
+[29/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r8
+[30/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r6
+[31/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r3
+[32/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r5
+[33/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r7
+[34/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r9
+[35/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r6
+[36/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r7
+[37/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r5
+[38/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r7
+[39/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r5
+[40/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r8
+[41/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r1
+[42/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r7
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[43/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r5
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[44/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r6
+[45/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r1
+[46/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r6
+[47/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r2
+[48/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r4
+[49/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r8
+[50/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r6
+[51/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r9
+[52/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r9
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[53/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r0
+[54/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r2
+[55/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r0
+[56/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r1
+[57/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r9
+[58/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r5
+[59/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[60/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r3
+[61/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r4
+[62/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r1
+[63/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r5
+[64/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r7
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[65/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r3
+[66/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r8
+[67/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[68/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r4
+[69/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r8
+[70/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r7
+[71/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[72/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r0
+[73/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r2
+[74/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r1
+[75/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r6
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[76/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r0
+[77/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r5
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[78/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r1
+[79/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[80/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r3
+[81/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[82/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r8
+[83/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r0
+[84/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r4
+[85/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r2
+[86/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r2
+[87/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r1
+[88/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r5
+[89/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r7
+[90/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r3
+[91/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r2
+[92/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r9
+[93/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r7
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[94/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r6
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[95/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r7
+[96/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r6
+[97/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[98/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r8
+[99/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[100/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r0
+[101/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r8
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[102/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r7
+[103/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r2
+[104/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r9
+[105/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r5
+[106/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r9
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[107/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r3
+[108/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r1
+[109/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r2
+[110/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r4
+[111/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r0
+[112/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r9
+[113/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r8
+[114/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r9
+[115/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r2
+[116/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r2
+[117/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r7
+[118/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r1
+[119/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r0
+[120/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r2
+[121/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r8
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[122/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r9
+[123/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r3
+[124/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r7
+[125/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r8
+[126/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[127/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r5
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[128/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r1
+[129/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r3
+[130/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[131/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r0
+[132/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r7
+[133/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r8
+[134/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r4
+[135/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r5
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[136/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[137/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r5
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[138/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r7
+[139/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r1
+[140/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r5
+[141/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r6
+[142/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r8
+[143/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r3
+[144/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r7
+[145/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r8
+[146/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r2
+[147/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r0
+[148/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r7
+[149/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[150/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r6
+[151/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r6
+[152/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r1
+[153/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r4
+[154/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r8
+[155/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r6
+[156/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r4
+[157/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r5
+[158/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r7
+[159/240] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r0
+[160/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r0
+[161/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r2
+[162/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r1
+[163/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r0
+[164/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r8
+[165/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r9
+[166/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r9
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[167/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r1
+[168/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r8
+[169/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r2
+[170/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r6
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[171/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r5
+[172/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r4
+[173/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r6
+[174/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r4
+[175/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r9
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[176/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r3
+[177/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[178/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r4
+[179/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r2
+[180/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r1
+[181/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r0
+[182/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r9
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[183/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r8
+[184/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r8
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[185/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r5
+[186/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[187/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r2
+[188/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r3
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[189/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[190/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r3
+[191/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r0
+[192/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r0
+[193/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r4
+[194/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r2
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[195/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r5
+[196/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r3
+[197/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[198/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[199/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r3
+[200/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r7
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[201/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r9
+[202/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r8
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[203/240] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r7
+[204/240] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r3
+[205/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r6
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[206/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r9
+[207/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r4
+[208/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r5
+[209/240] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r9
+[210/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r6
+[211/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r4
+[212/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r1
+[213/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r3
+[214/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r3
+[215/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r0
+[216/240] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r6
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[217/240] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r3
+[218/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r1
+[219/240] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r8
+[220/240] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r9
+[221/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r9
+[222/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r9
+[223/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r5
+[224/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r5
+[225/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r7
+[226/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r0
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[227/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r6
+[228/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r9
+[229/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r1
+[230/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r6
+[231/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r6
+[232/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r2
+[233/240] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r7
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[234/240] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r6
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[235/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r0
+[236/240] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r5
+[237/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r2
+[238/240] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r8
+[239/240] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r8
+[240/240] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r4
+[done] {'ok': 240, 'failed': 0, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/tables
+figures -> 11 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/report.md

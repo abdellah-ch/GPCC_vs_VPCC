@@ -1,0 +1,33 @@
+/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+results -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=6.87 W (sd 0.68)
+[1/20] vpcc|8iVFBv2|longdress_1300|vswp_mapCountMinus1_0|full|r2
+[2/20] vpcc|8iVFBv2|soldier_0690|vswp_geometryQP_40|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[3/20] vpcc|8iVFBv2|longdress_1300|vswp_iterationCountRefineSegmentation_2|full|r0
+[4/20] vpcc|8iVFBv2|longdress_1300|vswp_attributeQP_22|full|r1
+[5/20] vpcc|8iVFBv2|longdress_1300|vswp_nnNormalEstimation_32|full|r0
+[6/20] vpcc|8iVFBv2|soldier_0690|vswp_searchRadiusRefineSegmentation_256|full|r0
+[7/20] vpcc|8iVFBv2|soldier_0690|vswp_geometryQP_28|full|r2
+[8/20] vpcc|8iVFBv2|longdress_1300|vswp_voxelDimensionRefineSegmentation_1|full|r2
+[9/20] vpcc|8iVFBv2|longdress_1300|vswp_geometryQP_40|full|r2
+[10/20] vpcc|8iVFBv2|longdress_1300|vswp_iterationCountRefineSegmentation_5|full|r0
+[11/20] vpcc|8iVFBv2|longdress_1300|vswp_minimumImageSize_1792|full|r1
+[12/20] vpcc|8iVFBv2|longdress_1300|vswp_maxNNCountRefineSegmentation_64|full|r2
+[13/20] vpcc|8iVFBv2|soldier_0690|vswp_mapCountMinus1_0|full|r2
+[14/20] vpcc|8iVFBv2|soldier_0690|vswp_nnNormalEstimation_32|full|r0
+[15/20] vpcc|8iVFBv2|soldier_0690|vswp_geometryQP_8|full|r2
+[16/20] vpcc|8iVFBv2|soldier_0690|vswp_geometryQP_20|full|r2
+[17/20] vpcc|8iVFBv2|longdress_1300|vswp_attributeQP_12|full|r2
+[18/20] vpcc|8iVFBv2|longdress_1300|vswp_geometryQP_28|full|r2
+[19/20] vpcc|8iVFBv2|soldier_0690|vswp_base|full|r0
+[20/20] vpcc|8iVFBv2|soldier_0690|vswp_gridBasedSegmentation_2|full|r1
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=3.45 W (sd 0.04)
+[done] {'ok': 20, 'failed': 0, 'skipped_already_done': 454, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1'}
+[analyze] note: 4 repeated process-level stage record(s) removed (kept the latest)
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/tables
+figures -> 43 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/report.md

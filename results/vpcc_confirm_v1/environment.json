@@ -1,0 +1,36 @@
+{
+  "hostname": "abdellah",
+  "kernel": "7.0.0-44-generic",
+  "machine": "x86_64",
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "cpu_vendor": "amd",
+  "cpu_model": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "logical_cpus": 12,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "machine_state": {
+    "governors": [
+      "performance"
+    ],
+    "boost": "disabled",
+    "epp": [
+      "performance"
+    ],
+    "platform_profile": null,
+    "ac_online": false,
+    "battery_status": "Discharging",
+    "load1": 0.2763671875,
+    "busy_cores_1s": 0.04006677796327196,
+    "max_temp_c": 49.0
+  },
+  "ecopcc_version": "1.0.0",
+  "codecs": {
+    "vpcc": {
+      "implementation": "TMC2+fine-probes",
+      "declared_version": "release-v25.0"
+    }
+  }
+}

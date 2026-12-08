@@ -1,0 +1,10 @@
+B eval.load 53125603234782
+E eval.load 53126049974047
+B eval.normals 53126050045846
+E eval.normals 53128610695815
+B eval.geometry_d1_d2 53128610744109
+E eval.geometry_d1_d2 53129540078202
+B eval.attribute 53129540122368
+E eval.attribute 53132055655697
+B eval.lossless_check 53132055702087
+E eval.lossless_check 53134907588114

@@ -1,0 +1,2 @@
+AtlasFrameIndex = 0
+PointCloudFrameOrderCntVal = 0, NumProjPoints = 1057609, NumRawPoints = 0, NumEomPoints = 0, MD5 checksum = e66efc6cba4cd70fb74dfcd7af16acaa

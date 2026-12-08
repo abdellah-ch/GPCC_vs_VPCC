@@ -1,0 +1,1081 @@
+# CMD: /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2-probes/bin/PccAppEncoder --configurationFolder=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/ --config=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/common/ctc-common.cfg --config=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/condition/ctc-all-intra.cfg --config=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/sequence/soldier_vox10.cfg --config=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/rate/ctc-r3.cfg --uncompressedDataFolder=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/input/ --uncompressedDataPath=soldier_%04d.ply --startFrameNumber=690 --frameCount=1 --compressedStreamPath=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream.bin --nbThread=1 --computeMetrics=0 --computeChecksum=0 --gridBasedSegmentation=1 --voxelDimensionGridBasedSegmentation=8
+PccAppEncoder v25.0
+
+Info: Using external color space conversion
+absoluteD1_ should be true when multipleStreams_ is false
+absoluteT1 should be true when absoluteD1 is true
++ Parameters
+	 profileToolSet                             1
+	 profileReconstructionIdc                   1
+	 rawPointsPatch                             0
+	 noAttributes                               0
+	 attribute Colour Plane                     420
+	 enhancedOccupancyMapCode                   0
+	 useRawPointsSeparateVideo                  0
+	 uncompressedDataPath                       /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/input/soldier_%04d.ply
+	 compressedStreamPath                       /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream.bin
+	 reconstructedDataPath                      
+	 frameCount                                 1
+	 mapCountMinus1                             1
+	 startFrameNumber                           690
+	 groupOfFramesSize                          32
+	 colorTransform                             0
+	 nbThread                                   1
+	 keepIntermediateFiles                      0
+	 multipleStreams                            0
+	 multipleStreams                            0
+	 videoEncoderInternalBitdepth               10
+	 forcedSsvhUnitSizePrecisionBytes           0
+	 constrainedPack                            0
+	 maxNumRefPatchList                         1
+	 maxNumRefIndex                             1
+	 Segmentation
+	   gridBasedSegmentation                    1
+	   voxelDimensionGridBasedSegmentation      8
+	   nnNormalEstimation                       16
+	   normalOrientation                        1
+	   gridBasedRefineSegmentation              1
+	   maxNNCountRefineSegmentation             1024
+	   iterationCountRefineSegmentation         10
+	   voxelDimensionRefineSegmentation         2
+	   searchRadiusRefineSegmentation           192
+	   occupancyResolution                      16
+	   enablePatchSplitting                     1
+	   maxPatchSize                             1024
+	   quantization step for patch size         1<<4, 1<<4
+	   minPointCountPerCCPatchSegmentation      16
+	   maxNNCountPatchSegmentation              16
+	   surfaceThickness                         4
+	   maxAllowedDist2RawPointsDetection        9
+	   maxAllowedDist2RawPointsSelection        1
+	   lambdaRefineSegmentation                 3
+	   depthQuantizationStep                    64
+	   highGradientSeparation                   0
+	 Packing
+	   minimumImageWidth                        1280
+	   minimumImageHeight                       1280
+	   log2MaxAtlasFrameOrderCntLsb             10
+	   packingStrategy                          1
+	   useEightOrientations                     0
+	   safeGuardDistance                        0
+	   globalPatchAllocation                    0
+	   patchPrecedenceOrder                     0
+	   lowDelayEncoding                         0
+	   attributeBGFill                          1
+	   geometryPadding                          0
+	 Video encoding
+	   geometryQP                               24
+	   attributeQP                              32
+	   usePccRDO                                0
+	   colorSpaceConversionPath                 
+	   videoEncoderOccupancyPath                
+	   videoEncoderGeometryPath                 
+	   videoEncoderAttributePath                
+	   videoEncoderOccupancyCodecId             4
+	   videoEncoderGeometryCodecId              4
+	   videoEncoderAttributeCodecId             4
+	   geometryConfig                           /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-geometry-ai.cfg
+	   attributeConfig                           /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-attribute-ai.cfg
+	   colorSpaceConversionConfig               /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hdrconvert/rgb444toyuv420.cfg
+	   inverseColorSpaceConversionConfig        /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hdrconvert/yuv420toyuv444_16bit.cfg
+	   apply3dMotionCompensation                1
+	 Dilation
+	   GroupDilation                            1
+	 Occupancy map encoding 
+	   maxCandidateCount                        4
+	   occupancyPrecision                       4
+	   occupancyMapConfig           /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-occupancy-map-ai-main10.cfg
+	   occupancyMapQP                           8
+	   EOMFixBitCount                           2
+	   occupancyMapRefinement                   0
+	 Lossy occupancy Map coding
+	   Lossy occupancy map offset               0
+	   Lossy occupancy map threshold            0
+	   Lossy occupancy map prefilter            0
+	 Decoded Atlas Information Hash             0
+	 Geometry smoothing                         
+	   flagGeometrySmoothing                    1
+	   gridSmoothing                            1
+	   gridSize                                 8
+	   thresholdSmoothing                       64
+	   patchExpansion                           0
+	 Color smoothing
+	   flagColorSmoothing                       0
+	 Color pre-smoothing                        
+	   thresholdColorPreSmoothing               10
+	   thresholdColorPreSmoothingLocalEntropy   4.5
+	   radius2ColorPreSmoothing                 64
+	   neighborCountColorPreSmoothing           64
+	   flagColorPreSmoothing                    1
+	 Coloring
+	   bestColorSearchRange                     0
+	   numNeighborsColorTransferFwd             8
+	   numNeighborsColorTransferBwd             1
+	   useDistWeightedAverageFwd                1
+	   useDistWeightedAverageBwd                1
+	   skipAvgIfIdenticalSourcePointPresentFwd  1
+	   skipAvgIfIdenticalSourcePointPresentBwd  1
+	   distOffsetFwd                            4
+	   distOffsetBwd                            4
+	   geometryDist2ThresholdFwd                1000
+	   geometryDist2ThresholdBwd                1000
+	   maxColorDist2Fwd                         1000
+	   maxColorDist2Bwd                         1000
+	   patchColorSubsampling                    0
+	   excludeColorOutlier                      0
+	 Reconstruction 
+	   removeDuplicatePoints                    1
+	   pointLocalReconstruction                 0
+	     plrlNumberOfModes                      6
+	     patchSize                              9
+	   singleMapPixelInterleaving               0
+	   rawPointReconstruction                   1
+	   eomPointReconstruction                   1
+	   attrTransferFilter                       1
+	 surface Separation                         0
+	 Lossy raw points patch                     
+	   lossyRawPointsPatch                      0
+	   minNormSumOfInvDist4MPSelection          0.36
+	   lossyRawPointPatchGeoQP                  0
+	 raw points sorting                         
+	   mortonOrderSortRawPoints                 0
+	 Enhanced projection plane                  1
+	 AdditionalProjectionPlane                  
+	   additionalProjectionPlaneMode            0
+	   partialAdditionalProjectionPlane         0.15
+	 Geometry 2D and 3D bitdepths               
+	   geometry3dCoordinatesBitdepth            10
+	   geometryNominal2dBitdepth                8
+	 Image partitions and tiles                 
+	 tileSegmentationType                       0
+	 Point cloud partitions and tiles           
+	   enablePointCloudPartitioning             0
+	 Patch block filtering
+	   pbfEnableFlag                            0
+	   pbfPassesCount                           0
+	   pbfFilterSize                            0
+	   pbfLog2Threshold                         2
+	 Profile tier level
+	   tierFlag                                 0
+	   profileCodecGroupIdc                     1
+	   profileToolsetIdc                        1
+	   profileReconstructionIdc                 1
+	      pixelDeinterleavingType             : 1
+	      pointLocalReconstructionType        : 1
+	      reconstructEomType                  : 1
+	      duplicatedPointRemovalType          : 1
+	      reconstructRawType                  : 1
+	      applyGeoSmoothingType               : 1
+	      applyAttrSmoothingType              : 1
+	      applyAttrTransferFilterType         : 1
+	      applyOccupanySynthesisType          : 0
+	   levelIdc                                 30
+	   avcCodecIdIndex                          0
+	   hevcCodecIdIndex                         1
+	   shvcCodecIdIndex                         2
+	   vvcCodecIdIndex                          3
+
++ Parameters
+	   computeChecksum                      0
+	   computeMetrics                       0
+	   startFrameNumber                     0
+	   frameCount                           0
+	   uncompressedDataPath                 
+	   reconstructedDataPath                
+	   normalDataPath                       
+	   nbThread                             0
+	   resolution                           1023
+	   dropDuplicates                       2
+	   neighborsProc                        1
+	   computeC2c                           1
+	   computeC2p                           1
+	   computeColor                         1
+	   computeLidar                         0
+	   computeReflectance                   0
+	   computeHausdorff                     0
+
+Compressing 0 frames 690 -> 691...
+
+============= FRAME 0 ============= 
+  Converting points to voxels... [done]
+  Computing normals for original point cloud... [done]
+  Computing initial segmentation... [done]
+  Refining segmentation (grid-based)... [done]
+  Applying voxels' data to points... [done]
+  Patch segmentation... 
+	 Computing adjacency info... [done]
+
+	 Extracting patches... 1089091
+		 CC 0 -> 200401
+		 CC 1 -> 81506
+		 CC 2 -> 110
+		 CC 3 -> 177546
+		 CC 4 -> 80
+		 CC 5 -> 374427
+		 CC 6 -> 76459
+		 CC 7 -> 82
+		 CC 8 -> 118
+		 CC 9 -> 177439
+		 CC 10 -> 49
+		 CC 11 -> 24
+		 CC 12 -> 27
+		 CC 13 -> 80
+		 CC 14 -> 28
+		 CC 15 -> 37
+		 CC 16 -> 123
+		 CC 17 -> 17
+		 CC 18 -> 111
+		 CC 19 -> 182
+		 CC 20 -> 18
+		 CC 21 -> 35
+		 CC 22 -> 146
+ # CC 23
+		 Patch 0 ->(d1,u1,v1)=( 64 , 21 , 3 )(dd,du,dv)=( 127 , 271 , 854 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 1 ->(d1,u1,v1)=( 256 , 21 , 3 )(dd,du,dv)=( 127 , 234 , 396 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 2 ->(d1,u1,v1)=( 192 , 163 , 140 )(dd,du,dv)=( 63 , 5 , 13 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 3 ->(d1,u1,v1)=( 0 , 125 , 317 )(dd,du,dv)=( 191 , 215 , 658 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 4 ->(d1,u1,v1)=( 128 , 164 , 308 )(dd,du,dv)=( 63 , 8 , 8 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 5 ->(d1,u1,v1)=( 576 , 98 , 308 )(dd,du,dv)=( 191 , 409 , 669 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 6 ->(d1,u1,v1)=( 192 , 180 , 5 )(dd,du,dv)=( 191 , 198 , 383 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 7 ->(d1,u1,v1)=( 128 , 68 , 476 )(dd,du,dv)=( 63 , 8 , 8 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 8 ->(d1,u1,v1)=( 256 , 199 , 396 )(dd,du,dv)=( 63 , 13 , 7 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 9 ->(d1,u1,v1)=( 448 , 65 , 5 )(dd,du,dv)=( 191 , 313 , 831 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 10 ->(d1,u1,v1)=( 320 , 232 , 284 )(dd,du,dv)=( 63 , 4 , 5 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 11 ->(d1,u1,v1)=( 320 , 116 , 468 )(dd,du,dv)=( 63 , 3 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 12 ->(d1,u1,v1)=( 256 , 124 , 676 )(dd,du,dv)=( 63 , 3 , 8 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 13 ->(d1,u1,v1)=( 128 , 44 , 524 )(dd,du,dv)=( 63 , 8 , 8 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 14 ->(d1,u1,v1)=( 128 , 60 , 572 )(dd,du,dv)=( 63 , 3 , 8 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 15 ->(d1,u1,v1)=( 128 , 252 , 605 )(dd,du,dv)=( 63 , 5 , 7 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 16 ->(d1,u1,v1)=( 64 , 299 , 692 )(dd,du,dv)=( 63 , 9 , 16 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 17 ->(d1,u1,v1)=( 256 , 146 , 828 )(dd,du,dv)=( 63 , 2 , 6 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 18 ->(d1,u1,v1)=( 320 , 211 , 578 )(dd,du,dv)=( 63 , 17 , 4 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 19 ->(d1,u1,v1)=( 256 , 316 , 620 )(dd,du,dv)=( 63 , 8 , 16 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 20 ->(d1,u1,v1)=( 448 , 295 , 688 )(dd,du,dv)=( 63 , 5 , 4 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 21 ->(d1,u1,v1)=( 320 , 283 , 875 )(dd,du,dv)=( 63 , 1 , 28 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 22 ->(d1,u1,v1)=( 320 , 287 , 905 )(dd,du,dv)=( 63 , 13 , 8 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 23
+ # resampled 842438
+ # raw points 362487
+		 CC 0 -> 2059
+		 CC 1 -> 223
+		 CC 2 -> 54
+		 CC 3 -> 3936
+		 CC 4 -> 62
+		 CC 5 -> 108
+		 CC 6 -> 277
+		 CC 7 -> 530
+		 CC 8 -> 19
+		 CC 9 -> 58
+		 CC 10 -> 221
+		 CC 11 -> 57
+		 CC 12 -> 1760
+		 CC 13 -> 310
+		 CC 14 -> 108
+		 CC 15 -> 119
+		 CC 16 -> 272
+		 CC 17 -> 270
+		 CC 18 -> 66
+		 CC 19 -> 43
+		 CC 20 -> 35
+		 CC 21 -> 234
+		 CC 22 -> 767
+		 CC 23 -> 271
+		 CC 24 -> 43
+		 CC 25 -> 240
+		 CC 26 -> 293738
+		 CC 27 -> 785
+		 CC 28 -> 371
+		 CC 29 -> 75
+		 CC 30 -> 30
+		 CC 31 -> 107
+		 CC 32 -> 28
+		 CC 33 -> 84
+		 CC 34 -> 21
+		 CC 35 -> 91
+		 CC 36 -> 115
+		 CC 37 -> 746
+		 CC 38 -> 428
+		 CC 39 -> 53
+		 CC 40 -> 183
+		 CC 41 -> 123
+		 CC 42 -> 2266
+		 CC 43 -> 207
+		 CC 44 -> 55
+		 CC 45 -> 447
+		 CC 46 -> 22
+		 CC 47 -> 51
+		 CC 48 -> 95
+		 CC 49 -> 56
+		 CC 50 -> 1083
+		 CC 51 -> 75
+		 CC 52 -> 3290
+		 CC 53 -> 52
+		 CC 54 -> 303
+		 CC 55 -> 38
+		 CC 56 -> 52
+		 CC 57 -> 79
+		 CC 58 -> 906
+		 CC 59 -> 257
+		 CC 60 -> 225
+		 CC 61 -> 51
+		 CC 62 -> 525
+		 CC 63 -> 51
+		 CC 64 -> 10098
+		 CC 65 -> 51
+		 CC 66 -> 187
+		 CC 67 -> 262
+		 CC 68 -> 800
+		 CC 69 -> 857
+		 CC 70 -> 78
+		 CC 71 -> 190
+		 CC 72 -> 1377
+		 CC 73 -> 132
+		 CC 74 -> 142
+		 CC 75 -> 240
+		 CC 76 -> 162
+		 CC 77 -> 46
+		 CC 78 -> 183
+		 CC 79 -> 43
+		 CC 80 -> 179
+		 CC 81 -> 162
+		 CC 82 -> 241
+		 CC 83 -> 108
+		 CC 84 -> 948
+		 CC 85 -> 619
+		 CC 86 -> 4713
+		 CC 87 -> 427
+		 CC 88 -> 408
+		 CC 89 -> 7153
+		 CC 90 -> 386
+		 CC 91 -> 231
+		 CC 92 -> 37
+		 CC 93 -> 99
+		 CC 94 -> 4328
+		 CC 95 -> 42
+		 CC 96 -> 275
+		 CC 97 -> 46
+		 CC 98 -> 231
+ # CC 99
+		 Patch 23 ->(d1,u1,v1)=( 64 , 136 , 99 )(dd,du,dv)=( 127 , 47 , 81 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 24 ->(d1,u1,v1)=( 128 , 22 , 11 )(dd,du,dv)=( 63 , 19 , 15 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 25 ->(d1,u1,v1)=( 192 , 56 , 6 )(dd,du,dv)=( 63 , 24 , 2 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 26 ->(d1,u1,v1)=( 192 , 45 , 3 )(dd,du,dv)=( 63 , 149 , 57 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 27 ->(d1,u1,v1)=( 192 , 27 , 44 )(dd,du,dv)=( 63 , 4 , 11 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 28 ->(d1,u1,v1)=( 128 , 42 , 91 )(dd,du,dv)=( 63 , 8 , 22 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 29 ->(d1,u1,v1)=( 192 , 50 , 97 )(dd,du,dv)=( 63 , 33 , 24 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 30 ->(d1,u1,v1)=( 192 , 113 , 63 )(dd,du,dv)=( 63 , 41 , 37 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 31 ->(d1,u1,v1)=( 128 , 124 , 78 )(dd,du,dv)=( 63 , 3 , 3 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 32 ->(d1,u1,v1)=( 128 , 148 , 6 )(dd,du,dv)=( 63 , 12 , 2 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 33 ->(d1,u1,v1)=( 128 , 132 , 33 )(dd,du,dv)=( 63 , 22 , 16 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 34 ->(d1,u1,v1)=( 128 , 126 , 83 )(dd,du,dv)=( 63 , 7 , 5 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 35 ->(d1,u1,v1)=( 192 , 156 , 108 )(dd,du,dv)=( 63 , 27 , 67 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 36 ->(d1,u1,v1)=( 128 , 68 , 133 )(dd,du,dv)=( 63 , 22 , 46 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 37 ->(d1,u1,v1)=( 192 , 63 , 132 )(dd,du,dv)=( 63 , 12 , 16 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 38 ->(d1,u1,v1)=( 192 , 76 , 148 )(dd,du,dv)=( 63 , 11 , 14 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 39 ->(d1,u1,v1)=( 128 , 92 , 186 )(dd,du,dv)=( 63 , 29 , 49 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 40 ->(d1,u1,v1)=( 128 , 204 , 181 )(dd,du,dv)=( 63 , 31 , 27 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 41 ->(d1,u1,v1)=( 192 , 220 , 194 )(dd,du,dv)=( 63 , 8 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 42 ->(d1,u1,v1)=( 192 , 230 , 204 )(dd,du,dv)=( 63 , 6 , 5 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 43 ->(d1,u1,v1)=( 128 , 236 , 208 )(dd,du,dv)=( 63 , 4 , 4 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 44 ->(d1,u1,v1)=( 128 , 121 , 325 )(dd,du,dv)=( 63 , 13 , 32 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 45 ->(d1,u1,v1)=( 192 , 145 , 269 )(dd,du,dv)=( 63 , 17 , 28 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 46 ->(d1,u1,v1)=( 128 , 139 , 274 )(dd,du,dv)=( 63 , 19 , 30 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 47 ->(d1,u1,v1)=( 192 , 132 , 313 )(dd,du,dv)=( 63 , 2 , 10 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 48 ->(d1,u1,v1)=( 128 , 250 , 278 )(dd,du,dv)=( 63 , 8 , 40 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 49 ->(d1,u1,v1)=( 576 , 98 , 308 )(dd,du,dv)=( 191 , 404 , 669 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 50 ->(d1,u1,v1)=( 128 , 226 , 372 )(dd,du,dv)=( 63 , 22 , 48 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 51 ->(d1,u1,v1)=( 64 , 138 , 461 )(dd,du,dv)=( 63 , 35 , 9 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 52 ->(d1,u1,v1)=( 192 , 236 , 385 )(dd,du,dv)=( 63 , 8 , 10 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 53 ->(d1,u1,v1)=( 128 , 258 , 331 )(dd,du,dv)=( 63 , 2 , 9 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 54 ->(d1,u1,v1)=( 384 , 210 , 7 )(dd,du,dv)=( 63 , 27 , 6 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 55 ->(d1,u1,v1)=( 320 , 224 , 8 )(dd,du,dv)=( 63 , 9 , 1 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 56 ->(d1,u1,v1)=( 320 , 232 , 5 )(dd,du,dv)=( 63 , 23 , 3 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 57 ->(d1,u1,v1)=( 320 , 202 , 16 )(dd,du,dv)=( 63 , 2 , 4 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 58 ->(d1,u1,v1)=( 384 , 209 , 101 )(dd,du,dv)=( 63 , 4 , 15 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 59 ->(d1,u1,v1)=( 320 , 210 , 108 )(dd,du,dv)=( 63 , 8 , 18 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 60 ->(d1,u1,v1)=( 256 , 215 , 138 )(dd,du,dv)=( 127 , 17 , 40 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 61 ->(d1,u1,v1)=( 384 , 222 , 148 )(dd,du,dv)=( 63 , 22 , 30 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 62 ->(d1,u1,v1)=( 320 , 222 , 181 )(dd,du,dv)=( 63 , 2 , 18 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 63 ->(d1,u1,v1)=( 384 , 224 , 205 )(dd,du,dv)=( 63 , 4 , 40 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 64 ->(d1,u1,v1)=( 320 , 260 , 5 )(dd,du,dv)=( 63 , 24 , 4 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 65 ->(d1,u1,v1)=( 384 , 217 , 8 )(dd,du,dv)=( 63 , 161 , 15 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 66 ->(d1,u1,v1)=( 320 , 317 , 9 )(dd,du,dv)=( 63 , 38 , 2 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 67 ->(d1,u1,v1)=( 320 , 314 , 45 )(dd,du,dv)=( 63 , 10 , 5 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 68 ->(d1,u1,v1)=( 384 , 308 , 36 )(dd,du,dv)=( 63 , 58 , 15 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 69 ->(d1,u1,v1)=( 320 , 356 , 11 )(dd,du,dv)=( 63 , 6 , 1 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 70 ->(d1,u1,v1)=( 320 , 363 , 12 )(dd,du,dv)=( 63 , 9 , 3 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 71 ->(d1,u1,v1)=( 320 , 331 , 37 )(dd,du,dv)=( 63 , 24 , 3 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 72 ->(d1,u1,v1)=( 384 , 331 , 38 )(dd,du,dv)=( 63 , 16 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 73 ->(d1,u1,v1)=( 256 , 276 , 84 )(dd,du,dv)=( 127 , 17 , 51 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 74 ->(d1,u1,v1)=( 384 , 286 , 77 )(dd,du,dv)=( 63 , 2 , 17 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 75 ->(d1,u1,v1)=( 256 , 284 , 156 )(dd,du,dv)=( 127 , 56 , 136 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 76 ->(d1,u1,v1)=( 320 , 281 , 133 )(dd,du,dv)=( 63 , 11 , 4 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 77 ->(d1,u1,v1)=( 320 , 301 , 131 )(dd,du,dv)=( 63 , 7 , 36 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 78 ->(d1,u1,v1)=( 384 , 301 , 180 )(dd,du,dv)=( 63 , 4 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 79 ->(d1,u1,v1)=( 384 , 300 , 198 )(dd,du,dv)=( 63 , 3 , 6 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 80 ->(d1,u1,v1)=( 384 , 297 , 204 )(dd,du,dv)=( 63 , 6 , 17 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 81 ->(d1,u1,v1)=( 384 , 182 , 303 )(dd,du,dv)=( 127 , 52 , 40 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 82 ->(d1,u1,v1)=( 256 , 228 , 277 )(dd,du,dv)=( 127 , 11 , 21 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 83 ->(d1,u1,v1)=( 384 , 221 , 281 )(dd,du,dv)=( 127 , 18 , 21 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 84 ->(d1,u1,v1)=( 384 , 229 , 260 )(dd,du,dv)=( 63 , 7 , 10 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 85 ->(d1,u1,v1)=( 384 , 310 , 281 )(dd,du,dv)=( 127 , 30 , 67 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 86 ->(d1,u1,v1)=( 320 , 316 , 348 )(dd,du,dv)=( 63 , 5 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 87 ->(d1,u1,v1)=( 64 , 98 , 511 )(dd,du,dv)=( 127 , 103 , 100 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 88 ->(d1,u1,v1)=( 64 , 191 , 531 )(dd,du,dv)=( 63 , 6 , 12 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 89 ->(d1,u1,v1)=( 128 , 83 , 574 )(dd,du,dv)=( 63 , 26 , 6 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 90 ->(d1,u1,v1)=( 0 , 154 , 567 )(dd,du,dv)=( 127 , 9 , 25 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 91 ->(d1,u1,v1)=( 64 , 156 , 585 )(dd,du,dv)=( 63 , 36 , 20 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 92 ->(d1,u1,v1)=( 64 , 109 , 624 )(dd,du,dv)=( 127 , 43 , 14 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 93 ->(d1,u1,v1)=( 64 , 164 , 635 )(dd,du,dv)=( 63 , 34 , 2 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 94 ->(d1,u1,v1)=( 64 , 236 , 565 )(dd,du,dv)=( 63 , 38 , 2 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 95 ->(d1,u1,v1)=( 64 , 233 , 586 )(dd,du,dv)=( 63 , 59 , 19 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 96 ->(d1,u1,v1)=( 128 , 211 , 513 )(dd,du,dv)=( 63 , 10 , 10 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 97 ->(d1,u1,v1)=( 128 , 237 , 693 )(dd,du,dv)=( 63 , 13 , 10 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 98 ->(d1,u1,v1)=( 384 , 176 , 641 )(dd,du,dv)=( 63 , 9 , 14 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 99 ->(d1,u1,v1)=( 128 , 148 , 789 )(dd,du,dv)=( 63 , 13 , 19 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 100 ->(d1,u1,v1)=( 128 , 164 , 796 )(dd,du,dv)=( 63 , 9 , 4 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 101 ->(d1,u1,v1)=( 128 , 166 , 804 )(dd,du,dv)=( 63 , 24 , 9 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 102 ->(d1,u1,v1)=( 128 , 237 , 824 )(dd,du,dv)=( 63 , 7 , 3 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 103 ->(d1,u1,v1)=( 128 , 175 , 829 )(dd,du,dv)=( 127 , 12 , 7 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 104 ->(d1,u1,v1)=( 192 , 149 , 846 )(dd,du,dv)=( 63 , 22 , 5 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 105 ->(d1,u1,v1)=( 192 , 157 , 846 )(dd,du,dv)=( 63 , 48 , 11 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 106 ->(d1,u1,v1)=( 192 , 177 , 838 )(dd,du,dv)=( 63 , 12 , 7 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 107 ->(d1,u1,v1)=( 192 , 175 , 868 )(dd,du,dv)=( 127 , 30 , 96 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 108 ->(d1,u1,v1)=( 128 , 194 , 804 )(dd,du,dv)=( 63 , 63 , 9 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 109 ->(d1,u1,v1)=( 128 , 242 , 833 )(dd,du,dv)=( 191 , 73 , 138 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 110 ->(d1,u1,v1)=( 192 , 240 , 894 )(dd,du,dv)=( 63 , 33 , 21 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 111 ->(d1,u1,v1)=( 192 , 212 , 969 )(dd,du,dv)=( 127 , 37 , 6 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 112 ->(d1,u1,v1)=( 384 , 66 , 517 )(dd,du,dv)=( 127 , 115 , 80 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 113 ->(d1,u1,v1)=( 64 , 252 , 620 )(dd,du,dv)=( 63 , 34 , 11 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 114 ->(d1,u1,v1)=( 384 , 173 , 533 )(dd,du,dv)=( 127 , 5 , 38 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 115 ->(d1,u1,v1)=( 320 , 207 , 530 )(dd,du,dv)=( 63 , 5 , 4 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 116 ->(d1,u1,v1)=( 64 , 291 , 708 )(dd,du,dv)=( 63 , 19 , 12 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 117 ->(d1,u1,v1)=( 448 , 184 , 644 )(dd,du,dv)=( 127 , 82 , 77 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 118 ->(d1,u1,v1)=( 448 , 213 , 745 )(dd,du,dv)=( 63 , 6 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 119 ->(d1,u1,v1)=( 448 , 352 , 748 )(dd,du,dv)=( 63 , 21 , 29 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 120 ->(d1,u1,v1)=( 448 , 268 , 637 )(dd,du,dv)=( 63 , 8 , 7 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 121 ->(d1,u1,v1)=( 128 , 260 , 823 )(dd,du,dv)=( 63 , 24 , 11 ),Normal: 2 Direction: 0 EOM: 0
+ # patches 122
+ # resampled 912246
+ # raw points 280074
+		 CC 0 -> 236
+		 CC 1 -> 1102
+		 CC 2 -> 16
+		 CC 3 -> 258
+		 CC 4 -> 59
+		 CC 5 -> 118
+		 CC 6 -> 590
+		 CC 7 -> 116
+		 CC 8 -> 75
+		 CC 9 -> 51
+		 CC 10 -> 63
+		 CC 11 -> 183
+		 CC 12 -> 247596
+		 CC 13 -> 241
+		 CC 14 -> 65
+		 CC 15 -> 33
+		 CC 16 -> 78
+		 CC 17 -> 65
+		 CC 18 -> 1094
+		 CC 19 -> 233
+		 CC 20 -> 53
+		 CC 21 -> 306
+		 CC 22 -> 1466
+		 CC 23 -> 81
+		 CC 24 -> 58
+		 CC 25 -> 52
+		 CC 26 -> 5385
+		 CC 27 -> 336
+		 CC 28 -> 177
+		 CC 29 -> 305
+		 CC 30 -> 38
+		 CC 31 -> 49
+		 CC 32 -> 254
+		 CC 33 -> 65
+		 CC 34 -> 492
+		 CC 35 -> 3214
+		 CC 36 -> 1859
+		 CC 37 -> 396
+		 CC 38 -> 36
+		 CC 39 -> 73
+		 CC 40 -> 53
+		 CC 41 -> 384
+		 CC 42 -> 72
+		 CC 43 -> 202
+		 CC 44 -> 105
+		 CC 45 -> 123
+ # CC 46
+		 Patch 122 ->(d1,u1,v1)=( 64 , 162 , 146 )(dd,du,dv)=( 127 , 12 , 24 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 123 ->(d1,u1,v1)=( 192 , 101 , 5 )(dd,du,dv)=( 63 , 86 , 7 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 124 ->(d1,u1,v1)=( 128 , 148 , 6 )(dd,du,dv)=( 63 , 6 , 2 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 125 ->(d1,u1,v1)=( 192 , 153 , 33 )(dd,du,dv)=( 63 , 33 , 3 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 126 ->(d1,u1,v1)=( 64 , 149 , 113 )(dd,du,dv)=( 127 , 11 , 11 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 127 ->(d1,u1,v1)=( 128 , 151 , 99 )(dd,du,dv)=( 63 , 8 , 17 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 128 ->(d1,u1,v1)=( 192 , 158 , 111 )(dd,du,dv)=( 63 , 9 , 56 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 129 ->(d1,u1,v1)=( 128 , 160 , 119 )(dd,du,dv)=( 63 , 4 , 13 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 130 ->(d1,u1,v1)=( 192 , 164 , 150 )(dd,du,dv)=( 63 , 8 , 7 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 131 ->(d1,u1,v1)=( 128 , 210 , 186 )(dd,du,dv)=( 63 , 10 , 8 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 132 ->(d1,u1,v1)=( 192 , 150 , 284 )(dd,du,dv)=( 63 , 6 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 133 ->(d1,u1,v1)=( 192 , 148 , 277 )(dd,du,dv)=( 63 , 13 , 18 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 134 ->(d1,u1,v1)=( 512 , 98 , 308 )(dd,du,dv)=( 191 , 336 , 669 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 135 ->(d1,u1,v1)=( 320 , 219 , 143 )(dd,du,dv)=( 63 , 13 , 25 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 136 ->(d1,u1,v1)=( 384 , 228 , 151 )(dd,du,dv)=( 63 , 9 , 14 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 137 ->(d1,u1,v1)=( 384 , 224 , 212 )(dd,du,dv)=( 63 , 1 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 138 ->(d1,u1,v1)=( 384 , 284 , 9 )(dd,du,dv)=( 63 , 21 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 139 ->(d1,u1,v1)=( 320 , 317 , 9 )(dd,du,dv)=( 63 , 25 , 1 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 140 ->(d1,u1,v1)=( 384 , 287 , 9 )(dd,du,dv)=( 63 , 66 , 2 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 141 ->(d1,u1,v1)=( 384 , 339 , 11 )(dd,du,dv)=( 63 , 31 , 3 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 142 ->(d1,u1,v1)=( 384 , 340 , 37 )(dd,du,dv)=( 63 , 16 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 143 ->(d1,u1,v1)=( 320 , 279 , 89 )(dd,du,dv)=( 63 , 11 , 41 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 144 ->(d1,u1,v1)=( 256 , 285 , 161 )(dd,du,dv)=( 127 , 23 , 53 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 145 ->(d1,u1,v1)=( 256 , 339 , 280 )(dd,du,dv)=( 127 , 1 , 12 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 146 ->(d1,u1,v1)=( 384 , 338 , 292 )(dd,du,dv)=( 127 , 2 , 9 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 147 ->(d1,u1,v1)=( 320 , 319 , 332 )(dd,du,dv)=( 63 , 5 , 8 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 148 ->(d1,u1,v1)=( 64 , 101 , 513 )(dd,du,dv)=( 127 , 96 , 94 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 149 ->(d1,u1,v1)=( 128 , 109 , 627 )(dd,du,dv)=( 63 , 41 , 10 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 150 ->(d1,u1,v1)=( 64 , 164 , 586 )(dd,du,dv)=( 63 , 15 , 15 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 151 ->(d1,u1,v1)=( 64 , 234 , 588 )(dd,du,dv)=( 63 , 52 , 9 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 152 ->(d1,u1,v1)=( 128 , 214 , 513 )(dd,du,dv)=( 63 , 7 , 9 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 153 ->(d1,u1,v1)=( 384 , 177 , 643 )(dd,du,dv)=( 63 , 6 , 11 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 154 ->(d1,u1,v1)=( 384 , 189 , 656 )(dd,du,dv)=( 63 , 30 , 34 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 155 ->(d1,u1,v1)=( 128 , 176 , 831 )(dd,du,dv)=( 127 , 11 , 5 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 156 ->(d1,u1,v1)=( 192 , 249 , 836 )(dd,du,dv)=( 63 , 26 , 24 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 157 ->(d1,u1,v1)=( 384 , 92 , 545 )(dd,du,dv)=( 127 , 89 , 52 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 158 ->(d1,u1,v1)=( 384 , 189 , 645 )(dd,du,dv)=( 63 , 58 , 67 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 159 ->(d1,u1,v1)=( 384 , 306 , 745 )(dd,du,dv)=( 63 , 15 , 29 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 160 ->(d1,u1,v1)=( 384 , 254 , 647 )(dd,du,dv)=( 63 , 6 , 5 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 161 ->(d1,u1,v1)=( 192 , 276 , 840 )(dd,du,dv)=( 127 , 5 , 10 ),Normal: 2 Direction: 0 EOM: 0
+		 Patch 162 ->(d1,u1,v1)=( 384 , 293 , 781 )(dd,du,dv)=( 63 , 4 , 10 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 163 ->(d1,u1,v1)=( 384 , 310 , 779 )(dd,du,dv)=( 63 , 14 , 22 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 164 ->(d1,u1,v1)=( 384 , 305 , 820 )(dd,du,dv)=( 63 , 7 , 5 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 165 ->(d1,u1,v1)=( 448 , 360 , 760 )(dd,du,dv)=( 127 , 12 , 32 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 166 ->(d1,u1,v1)=( 448 , 331 , 855 )(dd,du,dv)=( 63 , 14 , 1 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 167 ->(d1,u1,v1)=( 512 , 457 , 796 )(dd,du,dv)=( 63 , 4 , 11 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 168
+ # resampled 1045030
+ # raw points 145757
+		 CC 0 -> 115
+		 CC 1 -> 104
+		 CC 2 -> 212
+		 CC 3 -> 148
+		 CC 4 -> 109450
+		 CC 5 -> 533
+		 CC 6 -> 82
+		 CC 7 -> 35
+		 CC 8 -> 719
+		 CC 9 -> 733
+		 CC 10 -> 415
+		 CC 11 -> 852
+		 CC 12 -> 8750
+		 CC 13 -> 360
+		 CC 14 -> 246
+		 CC 15 -> 583
+		 CC 16 -> 682
+		 CC 17 -> 129
+		 CC 18 -> 6106
+		 CC 19 -> 146
+ # CC 20
+		 Patch 168 ->(d1,u1,v1)=( 192 , 118 , 5 )(dd,du,dv)=( 63 , 30 , 2 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 169 ->(d1,u1,v1)=( 192 , 157 , 34 )(dd,du,dv)=( 63 , 18 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 170 ->(d1,u1,v1)=( 192 , 144 , 8 )(dd,du,dv)=( 63 , 28 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 171 ->(d1,u1,v1)=( 192 , 163 , 9 )(dd,du,dv)=( 63 , 24 , 3 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 172 ->(d1,u1,v1)=( 384 , 125 , 308 )(dd,du,dv)=( 191 , 308 , 569 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 173 ->(d1,u1,v1)=( 384 , 303 , 10 )(dd,du,dv)=( 63 , 45 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 174 ->(d1,u1,v1)=( 384 , 344 , 11 )(dd,du,dv)=( 63 , 13 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 175 ->(d1,u1,v1)=( 320 , 288 , 92 )(dd,du,dv)=( 63 , 1 , 7 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 176 ->(d1,u1,v1)=( 320 , 290 , 177 )(dd,du,dv)=( 63 , 12 , 34 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 177 ->(d1,u1,v1)=( 64 , 113 , 563 )(dd,du,dv)=( 127 , 45 , 30 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 178 ->(d1,u1,v1)=( 320 , 116 , 664 )(dd,du,dv)=( 63 , 14 , 20 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 179 ->(d1,u1,v1)=( 384 , 99 , 662 )(dd,du,dv)=( 127 , 23 , 71 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 180 ->(d1,u1,v1)=( 320 , 172 , 866 )(dd,du,dv)=( 127 , 142 , 111 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 181 ->(d1,u1,v1)=( 320 , 185 , 887 )(dd,du,dv)=( 63 , 35 , 16 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 182 ->(d1,u1,v1)=( 384 , 108 , 588 )(dd,du,dv)=( 127 , 27 , 6 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 183 ->(d1,u1,v1)=( 384 , 216 , 646 )(dd,du,dv)=( 63 , 31 , 42 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 184 ->(d1,u1,v1)=( 320 , 261 , 654 )(dd,du,dv)=( 63 , 39 , 32 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 185 ->(d1,u1,v1)=( 320 , 257 , 727 )(dd,du,dv)=( 63 , 29 , 12 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 186 ->(d1,u1,v1)=( 448 , 362 , 701 )(dd,du,dv)=( 191 , 52 , 103 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 187 ->(d1,u1,v1)=( 448 , 404 , 804 )(dd,du,dv)=( 63 , 16 , 14 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 188
+ # resampled 1153164
+ # raw points 43145
+		 CC 0 -> 71
+		 CC 1 -> 341
+		 CC 2 -> 381
+		 CC 3 -> 187
+		 CC 4 -> 305
+		 CC 5 -> 158
+		 CC 6 -> 5207
+		 CC 7 -> 244
+		 CC 8 -> 106
+		 CC 9 -> 277
+		 CC 10 -> 58
+		 CC 11 -> 672
+		 CC 12 -> 117
+		 CC 13 -> 1230
+		 CC 14 -> 571
+		 CC 15 -> 67
+		 CC 16 -> 205
+		 CC 17 -> 2713
+		 CC 18 -> 2530
+		 CC 19 -> 137
+		 CC 20 -> 82
+		 CC 21 -> 168
+		 CC 22 -> 292
+		 CC 23 -> 2015
+		 CC 24 -> 210
+		 CC 25 -> 908
+		 CC 26 -> 2619
+		 CC 27 -> 146
+		 CC 28 -> 2454
+ # CC 29
+		 Patch 188 ->(d1,u1,v1)=( 192 , 145 , 8 )(dd,du,dv)=( 63 , 19 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 189 ->(d1,u1,v1)=( 256 , 234 , 385 )(dd,du,dv)=( 63 , 10 , 19 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 190 ->(d1,u1,v1)=( 320 , 246 , 395 )(dd,du,dv)=( 127 , 20 , 27 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 191 ->(d1,u1,v1)=( 256 , 242 , 458 )(dd,du,dv)=( 63 , 26 , 17 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 192 ->(d1,u1,v1)=( 384 , 310 , 10 )(dd,du,dv)=( 63 , 35 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 193 ->(d1,u1,v1)=( 64 , 114 , 575 )(dd,du,dv)=( 127 , 15 , 6 ),Normal: 0 Direction: 0 EOM: 0
+		 Patch 194 ->(d1,u1,v1)=( 320 , 151 , 564 )(dd,du,dv)=( 127 , 151 , 50 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 195 ->(d1,u1,v1)=( 320 , 109 , 666 )(dd,du,dv)=( 63 , 11 , 22 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 196 ->(d1,u1,v1)=( 320 , 235 , 572 )(dd,du,dv)=( 127 , 30 , 2 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 197 ->(d1,u1,v1)=( 320 , 171 , 706 )(dd,du,dv)=( 63 , 12 , 43 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 198 ->(d1,u1,v1)=( 256 , 173 , 846 )(dd,du,dv)=( 63 , 11 , 4 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 199 ->(d1,u1,v1)=( 320 , 178 , 919 )(dd,du,dv)=( 127 , 29 , 48 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 200 ->(d1,u1,v1)=( 320 , 183 , 882 )(dd,du,dv)=( 63 , 10 , 7 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 201 ->(d1,u1,v1)=( 320 , 213 , 769 )(dd,du,dv)=( 63 , 40 , 43 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 202 ->(d1,u1,v1)=( 320 , 192 , 811 )(dd,du,dv)=( 63 , 50 , 25 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 203 ->(d1,u1,v1)=( 320 , 225 , 773 )(dd,du,dv)=( 63 , 4 , 13 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 204 ->(d1,u1,v1)=( 320 , 213 , 971 )(dd,du,dv)=( 63 , 46 , 5 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 205 ->(d1,u1,v1)=( 320 , 288 , 708 )(dd,du,dv)=( 127 , 48 , 80 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 206 ->(d1,u1,v1)=( 320 , 345 , 631 )(dd,du,dv)=( 127 , 62 , 56 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 207 ->(d1,u1,v1)=( 320 , 367 , 648 )(dd,du,dv)=( 63 , 9 , 16 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 208 ->(d1,u1,v1)=( 320 , 354 , 692 )(dd,du,dv)=( 63 , 6 , 16 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 209 ->(d1,u1,v1)=( 320 , 364 , 657 )(dd,du,dv)=( 63 , 6 , 28 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 210 ->(d1,u1,v1)=( 320 , 364 , 690 )(dd,du,dv)=( 63 , 17 , 18 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 211 ->(d1,u1,v1)=( 384 , 362 , 704 )(dd,du,dv)=( 63 , 40 , 61 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 212 ->(d1,u1,v1)=( 320 , 428 , 646 )(dd,du,dv)=( 63 , 3 , 31 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 213 ->(d1,u1,v1)=( 320 , 398 , 684 )(dd,du,dv)=( 63 , 32 , 40 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 214 ->(d1,u1,v1)=( 320 , 256 , 800 )(dd,du,dv)=( 127 , 44 , 70 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 215 ->(d1,u1,v1)=( 320 , 283 , 855 )(dd,du,dv)=( 63 , 6 , 20 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 216 ->(d1,u1,v1)=( 320 , 272 , 884 )(dd,du,dv)=( 63 , 42 , 83 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 217
+ # resampled 1169184
+ # raw points 25418
+		 CC 0 -> 114
+		 CC 1 -> 575
+		 CC 2 -> 114
+		 CC 3 -> 48
+		 CC 4 -> 224
+		 CC 5 -> 20
+		 CC 6 -> 882
+		 CC 7 -> 692
+		 CC 8 -> 173
+		 CC 9 -> 116
+		 CC 10 -> 71
+		 CC 11 -> 74
+		 CC 12 -> 104
+		 CC 13 -> 1167
+		 CC 14 -> 89
+		 CC 15 -> 909
+ # CC 16
+		 Patch 217 ->(d1,u1,v1)=( 384 , 315 , 10 )(dd,du,dv)=( 63 , 29 , 1 ),Normal: 0 Direction: 1 EOM: 0
+		 Patch 218 ->(d1,u1,v1)=( 320 , 156 , 580 )(dd,du,dv)=( 127 , 28 , 17 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 219 ->(d1,u1,v1)=( 320 , 111 , 667 )(dd,du,dv)=( 63 , 8 , 18 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 220 ->(d1,u1,v1)=( 320 , 177 , 719 )(dd,du,dv)=( 63 , 2 , 9 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 221 ->(d1,u1,v1)=( 320 , 187 , 944 )(dd,du,dv)=( 127 , 18 , 20 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 222 ->(d1,u1,v1)=( 320 , 230 , 780 )(dd,du,dv)=( 63 , 4 , 4 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 223 ->(d1,u1,v1)=( 256 , 243 , 564 )(dd,du,dv)=( 63 , 54 , 20 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 224 ->(d1,u1,v1)=( 320 , 345 , 655 )(dd,du,dv)=( 127 , 27 , 24 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 225 ->(d1,u1,v1)=( 320 , 317 , 708 )(dd,du,dv)=( 127 , 11 , 12 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 226 ->(d1,u1,v1)=( 320 , 363 , 642 )(dd,du,dv)=( 63 , 10 , 12 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 227 ->(d1,u1,v1)=( 384 , 373 , 720 )(dd,du,dv)=( 63 , 5 , 11 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 228 ->(d1,u1,v1)=( 320 , 422 , 692 )(dd,du,dv)=( 63 , 6 , 11 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 229 ->(d1,u1,v1)=( 320 , 414 , 699 )(dd,du,dv)=( 63 , 11 , 16 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 230 ->(d1,u1,v1)=( 320 , 262 , 817 )(dd,du,dv)=( 127 , 38 , 28 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 231 ->(d1,u1,v1)=( 320 , 287 , 852 )(dd,du,dv)=( 63 , 4 , 14 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 232 ->(d1,u1,v1)=( 320 , 274 , 908 )(dd,du,dv)=( 63 , 39 , 58 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 233
+ # resampled 1171976
+ # raw points 21569
+		 CC 0 -> 377
+		 CC 1 -> 235
+		 CC 2 -> 115
+ # CC 3
+		 Patch 233 ->(d1,u1,v1)=( 320 , 345 , 660 )(dd,du,dv)=( 127 , 20 , 18 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 234 ->(d1,u1,v1)=( 256 , 262 , 828 )(dd,du,dv)=( 63 , 16 , 17 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 235 ->(d1,u1,v1)=( 320 , 300 , 922 )(dd,du,dv)=( 63 , 9 , 13 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 236
+ # resampled 1172244
+ # raw points 21127
+		 CC 0 -> 69
+		 CC 1 -> 102
+ # CC 2
+		 Patch 236 ->(d1,u1,v1)=( 256 , 354 , 661 )(dd,du,dv)=( 63 , 9 , 11 ),Normal: 2 Direction: 1 EOM: 0
+		 Patch 237 ->(d1,u1,v1)=( 256 , 348 , 668 )(dd,du,dv)=( 63 , 13 , 9 ),Normal: 2 Direction: 1 EOM: 0
+ # patches 238
+ # resampled 1172366
+ # raw points 20972
+ # CC 0
+[done]
+pointLocalReconstruction = 0 / 0 
+CODEC ID SET = occupancy: 4 geometry: 4 attributes: 4 
+CODEC ID SET = occupancy: 1 geometry: 1 attributes[0]: 1 
+frame 0 tile 0 packFlexible: actualImageSize 1280 x 1344
+	->tile 0 ImageSize 1280 x 1344
+resizeGeometryVideo 
+generateOccupancyMap frame 0: entireFrameSize:1280x1344
+Encoder convert : write420 without conversion: /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy_320x336_8bit_p420.yuv 
+Encode: video size = 320 x 336 num frames = 1 
+HMEncoder -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-occupancy-map-ai-main10.cfg --InputFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy_320x336_8bit_p420.yuv --InputBitDepth=8 --InputChromaFormat=420 --OutputBitDepth=8 --OutputBitDepthC=8 --FrameRate=30 --FrameSkip=0 --SourceWidth=320 --SourceHeight=336 --ConformanceWindowMode=1  --FramesToBeEncoded=1 --BitstreamFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.bin --ReconFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy_rec_320x336_8bit_p420.yuv --QP=8 --InternalBitDepth=8 --InternalBitDepthC=8
+******************************************************************
+** WARNING: --SEIDecodedPictureHash is now disabled by default. **
+**          Automatic verification of decoded pictures by a     **
+**          decoder requires this option to be enabled.         **
+******************************************************************
+****************************************************************************
+** WARNING: --HadamardME has been disabled due to the enabling of         **
+**          --CUTransquantBypassFlagForce                                 **
+****************************************************************************
+****************************************************************************
+** WARNING: --CUNoSplitIntraACT has been disabled                         **
+**  due to the disabling of --ColourTransform                             **
+****************************************************************************
+
+Input          File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy_320x336_8bit_p420.yuv
+Bitstream      File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.bin
+Reconstruction File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy_rec_320x336_8bit_p420.yuv
+PCCExt                                 : Disabled
+Real     Format                        : 320x336 30Hz
+Internal Format                        : 320x336 30Hz
+Sequence PSNR output                   : Linear average only
+Sequence MSE output                    : Disabled
+Frame MSE output                       : Disabled
+Print Clipped PSNR                     : Disabled
+MS-SSIM output                         : Disabled
+xPSNR calculation                      : Disabled
+Cabac-zero-word-padding                : Enabled
+Frame/Field                            : Frame based coding
+Frame index                            : 0 - 0 (1 frames)
+Profile                                : main10
+CU size / depth / total-depth          : 64 / 4 / 4
+RQT trans. size (min / max)            : 4 / 32
+Max RQT depth inter                    : 1
+Max RQT depth intra                    : 1
+Min PCM size                           : 8
+Motion search range                    : 512
+Intra period                           : 1
+Decoding refresh type                  : 0
+QP                                     : 8
+Max dQP signaling depth                : 0
+Cb QP Offset                           : 0
+Cr QP Offset                           : 0
+QP adaptation                          : 0 (range=0)
+GOP size                               : 1
+Input bit depth                        : (Y:8, C:8)
+MSB-extended bit depth                 : (Y:8, C:8)
+Internal bit depth                     : (Y:8, C:8)
+PCM sample bit depth                   : (Y:8, C:8)
+Intra reference smoothing              : Enabled
+diff_cu_chroma_qp_offset_depth         : -1
+extended_precision_processing_flag     : Disabled
+implicit_rdpcm_enabled_flag            : Disabled
+explicit_rdpcm_enabled_flag            : Disabled
+transform_skip_rotation_enabled_flag   : Disabled
+transform_skip_context_enabled_flag    : Disabled
+cross_component_prediction_enabled_flag: Disabled
+high_precision_offsets_enabled_flag    : Disabled
+persistent_rice_adaptation_enabled_flag: Disabled
+cabac_bypass_alignment_enabled_flag    : Disabled
+Intra block copying                    : Disabled
+Adaptive colour transform              : Disabled
+Palette mode                           : Disabled
+Cost function:                         : Sequence_level_lossless coding
+Motion Estimation                      : Diamond search
+HashME                                 : 0
+RateControl                            : 0
+WPMethod                               : 0
+Max Num Merge Candidates               : 5
+
+TOOL CFG: IBD:0 HAD:0 RDQ:1 RDQTS:1 RDpenalty:0 LQP:0 SQP:0 ASR:0 MinSearchWindow:8 RestrictMESampling:0 FEN:1 ECU:0 FDM:1 CFM:0 ESD:0 RQT:1 TransformSkip:1 TransformSkipFast:1 TransformSkipLog2MaxSize:2 Slice: M=0 SliceSegment: M=0 CIP:0 SAO:0 PCM:0 TransQuantBypassEnabled: =1WPP:0 WPB:0 PME:2  WaveFrontSynchro:0 WaveFrontSubstreams:1 ScalingList:0 TMVPMode:1 AQpS:0 SignBitHidingFlag:1 RecalQP:0TransQuantBypassInferTUSplit:0 CUNoSplitIntraACT:0  MvResControl:0
+
+                   Input ChromaFormatIDC =   4:2:0
+       Output (internal) ChromaFormatIDC =   4:2:0
+
+copy image from PCC: Shift = 0 ( 320x 336 =>  320x 336 S= 480 C:  160x 168 ) 
+POC    0 TId: 0 ( I-SLICE, nQP 8 QP 8 )      34880 bits [Y 999.9900 dB    U 999.9900 dB    V 999.9900 dB] [ET     0 ] [L0 ] [L1 ]
+
+
+SUMMARY --------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    a    1046.4000  999.9900  999.9900  999.9900  999.9900  
+
+
+I Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    i    1046.4000  999.9900  999.9900  999.9900  999.9900  
+
+
+P Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        0    p         -nan      -nan      -nan      -nan      -nan  
+
+
+B Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        0    b         -nan      -nan      -nan      -nan      -nan  
+
+RVM: 0.000
+Bytes written to file: 4360 (1046.400 kbps)
+Encoder convert : write420 without conversion: /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry_1280x1344_8bit_p420.yuv 
+Encode: video size = 1280 x 1344 num frames = 2 
+HMEncoder -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-geometry-ai.cfg --InputFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry_1280x1344_8bit_p420.yuv --InputBitDepth=8 --InputChromaFormat=420 --OutputBitDepth=8 --OutputBitDepthC=8 --FrameRate=30 --FrameSkip=0 --SourceWidth=1280 --SourceHeight=1344 --ConformanceWindowMode=1  --FramesToBeEncoded=2 --BitstreamFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry.bin --ReconFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry_rec_1280x1344_8bit_p420.yuv --QP=24 --InternalBitDepth=10 --InternalBitDepthC=10 --UsePccMotionEstimation=1 --BlockToPatchFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_blockToPatch.txt --OccupancyMapFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.txt --PatchInfoFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_patchInfo.txt
+****************************************************************************
+** WARNING: --CUNoSplitIntraACT has been disabled                         **
+**  due to the disabling of --ColourTransform                             **
+****************************************************************************
+
+Input          File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry_1280x1344_8bit_p420.yuv
+Bitstream      File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry.bin
+Reconstruction File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_geometry_rec_1280x1344_8bit_p420.yuv
+PCCExt                                 : Enabled
+BlockToPatch   File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_blockToPatch.txt
+OccupancyMap   File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.txt
+PatchInfo      File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_patchInfo.txt
+Real     Format                        : 1280x1344 30Hz
+Internal Format                        : 1280x1344 30Hz
+Sequence PSNR output                   : Linear average only
+Sequence MSE output                    : Disabled
+Frame MSE output                       : Disabled
+Print Clipped PSNR                     : Disabled
+MS-SSIM output                         : Disabled
+xPSNR calculation                      : Disabled
+Cabac-zero-word-padding                : Enabled
+Frame/Field                            : Frame based coding
+Frame index                            : 0 - 1 (2 frames)
+Profile                                : main10
+CU size / depth / total-depth          : 64 / 4 / 4
+RQT trans. size (min / max)            : 4 / 32
+Max RQT depth inter                    : 3
+Max RQT depth intra                    : 3
+Min PCM size                           : 8
+Motion search range                    : 64
+Intra period                           : -1
+Decoding refresh type                  : 2
+QP                                     : 24
+Max dQP signaling depth                : 0
+Cb QP Offset                           : 0
+Cr QP Offset                           : 0
+QP adaptation                          : 0 (range=0)
+GOP size                               : 2
+Input bit depth                        : (Y:8, C:8)
+MSB-extended bit depth                 : (Y:8, C:8)
+Internal bit depth                     : (Y:10, C:10)
+PCM sample bit depth                   : (Y:8, C:8)
+Intra reference smoothing              : Enabled
+diff_cu_chroma_qp_offset_depth         : -1
+extended_precision_processing_flag     : Disabled
+implicit_rdpcm_enabled_flag            : Disabled
+explicit_rdpcm_enabled_flag            : Disabled
+transform_skip_rotation_enabled_flag   : Disabled
+transform_skip_context_enabled_flag    : Disabled
+cross_component_prediction_enabled_flag: Disabled
+high_precision_offsets_enabled_flag    : Disabled
+persistent_rice_adaptation_enabled_flag: Disabled
+cabac_bypass_alignment_enabled_flag    : Disabled
+Intra block copying                    : Disabled
+Adaptive colour transform              : Disabled
+Palette mode                           : Disabled
+log2_sao_offset_scale_luma             : 0
+log2_sao_offset_scale_chroma           : 0
+Cost function:                         : Lossy coding (default)
+Motion Estimation                      : Diamond search
+HashME                                 : 0
+RateControl                            : 0
+WPMethod                               : 0
+Max Num Merge Candidates               : 5
+
+TOOL CFG: IBD:1 HAD:1 RDQ:1 RDQTS:1 RDpenalty:0 LQP:0 SQP:0 ASR:0 MinSearchWindow:8 RestrictMESampling:0 FEN:1 ECU:0 FDM:1 CFM:0 ESD:0 RQT:1 TransformSkip:1 TransformSkipFast:1 TransformSkipLog2MaxSize:2 Slice: M=0 SliceSegment: M=0 CIP:0 SAO:1 PCM:0 TransQuantBypassEnabled:0 WPP:0 WPB:0 PME:2  WaveFrontSynchro:0 WaveFrontSubstreams:1 ScalingList:0 TMVPMode:1 AQpS:0 SignBitHidingFlag:1 RecalQP:0TransQuantBypassInferTUSplit:0 CUNoSplitIntraACT:0  MvResControl:0
+
+
+Reading the aux info files
+                   Input ChromaFormatIDC =   4:2:0
+       Output (internal) ChromaFormatIDC =   4:2:0
+
+copy image from PCC: Shift = 2 (1280x1344 => 1280x1344 S=1440 C:  640x 672 ) 
+
+	PCC ME GOP #1 ACTIVE
+POC    0 TId: 0 ( I-SLICE, nQP 24 QP 24 )     132472 bits [Y 49.7632 dB    U 86.6757 dB    V 86.6757 dB] [ET     9 ] [L0 ] [L1 ] [MD5:88949c57133c2e520bb7fd8a61283a74,160570c9f850c50408ca2be9d1e65f97,160570c9f850c50408ca2be9d1e65f97]
+copy image from PCC: Shift = 2 (1280x1344 => 1280x1344 S=1440 C:  640x 672 ) 
+
+	PCC ME GOP #1 ACTIVE
+POC    1 TId: 0 ( P-SLICE, nQP 24 QP 24 )      30776 bits [Y 49.5521 dB    U 86.6757 dB    V 86.6757 dB] [ET    19 ] [L0 0 ] [L1 ] [MD5:dc3397f28a95dc027f37f73d41f97471,160570c9f850c50408ca2be9d1e65f97,160570c9f850c50408ca2be9d1e65f97]
+
+
+SUMMARY --------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        2    a    2448.7200   49.6577   86.6757   86.6757   51.4169  
+
+
+I Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    i    3974.1600   49.7632   86.6757   86.6757   51.5237  
+
+
+P Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    p     923.2800   49.5521   86.6757   86.6757   51.3126  
+
+
+B Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        0    b         -nan      -nan      -nan      -nan      -nan  
+
+RVM: 0.000
+Bytes written to file: 20520 (2462.400 kbps)
+sizeGeometryVideo: 20523
+****TileInfo***Summary******************
+frame 0 tile 0: (0,0) (1280x1344) patchCount:238 regPoints:0, rawPatch:0 rawPoints:0 eomPatch:0 eomPoints:0
+*********************************************
+Alloc One layer deata 
+generatePointCloud pbfEnableFlag_ = 0 
+frame 0, tile 0: regularPoints 1026367
+frame 0, tile 0: regularPoints+eomPoints 1026367
+frame 0, tile 0: regularPoints+eomPoints+rawPoints 1026367
+Attribute Coding starts
+transferColors 
+Processing time (Padding [T0T1]0/1): 0.606 s
+attribute video 
+ColorConverter configuration : RGB444ToYUV420 bitdepth = 8 filter = 4 videoSrc 2 frames 
+Encode: video size = 1280 x 1344 num frames = 2 
+HMEncoder -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hm/ctc-hm-attribute-ai.cfg --InputFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute_1280x1344_8bit_p420.yuv --InputBitDepth=8 --InputChromaFormat=420 --OutputBitDepth=8 --OutputBitDepthC=8 --FrameRate=30 --FrameSkip=0 --SourceWidth=1280 --SourceHeight=1344 --ConformanceWindowMode=1  --FramesToBeEncoded=2 --BitstreamFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute.bin --ReconFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute_rec_1280x1344_8bit_p420.yuv --QP=32 --InternalBitDepth=10 --InternalBitDepthC=10 --UsePccMotionEstimation=1 --BlockToPatchFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_blockToPatch.txt --OccupancyMapFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.txt --PatchInfoFile=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_patchInfo.txt
+****************************************************************************
+** WARNING: --CUNoSplitIntraACT has been disabled                         **
+**  due to the disabling of --ColourTransform                             **
+****************************************************************************
+
+Input          File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute_1280x1344_8bit_p420.yuv
+Bitstream      File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute.bin
+Reconstruction File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_attribute_rec_1280x1344_8bit_p420.yuv
+PCCExt                                 : Enabled
+BlockToPatch   File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_blockToPatch.txt
+OccupancyMap   File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_occupancy.txt
+PatchInfo      File                    : /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_gridBasedSegmentation_8__full__r1/stream_GOF0_patchInfo.txt
+Real     Format                        : 1280x1344 30Hz
+Internal Format                        : 1280x1344 30Hz
+Sequence PSNR output                   : Linear average only
+Sequence MSE output                    : Disabled
+Frame MSE output                       : Disabled
+Print Clipped PSNR                     : Disabled
+MS-SSIM output                         : Disabled
+xPSNR calculation                      : Disabled
+Cabac-zero-word-padding                : Enabled
+Frame/Field                            : Frame based coding
+Frame index                            : 0 - 1 (2 frames)
+Profile                                : main10
+CU size / depth / total-depth          : 64 / 4 / 4
+RQT trans. size (min / max)            : 4 / 32
+Max RQT depth inter                    : 3
+Max RQT depth intra                    : 3
+Min PCM size                           : 8
+Motion search range                    : 64
+Intra period                           : -1
+Decoding refresh type                  : 2
+QP                                     : 32
+Max dQP signaling depth                : 0
+Cb QP Offset                           : 0
+Cr QP Offset                           : 0
+QP adaptation                          : 0 (range=0)
+GOP size                               : 2
+Input bit depth                        : (Y:8, C:8)
+MSB-extended bit depth                 : (Y:8, C:8)
+Internal bit depth                     : (Y:10, C:10)
+PCM sample bit depth                   : (Y:8, C:8)
+Intra reference smoothing              : Enabled
+diff_cu_chroma_qp_offset_depth         : -1
+extended_precision_processing_flag     : Disabled
+implicit_rdpcm_enabled_flag            : Disabled
+explicit_rdpcm_enabled_flag            : Disabled
+transform_skip_rotation_enabled_flag   : Disabled
+transform_skip_context_enabled_flag    : Disabled
+cross_component_prediction_enabled_flag: Disabled
+high_precision_offsets_enabled_flag    : Disabled
+persistent_rice_adaptation_enabled_flag: Disabled
+cabac_bypass_alignment_enabled_flag    : Disabled
+Intra block copying                    : Disabled
+Adaptive colour transform              : Disabled
+Palette mode                           : Disabled
+log2_sao_offset_scale_luma             : 0
+log2_sao_offset_scale_chroma           : 0
+Cost function:                         : Lossy coding (default)
+Motion Estimation                      : Diamond search
+HashME                                 : 0
+RateControl                            : 0
+WPMethod                               : 0
+Max Num Merge Candidates               : 5
+
+TOOL CFG: IBD:1 HAD:1 RDQ:1 RDQTS:1 RDpenalty:0 LQP:0 SQP:0 ASR:0 MinSearchWindow:8 RestrictMESampling:0 FEN:1 ECU:0 FDM:1 CFM:0 ESD:0 RQT:1 TransformSkip:1 TransformSkipFast:1 TransformSkipLog2MaxSize:2 Slice: M=0 SliceSegment: M=0 CIP:0 SAO:1 PCM:0 TransQuantBypassEnabled:0 WPP:0 WPB:0 PME:2  WaveFrontSynchro:0 WaveFrontSubstreams:1 ScalingList:0 TMVPMode:1 AQpS:0 SignBitHidingFlag:1 RecalQP:0TransQuantBypassInferTUSplit:0 CUNoSplitIntraACT:0  MvResControl:0
+
+
+Reading the aux info files
+                   Input ChromaFormatIDC =   4:2:0
+       Output (internal) ChromaFormatIDC =   4:2:0
+
+copy image from PCC: Shift = 2 (1280x1344 => 1280x1344 S=1440 C:  640x 672 ) 
+
+	PCC ME GOP #1 ACTIVE
+POC    0 TId: 0 ( I-SLICE, nQP 32 QP 32 )     241608 bits [Y 39.1059 dB    U 47.0672 dB    V 47.2595 dB] [ET    10 ] [L0 ] [L1 ] [MD5:db23b84e6cb08bdb6904d849b9949234,629bda902d74b924d8684802f5ce8e01,aaa4364dc6253694b07da714c6f39525]
+copy image from PCC: Shift = 2 (1280x1344 => 1280x1344 S=1440 C:  640x 672 ) 
+
+	PCC ME GOP #1 ACTIVE
+POC    1 TId: 0 ( P-SLICE, nQP 35 QP 35 )      16608 bits [Y 38.3149 dB    U 47.1400 dB    V 47.3048 dB] [ET    14 ] [L0 0 ] [L1 ] [MD5:5be9408266f169faf098aa7c6572769a,05f0359bc0675687e1d91ddb6dd7badf,426e716dd1962b5e2104fa54cfb33b1e]
+
+
+SUMMARY --------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        2    a    3873.2400   38.7104   47.1036   47.2821   40.1569  
+
+
+I Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    i    7248.2400   39.1059   47.0672   47.2595   40.5397  
+
+
+P Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        1    p     498.2400   38.3149   47.1400   47.3048   39.8051  
+
+
+B Slices--------------------------------------------------------
+	Total Frames |   Bitrate     Y-PSNR    U-PSNR    V-PSNR    YUV-PSNR  
+	        0    b         -nan      -nan      -nan      -nan      -nan  
+
+RVM: 0.000
+Bytes written to file: 32391 (3886.920 kbps)
+ColorConverter configuration : YUV420ToYUV444 bitdepth = 8 filter = 0 videoSrc 2 frames 
+attribute video ->32394 B (0.118976284 bpp)
+Color Point Clouds
+Post Processing Point Clouds
+Post-Processing: attributeTransfer_ = 1 flagGeometrySmoothing_ = 1 flagColorSmoothing_ = 0 pbfEnableFlag = 0 
+createPatchFrameDataStructure 
+createPatchFrameDataStructure frameIndex = 0 / 1 
+createPatchFrameDataStructure frameIndex = 0 tile 0 / 1 
+Done Encoder 
+      occupancy map video  ->4361 B 
+      geometry video  ->20523 B 
+      attribute video  ->32394 B 
+Bitstream stat: 
+  Header:                            11 B        88 b
+    V3CUnitSize[ V3C_VPS ]:        33 B       264 b
+    V3CUnitSize[ V3C_AD  ]:      1692 B     13536 b
+    V3CUnitSize[ V3C_OVD ]:      4365 B     34920 b ( Ocm video =      4361 B )
+    V3CUnitSize[ V3C_GVD ]:     20527 B    164216 b ( Geo video =     20523 B +         0 B +         0 B +         0 B )
+    V3CUnitSize[ V3C_AVD ]:     32398 B    259184 b ( Tex video =     32394 B + (        0 B +         0 B) +         0 B )
+  TotalMetadata:                   6109 B     48872 b 
+  TotalGeometry:                  20523 B    164184 b 
+  TotalAttribute:                   32394 B    259152 b 
+  Total:                          59026 B    472208 b 
+Total bitstream size 59026 B
+
+Processing time (wall): 69.164 s
+Processing time (user.self): 68.602 s
+Processing time (user.children): 0 s
+Peak memory: 553344 KB

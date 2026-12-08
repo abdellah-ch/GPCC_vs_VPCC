@@ -1,0 +1,2 @@
+AtlasFrameIndex = 0
+AtlasFrameOrderCntVal = 0,  AtlasFrameWidthMax =  1280, AtlasFrameHeightMax = 1280, AtlasID = 0, ASPSFrameSize = 1638400, VPSMapCount = 2, AttributeCount = 1, AttributeDimension = 3, NumTilesAtlasFrame = 1, AtlasTotalNumProjPatches = 128, AtlasTotalNumRawPatches = 0, AtlasTotalNumEomPatches = 0,  Atlas MD5 = 6fbaac3c7e6e198fabe8916b637a8fd1, Atlas B2P MD5 = 13ad0dd92e076001a8d6c6edb3a348da

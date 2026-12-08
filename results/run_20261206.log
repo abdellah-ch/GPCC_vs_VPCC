@@ -1,0 +1,177 @@
+/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+results -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_confirm_v1
+[preflight] waiting: charger not connected (require_ac: true)
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=3.66 W (sd 0.03)
+[warmup] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r2
+[1/150] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r2
+[2/150] vpcc|8iVFBv2|longdress_1300|conf_base|full|r2
+[3/150] vpcc|8iVFBv2|longdress_1300|conf_nbThread_8|full|r2
+[4/150] vpcc|8iVFBv2|soldier_0690|conf_surfaceThickness_1|full|r3
+[5/150] vpcc|8iVFBv2|longdress_1300|conf_combined|full|r3
+[6/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_4|full|r1
+[7/150] vpcc|8iVFBv2|longdress_1300|conf_base|full|r0
+[8/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_4|full|r3
+[9/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_1024|full|r0
+[10/150] vpcc|8iVFBv2|longdress_1300|conf_hm_RDOQ_0|full|r4
+[11/150] vpcc|8iVFBv2|soldier_0690|conf_iterationCountRefineSegmentation_5|full|r0
+[12/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_3|full|r3
+[13/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_512|full|r4
+[14/150] vpcc|8iVFBv2|soldier_0690|conf_mapCountMinus1_0|full|r3
+[15/150] vpcc|8iVFBv2|soldier_0690|conf_combined|full|r2
+[16/150] vpcc|8iVFBv2|longdress_1300|conf_combined|full|r0
+[17/150] vpcc|8iVFBv2|soldier_0690|conf_mapCountMinus1_0|full|r0
+[18/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_768|full|r3
+[19/150] vpcc|8iVFBv2|longdress_1300|conf_combined|full|r4
+[20/150] vpcc|8iVFBv2|soldier_0690|conf_base|full|r3
+[idle] after_chain_20: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.45 W (sd 0.05)
+[21/150] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r4
+[22/150] vpcc|8iVFBv2|longdress_1300|conf_mapCountMinus1_0|full|r4
+[23/150] vpcc|8iVFBv2|soldier_0690|conf_surfaceThickness_1|full|r2
+[24/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_1|full|r3
+[25/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_3|full|r1
+[26/150] vpcc|8iVFBv2|longdress_1300|conf_hm_RDOQ_0|full|r0
+[27/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_512|full|r1
+[28/150] vpcc|8iVFBv2|longdress_1300|conf_base|full|r3
+[29/150] vpcc|8iVFBv2|longdress_1300|conf_combined|full|r2
+[30/150] vpcc|8iVFBv2|longdress_1300|conf_hm_RDOQ_0|full|r1
+[31/150] vpcc|8iVFBv2|longdress_1300|conf_iterationCountRefineSegmentation_5|full|r4
+[32/150] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r1
+[33/150] vpcc|8iVFBv2|soldier_0690|conf_surfaceThickness_1|full|r1
+[34/150] vpcc|8iVFBv2|longdress_1300|conf_base|full|r1
+[35/150] vpcc|8iVFBv2|soldier_0690|conf_iterationCountRefineSegmentation_5|full|r2
+[36/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_4|full|r2
+[37/150] vpcc|8iVFBv2|soldier_0690|conf_nbThread_8|full|r4
+[38/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_1024|full|r2
+[39/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_8|full|r4
+[40/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_512|full|r3
+[idle] after_chain_40: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.41 W (sd 0.03)
+[41/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_4|full|r1
+[42/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_768|full|r0
+[43/150] vpcc|8iVFBv2|soldier_0690|conf_base|full|r1
+[44/150] vpcc|8iVFBv2|longdress_1300|conf_mapCountMinus1_0|full|r0
+[45/150] vpcc|8iVFBv2|soldier_0690|conf_combined|full|r1
+[46/150] vpcc|8iVFBv2|soldier_0690|conf_mapCountMinus1_0|full|r2
+[47/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_3|full|r1
+[48/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_1024|full|r1
+[49/150] vpcc|8iVFBv2|soldier_0690|conf_surfaceThickness_1|full|r4
+[50/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_1024|full|r0
+[51/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_3|full|r4
+[52/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_512|full|r0
+[53/150] vpcc|8iVFBv2|longdress_1300|conf_combined|full|r1
+[54/150] vpcc|8iVFBv2|soldier_0690|conf_base|full|r2
+[55/150] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r3
+[56/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_768|full|r2
+[57/150] vpcc|8iVFBv2|soldier_0690|conf_hm_RDOQ_0|full|r0
+[58/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_2|full|r3
+[59/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_8|full|r2
+[60/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_3|full|r0
+[idle] after_chain_60: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.42 W (sd 0.02)
+[61/150] vpcc|8iVFBv2|longdress_1300|conf_mapCountMinus1_0|full|r1
+[62/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_1|full|r2
+[63/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_1024|full|r1
+[64/150] vpcc|8iVFBv2|soldier_0690|conf_combined|full|r0
+[65/150] vpcc|8iVFBv2|longdress_1300|conf_hm_RDOQ_0|full|r3
+[66/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_1024|full|r2
+[67/150] vpcc|8iVFBv2|longdress_1300|conf_iterationCountRefineSegmentation_5|full|r3
+[68/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_8|full|r0
+[69/150] vpcc|8iVFBv2|longdress_1300|conf_base|full|r4
+[70/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_4|full|r2
+[71/150] vpcc|8iVFBv2|soldier_0690|conf_iterationCountRefineSegmentation_5|full|r1
+[72/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_4|full|r0
+[73/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_1024|full|r4
+[74/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_8|full|r3
+[75/150] vpcc|8iVFBv2|longdress_1300|conf_mapCountMinus1_0|full|r2
+[76/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_768|full|r1
+[77/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_1|full|r3
+[78/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_768|full|r3
+[79/150] vpcc|8iVFBv2|longdress_1300|conf_surfaceThickness_1|full|r3
+[80/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_3|full|r2
+[idle] after_chain_80: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.44 W (sd 0.03)
+[81/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_512|full|r2
+[82/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_8|full|r4
+[83/150] vpcc|8iVFBv2|soldier_0690|conf_surfaceThickness_1|full|r0
+[84/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_768|full|r0
+[85/150] vpcc|8iVFBv2|longdress_1300|conf_nbThread_8|full|r1
+[86/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_1|full|r0
+[87/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_2|full|r0
+[88/150] vpcc|8iVFBv2|soldier_0690|conf_mapCountMinus1_0|full|r4
+[89/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_4|full|r4
+[90/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_1|full|r1
+[91/150] vpcc|8iVFBv2|longdress_1300|conf_mapCountMinus1_0|full|r3
+[92/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_1|full|r4
+[93/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_1024|full|r4
+[94/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_3|full|r0
+[95/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_8|full|r3
+[96/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_8|full|r2
+[97/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_2|full|r3
+[98/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_1|full|r0
+[99/150] vpcc|8iVFBv2|longdress_1300|conf_surfaceThickness_1|full|r2
+[100/150] vpcc|8iVFBv2|soldier_0690|conf_nbThread_8|full|r0
+[idle] after_chain_100: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.40 W (sd 0.05)
+[101/150] vpcc|8iVFBv2|soldier_0690|conf_combined|full|r3
+[102/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_512|full|r2
+[103/150] vpcc|8iVFBv2|longdress_1300|conf_nbThread_8|full|r4
+[104/150] vpcc|8iVFBv2|soldier_0690|conf_mapCountMinus1_0|full|r1
+[105/150] vpcc|8iVFBv2|longdress_1300|conf_iterationCountRefineSegmentation_5|full|r0
+[106/150] vpcc|8iVFBv2|longdress_1300|conf_hm_RDOQ_0|full|r2
+[107/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_2|full|r1
+[108/150] vpcc|8iVFBv2|longdress_1300|conf_nbThread_8|full|r0
+[109/150] vpcc|8iVFBv2|soldier_0690|conf_base|full|r0
+[110/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_1|full|r4
+[111/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_2|full|r4
+[112/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_2|full|r2
+[113/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_768|full|r2
+[114/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_512|full|r4
+[115/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_512|full|r1
+[116/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_2|full|r1
+[117/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_768|full|r4
+[118/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_1024|full|r3
+[119/150] vpcc|8iVFBv2|soldier_0690|conf_combined|full|r4
+[120/150] vpcc|8iVFBv2|soldier_0690|conf_nbThread_8|full|r2
+[idle] after_chain_120: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.43 W (sd 0.03)
+[121/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_512|full|r3
+[122/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_4|full|r0
+[123/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_3|full|r2
+[124/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_512|full|r0
+[125/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_8|full|r1
+[126/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_2|full|r0
+[127/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_1|full|r1
+[128/150] vpcc|8iVFBv2|soldier_0690|conf_iterationCountRefineSegmentation_5|full|r3
+[129/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_3|full|r3
+[130/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_4|full|r4
+[131/150] vpcc|8iVFBv2|soldier_0690|conf_nbThread_8|full|r3
+[132/150] vpcc|8iVFBv2|longdress_1300|conf_surfaceThickness_1|full|r4
+[133/150] vpcc|8iVFBv2|soldier_0690|conf_hm_MaxPartitionDepth_2|full|r4
+[134/150] vpcc|8iVFBv2|longdress_1300|conf_surfaceThickness_1|full|r1
+[135/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_768|full|r4
+[136/150] vpcc|8iVFBv2|longdress_1300|conf_nbThread_8|full|r3
+[137/150] vpcc|8iVFBv2|soldier_0690|conf_iterationCountRefineSegmentation_5|full|r4
+[138/150] vpcc|8iVFBv2|soldier_0690|conf_base|full|r4
+[139/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_8|full|r0
+[140/150] vpcc|8iVFBv2|longdress_1300|conf_surfaceThickness_1|full|r0
+[idle] after_chain_140: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=3.44 W (sd 0.04)
+[141/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_2|full|r2
+[142/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_3|full|r4
+[143/150] vpcc|8iVFBv2|longdress_1300|conf_iterationCountRefineSegmentation_5|full|r1
+[144/150] vpcc|8iVFBv2|longdress_1300|conf_nnNormalEstimation_8|full|r1
+[145/150] vpcc|8iVFBv2|soldier_0690|conf_minimumImageSize_768|full|r1
+[146/150] vpcc|8iVFBv2|longdress_1300|conf_hm_MaxPartitionDepth_1|full|r2
+[147/150] vpcc|8iVFBv2|soldier_0690|conf_nbThread_8|full|r1
+[148/150] vpcc|8iVFBv2|longdress_1300|conf_iterationCountRefineSegmentation_5|full|r2
+[149/150] vpcc|8iVFBv2|longdress_1300|conf_minimumImageSize_1024|full|r3
+[150/150] vpcc|8iVFBv2|soldier_0690|conf_nnNormalEstimation_4|full|r3
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=3.40 W (sd 0.04)
+[done] {'ok': 150, 'failed': 0, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/vpcc_confirm_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_confirm_v1/tables
+figures -> 24 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/vpcc_confirm_v1/report.md

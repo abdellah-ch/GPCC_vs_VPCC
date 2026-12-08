@@ -1,0 +1,2 @@
+AtlasFrameIndex = 0
+TileID = 0, AtlasFrameOrderCntVal = 0, TileType = 1, TileOffsetX = 0, TileOffsetY = 0, TileWidth = 1280, TileHeight = 1280,  Tile MD5 = bc179022cd41e159ec43bc2c845c85ac, Tile B2P MD5 = 0452fea5f8ba9745110557d3dc20d70c

@@ -1,0 +1,12 @@
+B dec.read_bitstream 21419590237968
+E dec.read_bitstream 21419590286860
+B dec.parse_bitstream 21419590412756
+E dec.parse_bitstream 21419590526630
+B dec.video_occupancy 21419591130805
+E dec.video_occupancy 21419607355094
+B dec.video_geometry 21419608261968
+E dec.video_geometry 21419756135262
+B dec.reconstruction 21419757496780
+E dec.reconstruction 21420310889069
+B dec.write_output 21420310901723
+E dec.write_output 21421220093446

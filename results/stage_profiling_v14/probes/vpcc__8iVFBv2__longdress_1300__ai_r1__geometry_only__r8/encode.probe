@@ -1,0 +1,12 @@
+B enc.read_input 8916423489559
+E enc.read_input 8916505170181
+B enc.patch_generation 8916505223788
+E enc.patch_generation 8925954420563
+B enc.packing 8925954521316
+E enc.packing 8925962994080
+B enc.occupancy_map 8925963018544
+E enc.occupancy_map 8925966605888
+B enc.video_occupancy 8925966611839
+E enc.video_occupancy 8926126203907
+B enc.geometry_image 8926130424461
+E enc.geometry_image 8926437068298

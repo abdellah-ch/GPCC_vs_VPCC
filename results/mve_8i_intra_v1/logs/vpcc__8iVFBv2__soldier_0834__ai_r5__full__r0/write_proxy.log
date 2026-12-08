@@ -1,0 +1,1 @@
+# CMD: /home/abdellahchotta/EcoPCC-Bench/.venv/bin/python -m ecopcc.pipeline.stages write --input /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/vpcc__8iVFBv2__soldier_0834__ai_r5__full__r0/decoded/dec_0834.ply --output /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/vpcc__8iVFBv2__soldier_0834__ai_r5__full__r0/proxy.ply --repeat 3

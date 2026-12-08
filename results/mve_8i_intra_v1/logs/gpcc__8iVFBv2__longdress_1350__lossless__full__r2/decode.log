@@ -1,0 +1,28 @@
+# CMD: /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13/build/tmc3/tmc3 -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13/cfg/octree-predlift/lossless-geom-lossless-attrs/longdress_vox10_1300/decoder.cfg --compressedStreamPath=/home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/gpcc__8iVFBv2__longdress_1350__lossless__full__r2/stream.bin --reconstructedDataPath=/home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/gpcc__8iVFBv2__longdress_1350__lossless__full__r2/decoded.ply --outputBinaryPly=0
+MPEG PCC tmc3 version release-v23.0-rc2-0-ga3d15c5
++ Effective configuration parameters
+    mode                  : 1
+    firstFrameNum         : 0
+    frameCount            : 1
+    reconstructedDataPath : "/home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/gpcc__8iVFBv2__longdress_1350__lossless__full__r2/decoded.ply"
+    uncompressedDataPath  : ""
+    compressedStreamPath  : "/home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/work/gpcc__8iVFBv2__longdress_1350__lossless__full__r2/stream.bin"
+    postRecolorPath       : ""
+    preInvScalePath       : ""
+    convertPlyColourspace : 1
+    outputBinaryPly       : 0
+    outputUnitLength      : 1
+    outputScaling         : 1 (External)
+    outputPrecisionBits   : -1
+    skipOctreeLayers : 0
+    decodeMaxPoints  : 0
+
+positions bitstream size 73115 B
+positions processing time (user): 0.723 s
+
+colors bitstream size 1221529 B
+colors processing time (user): 8.662 s
+
+Total bitstream size 1294712 B
+Processing time (wall): 11.973 s
+Processing time (user): 9.471 s

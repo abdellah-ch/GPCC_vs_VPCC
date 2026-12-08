@@ -1,0 +1,613 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/__main__.py", line 3, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/cli.py", line 241, in main
+    return a.fn(a)
+           ~~~~^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/cli.py", line 116, in cmd_run
+    Benchmark(cfg, store).run(max_chains=a.max_chains)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/pipeline/runner.py", line 435, in run
+    state = preflight.enforce(pol, self.log, self.ps_root)
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/experiments/preflight.py", line 123, in enforce
+    raise RuntimeError("pre-flight failed: " + "; ".join(bad) +
+                       "\n(fix the machine state, or set energy.preflight.on_fail: warn)")
+RuntimeError: pre-flight failed: 0.47 CPU cores busy during the 1 s check > 0.3 (background activity)
+(fix the machine state, or set energy.preflight.on_fail: warn)
+results -> /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=5.87 W (sd 1.10)
+[warmup] gpcc|8iVFBv2|longdress_1300|lossless|full|r4
+[warmup] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r1
+[preflight] waiting: temperature 89 C > 80 C (let the machine cool down)
+[preflight] waiting: 0.80 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.71 CPU cores busy during the 1 s check > 0.3 (background activity)
+[1/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r1
+[preflight] waiting: 0.62 CPU cores busy during the 1 s check > 0.3 (background activity); temperature 84 C > 80 C (let the machine cool down)
+[preflight] waiting: 0.39 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.59 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.37 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.39 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.50 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.66 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.47 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.48 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.57 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.56 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.44 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.43 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.59 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.40 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.66 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.43 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.69 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.91 CPU cores busy during the 1 s check > 0.3 (background activity)
+[preflight] waiting: 0.52 CPU cores busy during the 1 s check > 0.3 (background activity)
+ERROR: /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1 already holds results of a DIFFERENT configuration (hash 1f6e48deef737711 != a89861310d16a827).
+Refusing to mix them. Use a new experiment.id, or --new-id to create a timestamped folder.
+results -> /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=6.08 W (sd 1.51)
+[warmup] gpcc|8iVFBv2|longdress_1300|lossless|full|r4
+[warmup] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[1/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r1
+[2/360] gpcc|8iVFBv2|longdress_1300|lossless|full|r4
+[3/360] vpcc|8iVFBv2|longdress_1349|ai_r3|full|r1
+[4/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[5/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r01|full|r1
+[6/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r03|full|r2
+[7/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r05|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[8/360] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r2
+[9/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[10/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r05|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[11/360] gpcc|8iVFBv2|longdress_1350|lossless|full|r2
+[12/360] vpcc|8iVFBv2|soldier_0834|ai_r1|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[13/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r03|full|r3
+[14/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r06|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[15/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r05|full|r1
+[16/360] vpcc|8iVFBv2|longdress_1350|ai_r5|full|r3
+[17/360] vpcc|8iVFBv2|soldier_0834|ai_r2|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[18/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r01|full|r4
+[19/360] vpcc|8iVFBv2|longdress_1350|ai_r4|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[20/360] vpcc|8iVFBv2|soldier_0834|ai_r2|full|r1
+[idle] after_chain_20: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.18 W (sd 0.11)
+[21/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r05|full|r3
+[22/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[23/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r2
+[24/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r0
+[25/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r02|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[26/360] vpcc|8iVFBv2|longdress_1300|ai_r2|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[27/360] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[28/360] vpcc|8iVFBv2|soldier_0834|ai_r3|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[29/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r05|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[30/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r05|full|r4
+[31/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r1
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[32/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r1
+[33/360] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r0
+[preflight] waiting: temperature 86 C > 80 C (let the machine cool down)
+[34/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r02|full|r4
+[35/360] vpcc|8iVFBv2|longdress_1349|ai_r4|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[36/360] vpcc|8iVFBv2|longdress_1350|ai_r2|full|r2
+[37/360] vpcc|8iVFBv2|longdress_1349|ai_r3|full|r2
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[38/360] vpcc|8iVFBv2|longdress_1350|ai_r4|full|r0
+[39/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r06|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[40/360] vpcc|8iVFBv2|longdress_1350|ai_r2|full|r3
+[idle] after_chain_40: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.32 W (sd 0.03)
+[41/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r2
+[42/360] gpcc|8iVFBv2|longdress_1349|lossless|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[43/360] vpcc|8iVFBv2|soldier_0690|ai_r2|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[44/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r06|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[45/360] vpcc|8iVFBv2|soldier_0835|ai_r5|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[46/360] vpcc|8iVFBv2|soldier_0835|ai_r1|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[47/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r03|full|r2
+[48/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r01|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[49/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r4
+[50/360] vpcc|8iVFBv2|longdress_1300|ai_r2|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[51/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r04|full|r4
+[52/360] vpcc|8iVFBv2|soldier_0834|ai_r5|full|r1
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[53/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r06|full|r2
+[54/360] gpcc|8iVFBv2|soldier_0834|lossless|full|r0
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[55/360] vpcc|8iVFBv2|longdress_1350|ai_r2|full|r4
+[56/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r06|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[57/360] vpcc|8iVFBv2|soldier_0834|ai_r4|full|r2
+[58/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r06|full|r4
+[59/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r05|full|r3
+[60/360] vpcc|8iVFBv2|soldier_0835|ai_r5|full|r3
+[idle] after_chain_60: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.36 W (sd 0.12)
+[61/360] vpcc|8iVFBv2|soldier_0834|ai_r2|full|r0
+[62/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r02|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[63/360] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r2
+[64/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[65/360] vpcc|8iVFBv2|longdress_1349|ai_r4|full|r4
+[66/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r01|full|r2
+[67/360] vpcc|8iVFBv2|soldier_0690|ai_r2|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[68/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r06|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[69/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r01|full|r1
+[70/360] gpcc|8iVFBv2|soldier_0690|lossless|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[71/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r05|full|r3
+[72/360] gpcc|8iVFBv2|soldier_0835|lossless|full|r3
+[preflight] waiting: temperature 86 C > 80 C (let the machine cool down)
+[73/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r03|full|r3
+[74/360] vpcc|8iVFBv2|longdress_1349|ai_r2|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[75/360] vpcc|8iVFBv2|soldier_0834|ai_r2|full|r2
+[76/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r02|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[77/360] gpcc|8iVFBv2|longdress_1350|lossless|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[78/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r0
+[79/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r06|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[80/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r05|full|r0
+[idle] after_chain_80: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.35 W (sd 0.04)
+[81/360] vpcc|8iVFBv2|soldier_0835|ai_r2|full|r0
+[82/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r06|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[83/360] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[84/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r05|full|r3
+[85/360] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r3
+[86/360] vpcc|8iVFBv2|longdress_1349|ai_r1|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[87/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r04|full|r4
+[88/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r05|full|r4
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[89/360] vpcc|8iVFBv2|soldier_0690|ai_r2|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[90/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r03|full|r0
+[91/360] vpcc|8iVFBv2|soldier_0835|ai_r4|full|r4
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[92/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r01|full|r0
+[93/360] vpcc|8iVFBv2|longdress_1350|ai_r4|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[94/360] vpcc|8iVFBv2|soldier_0690|ai_r4|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[95/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r03|full|r4
+[96/360] vpcc|8iVFBv2|longdress_1350|ai_r5|full|r4
+[97/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r04|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[98/360] vpcc|8iVFBv2|longdress_1349|ai_r4|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[99/360] vpcc|8iVFBv2|soldier_0835|ai_r3|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[100/360] vpcc|8iVFBv2|longdress_1349|ai_r1|full|r4
+[idle] after_chain_100: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.30 W (sd 0.02)
+[101/360] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r3
+[102/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r0
+[103/360] vpcc|8iVFBv2|longdress_1350|ai_r5|full|r2
+[104/360] gpcc|8iVFBv2|soldier_0690|lossless|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[105/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r3
+[106/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r03|full|r1
+[107/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r04|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[108/360] vpcc|8iVFBv2|longdress_1349|ai_r1|full|r1
+[109/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[110/360] vpcc|8iVFBv2|longdress_1350|ai_r1|full|r1
+[111/360] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[112/360] vpcc|8iVFBv2|soldier_0835|ai_r4|full|r1
+[113/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r1
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[114/360] vpcc|8iVFBv2|soldier_0834|ai_r1|full|r4
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[115/360] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r1
+[116/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r02|full|r2
+[117/360] vpcc|8iVFBv2|longdress_1349|ai_r2|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[118/360] vpcc|8iVFBv2|longdress_1350|ai_r1|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[119/360] vpcc|8iVFBv2|longdress_1350|ai_r2|full|r0
+[120/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r04|full|r1
+[idle] after_chain_120: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.14 W (sd 0.05)
+[121/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r2
+[122/360] vpcc|8iVFBv2|soldier_0835|ai_r1|full|r4
+[123/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r03|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[124/360] vpcc|8iVFBv2|longdress_1350|ai_r5|full|r1
+[125/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r02|full|r3
+[126/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r05|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[127/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r01|full|r1
+[128/360] vpcc|8iVFBv2|soldier_0690|ai_r4|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[129/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r02|full|r1
+[130/360] vpcc|8iVFBv2|soldier_0834|ai_r2|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[131/360] vpcc|8iVFBv2|soldier_0835|ai_r3|full|r4
+[132/360] vpcc|8iVFBv2|soldier_0835|ai_r1|full|r3
+[133/360] vpcc|8iVFBv2|soldier_0834|ai_r3|full|r4
+[134/360] vpcc|8iVFBv2|soldier_0834|ai_r4|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[135/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r06|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[136/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r4
+[137/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r3
+[138/360] vpcc|8iVFBv2|soldier_0834|ai_r3|full|r2
+[139/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r04|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[140/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r01|full|r3
+[idle] after_chain_140: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.32 W (sd 0.06)
+[141/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r05|full|r1
+[142/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r04|full|r1
+[143/360] vpcc|8iVFBv2|longdress_1349|ai_r3|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[144/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r03|full|r3
+[145/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r02|full|r4
+[146/360] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[147/360] vpcc|8iVFBv2|soldier_0834|ai_r1|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[148/360] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r2
+[149/360] vpcc|8iVFBv2|soldier_0835|ai_r1|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[150/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r02|full|r4
+[151/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[152/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r01|full|r0
+[153/360] vpcc|8iVFBv2|soldier_0834|ai_r1|full|r1
+[154/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r05|full|r2
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[155/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r05|full|r4
+[156/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r03|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[157/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r04|full|r2
+[158/360] gpcc|8iVFBv2|longdress_1349|lossless|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[159/360] vpcc|8iVFBv2|soldier_0835|ai_r2|full|r2
+[160/360] gpcc|8iVFBv2|soldier_0834|lossless|full|r1
+[idle] after_chain_160: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.31 W (sd 0.05)
+[161/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r05|full|r2
+[162/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r05|full|r2
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[163/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r01|full|r3
+[164/360] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r1
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[165/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r03|full|r3
+[166/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r03|full|r4
+[167/360] vpcc|8iVFBv2|soldier_0835|ai_r3|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[168/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r01|full|r3
+[169/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r05|full|r0
+[170/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r03|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[171/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r03|full|r2
+[172/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r01|full|r4
+[173/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r04|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[174/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r04|full|r3
+[175/360] gpcc|8iVFBv2|longdress_1349|lossless|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[176/360] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r3
+[177/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r05|full|r4
+[178/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r01|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[179/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r03|full|r0
+[180/360] vpcc|8iVFBv2|longdress_1300|ai_r2|full|r0
+[idle] after_chain_180: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.33 W (sd 0.03)
+[181/360] vpcc|8iVFBv2|soldier_0834|ai_r5|full|r4
+[182/360] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[183/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r02|full|r2
+[184/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r04|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[185/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r02|full|r1
+[186/360] gpcc|8iVFBv2|longdress_1300|lossless|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[187/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r06|full|r0
+[188/360] vpcc|8iVFBv2|longdress_1350|ai_r3|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[189/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r03|full|r0
+[190/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r04|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[191/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r03|full|r0
+[192/360] vpcc|8iVFBv2|longdress_1349|ai_r2|full|r0
+[193/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r03|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[194/360] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r4
+[195/360] vpcc|8iVFBv2|soldier_0690|ai_r4|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[196/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r03|full|r3
+[197/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r3
+[198/360] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[199/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r05|full|r0
+[200/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r04|full|r3
+[idle] after_chain_200: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.33 W (sd 0.02)
+[201/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r06|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[202/360] vpcc|8iVFBv2|soldier_0834|ai_r5|full|r3
+[203/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r01|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[204/360] vpcc|8iVFBv2|soldier_0834|ai_r1|full|r2
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[205/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r01|full|r0
+[206/360] vpcc|8iVFBv2|longdress_1349|ai_r5|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[207/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r01|full|r2
+[208/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r02|full|r0
+[209/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[210/360] gpcc|8iVFBv2|longdress_1350|lossless|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[211/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r03|full|r4
+[212/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r06|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[213/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r05|full|r2
+[214/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r04|full|r0
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[215/360] vpcc|8iVFBv2|soldier_0835|ai_r3|full|r1
+[216/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r02|full|r3
+[217/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r02|full|r1
+[218/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r01|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[219/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r01|full|r1
+[220/360] vpcc|8iVFBv2|longdress_1349|ai_r5|full|r3
+[idle] after_chain_220: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.30 W (sd 0.04)
+[221/360] vpcc|8iVFBv2|longdress_1350|ai_r1|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[222/360] vpcc|8iVFBv2|soldier_0690|ai_r2|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[223/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r01|full|r4
+[224/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r01|full|r0
+[225/360] gpcc|8iVFBv2|longdress_1350|lossless|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[226/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r06|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[227/360] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r0
+[228/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[229/360] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[230/360] vpcc|8iVFBv2|longdress_1349|ai_r2|full|r1
+[231/360] vpcc|8iVFBv2|longdress_1350|ai_r4|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[232/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r01|full|r0
+[233/360] vpcc|8iVFBv2|longdress_1349|ai_r5|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[234/360] vpcc|8iVFBv2|longdress_1349|ai_r5|full|r0
+[235/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r03|full|r4
+[236/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r03|full|r2
+[237/360] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[238/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r05|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[239/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r05|full|r2
+[240/360] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r3
+[idle] after_chain_240: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.12 W (sd 0.02)
+[241/360] vpcc|8iVFBv2|soldier_0834|ai_r4|full|r1
+[242/360] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[243/360] gpcc|8iVFBv2|soldier_0835|lossless|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[244/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r06|full|r2
+[245/360] vpcc|8iVFBv2|longdress_1300|ai_r4|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[246/360] vpcc|8iVFBv2|soldier_0835|ai_r2|full|r4
+[247/360] vpcc|8iVFBv2|longdress_1350|ai_r3|full|r3
+[248/360] vpcc|8iVFBv2|soldier_0690|ai_r4|full|r1
+[249/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r02|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[250/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r02|full|r3
+[251/360] gpcc|8iVFBv2|soldier_0834|lossless|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[252/360] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[253/360] gpcc|8iVFBv2|soldier_0690|lossless|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[254/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r03|full|r2
+[255/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r01|full|r4
+[256/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r02|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[257/360] vpcc|8iVFBv2|soldier_0835|ai_r5|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[258/360] gpcc|8iVFBv2|longdress_1349|lossless|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[259/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r04|full|r0
+[260/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r04|full|r0
+[idle] after_chain_260: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.33 W (sd 0.03)
+[261/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r03|full|r1
+[262/360] vpcc|8iVFBv2|longdress_1349|ai_r3|full|r0
+[263/360] gpcc|8iVFBv2|soldier_0834|lossless|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[264/360] vpcc|8iVFBv2|longdress_1350|ai_r5|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[265/360] gpcc|8iVFBv2|longdress_1350|lossless|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[266/360] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r4
+[267/360] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r3
+[268/360] vpcc|8iVFBv2|longdress_1349|ai_r3|full|r3
+[269/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r01|full|r0
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[270/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r02|full|r0
+[271/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r05|full|r2
+[272/360] gpcc|8iVFBv2|longdress_1349|lossless|full|r3
+[273/360] gpcc|8iVFBv2|soldier_0690|lossless|full|r4
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[274/360] gpcc|8iVFBv2|soldier_0835|lossless|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[275/360] vpcc|8iVFBv2|longdress_1349|ai_r4|full|r0
+[276/360] vpcc|8iVFBv2|soldier_0835|ai_r5|full|r2
+[277/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r02|full|r2
+[278/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r05|full|r1
+[279/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r04|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[280/360] vpcc|8iVFBv2|soldier_0834|ai_r4|full|r4
+[idle] after_chain_280: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.32 W (sd 0.03)
+[281/360] vpcc|8iVFBv2|soldier_0835|ai_r4|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[282/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r4
+[283/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[284/360] vpcc|8iVFBv2|longdress_1350|ai_r1|full|r4
+[285/360] vpcc|8iVFBv2|longdress_1350|ai_r1|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[286/360] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r0
+[287/360] vpcc|8iVFBv2|soldier_0834|ai_r5|full|r0
+[288/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r01|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[289/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r1
+[290/360] vpcc|8iVFBv2|soldier_0835|ai_r4|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[291/360] vpcc|8iVFBv2|longdress_1350|ai_r3|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[292/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r01|full|r2
+[293/360] vpcc|8iVFBv2|longdress_1350|ai_r3|full|r2
+[294/360] vpcc|8iVFBv2|longdress_1300|ai_r2|full|r3
+[295/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r03|full|r1
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[296/360] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r4
+[297/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[298/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r03|full|r0
+[299/360] gpcc|8iVFBv2|soldier_0835|lossless|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[300/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r03|full|r2
+[idle] after_chain_300: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.33 W (sd 0.04)
+[301/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r05|full|r0
+[302/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r06|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[303/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r01|full|r4
+[304/360] vpcc|8iVFBv2|soldier_0835|ai_r1|full|r2
+[305/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r05|full|r1
+[306/360] vpcc|8iVFBv2|soldier_0834|ai_r5|full|r2
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[307/360] vpcc|8iVFBv2|longdress_1350|ai_r3|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[308/360] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[309/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r03|full|r4
+[310/360] vpcc|8iVFBv2|longdress_1300|ai_r2|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[311/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r2
+[312/360] vpcc|8iVFBv2|longdress_1349|ai_r2|full|r2
+[313/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r03|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[314/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r0
+[315/360] gpcc|8iVFBv2|soldier_0835|lossygeom_raht_r06|full|r3
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[316/360] vpcc|8iVFBv2|soldier_0690|ai_r4|full|r0
+[317/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r06|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[318/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r01|full|r1
+[319/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r04|full|r1
+[320/360] vpcc|8iVFBv2|soldier_0835|ai_r2|full|r3
+[idle] after_chain_320: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.17 W (sd 0.08)
+[321/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r01|full|r4
+[322/360] vpcc|8iVFBv2|longdress_1350|ai_r2|full|r1
+[323/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r06|full|r1
+[preflight] waiting: temperature 86 C > 80 C (let the machine cool down)
+[324/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r05|full|r1
+[325/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r01|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[326/360] vpcc|8iVFBv2|soldier_0834|ai_r3|full|r0
+[327/360] gpcc|8iVFBv2|longdress_1350|lossygeom_raht_r04|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[328/360] gpcc|8iVFBv2|longdress_1300|lossless|full|r1
+[329/360] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[330/360] gpcc|8iVFBv2|soldier_0835|lossless|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[331/360] vpcc|8iVFBv2|longdress_1349|ai_r1|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[332/360] vpcc|8iVFBv2|longdress_1349|ai_r5|full|r1
+[333/360] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[334/360] vpcc|8iVFBv2|soldier_0690|ai_r2|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[335/360] gpcc|8iVFBv2|soldier_0690|lossless|full|r3
+[336/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r06|full|r3
+[337/360] vpcc|8iVFBv2|soldier_0835|ai_r5|full|r4
+[338/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[339/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r4
+[340/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r01|full|r1
+[idle] after_chain_340: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.33 W (sd 0.04)
+[341/360] vpcc|8iVFBv2|soldier_0835|ai_r3|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[342/360] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r2
+[343/360] vpcc|8iVFBv2|longdress_1350|ai_r4|full|r4
+[344/360] gpcc|8iVFBv2|soldier_0834|lossygeom_raht_r04|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[345/360] gpcc|8iVFBv2|longdress_1300|lossless|full|r0
+[346/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[347/360] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r0
+[348/360] vpcc|8iVFBv2|soldier_0834|ai_r3|full|r1
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[349/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r05|full|r4
+[350/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r2
+[351/360] gpcc|8iVFBv2|longdress_1300|lossless|full|r3
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[352/360] gpcc|8iVFBv2|soldier_0834|lossless|full|r2
+[353/360] gpcc|8iVFBv2|longdress_1349|lossygeom_raht_r02|full|r4
+[354/360] vpcc|8iVFBv2|longdress_1349|ai_r4|full|r2
+[355/360] vpcc|8iVFBv2|soldier_0835|ai_r2|full|r1
+[356/360] vpcc|8iVFBv2|soldier_0835|ai_r4|full|r0
+[357/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r05|full|r0
+[preflight] waiting: temperature 85 C > 80 C (let the machine cool down)
+[358/360] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r03|full|r1
+[359/360] vpcc|8iVFBv2|longdress_1349|ai_r1|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[360/360] vpcc|8iVFBv2|soldier_0834|ai_r4|full|r3
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.32 W (sd 0.04)
+[done] {'ok': 360, 'failed': 0, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/tables
+figures -> 21 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/mve_8i_intra_v1/report.md

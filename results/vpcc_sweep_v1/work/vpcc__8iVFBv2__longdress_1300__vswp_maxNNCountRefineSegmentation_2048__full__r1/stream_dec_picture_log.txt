@@ -1,0 +1,14 @@
+Occupancy
+MapIdx = 0, AuxiliaryVideoFlag = 0
+ IdxOutOrderCntVal = 0,  MD5checksumChan0 = b1a5c1a0f3b0af68601c6944230eb506,  MD5checksumChan1 = 18e74a57291198e335a9e06c7431f447,  MD5checksumChan2 = 18e74a57291198e335a9e06c7431f447 
+Width =  320, Height = 320 
+Geometry
+MapIdx = 0, AuxiliaryVideoFlag = 0
+ IdxOutOrderCntVal = 0,  MD5checksumChan0 = 22760979b78e3ba6220f794673f38e88,  MD5checksumChan1 = 85574aebeef03eb355bf8541955d06ea,  MD5checksumChan2 = 85574aebeef03eb355bf8541955d06ea 
+ IdxOutOrderCntVal = 1,  MD5checksumChan0 = 779ab1d96ed6bcd8f3726f4eb5a86b75,  MD5checksumChan1 = 85574aebeef03eb355bf8541955d06ea,  MD5checksumChan2 = 85574aebeef03eb355bf8541955d06ea 
+Width =  1280, Height = 1280 
+Attribute
+AttrIdx = 0, AttrPartIdx = 0, AttrTypeID = 0, MapIdx = 0, AuxiliaryVideoFlag = 0
+ IdxOutOrderCntVal = 0,  MD5checksumChan0 = 08de81895b36c174e6b66256bc981307,  MD5checksumChan1 = e8e5b0900e80b3f790ec2d85ecae63b0,  MD5checksumChan2 = 443a799049586e02f97170a0e73209a0 
+ IdxOutOrderCntVal = 1,  MD5checksumChan0 = 7af0c1e6764c35d3ea73bc8373b87819,  MD5checksumChan1 = 4201dea903bc049516c4848cc5434a8b,  MD5checksumChan2 = ae89904f117d85d92c628a8d93b61ae8 
+Width =  1280, Height = 1280 

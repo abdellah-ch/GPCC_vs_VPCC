@@ -1,0 +1,15 @@
+{
+  "energy_domain": null,
+  "n_measured_rows": 9423,
+  "n_below_resolution": 0,
+  "chains_ok": 240,
+  "chains_failed": 0,
+  "nondeterministic_bitstreams": 0,
+  "probe_rows": 6780,
+  "probe_coverage_pct": {
+    "gpcc/enc": 92.4,
+    "vpcc/enc": 99.8,
+    "gpcc/dec": 98.7,
+    "vpcc/dec": 98.8
+  }
+}

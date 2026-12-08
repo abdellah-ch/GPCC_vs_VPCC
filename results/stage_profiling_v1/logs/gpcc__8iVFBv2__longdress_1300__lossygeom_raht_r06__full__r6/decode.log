@@ -1,0 +1,28 @@
+# CMD: /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13-probes/build/tmc3/tmc3 -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13/cfg/octree-raht/lossy-geom-lossy-attrs/longdress_vox10_1300/r06/decoder.cfg --compressedStreamPath=/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/work/gpcc__8iVFBv2__longdress_1300__lossygeom_raht_r06__full__r6/stream.bin --reconstructedDataPath=/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/work/gpcc__8iVFBv2__longdress_1300__lossygeom_raht_r06__full__r6/decoded.ply --outputBinaryPly=0
+MPEG PCC tmc3 version release-v23.0-rc2-0-ga3d15c5+dirty
++ Effective configuration parameters
+    mode                  : 1
+    firstFrameNum         : 0
+    frameCount            : 1
+    reconstructedDataPath : "/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/work/gpcc__8iVFBv2__longdress_1300__lossygeom_raht_r06__full__r6/decoded.ply"
+    uncompressedDataPath  : ""
+    compressedStreamPath  : "/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1/work/gpcc__8iVFBv2__longdress_1300__lossygeom_raht_r06__full__r6/stream.bin"
+    postRecolorPath       : ""
+    preInvScalePath       : ""
+    convertPlyColourspace : 1
+    outputBinaryPly       : 0
+    outputUnitLength      : 1
+    outputScaling         : 1 (External)
+    outputPrecisionBits   : -1
+    skipOctreeLayers : 0
+    decodeMaxPoints  : 0
+
+positions bitstream size 72789 B
+positions processing time (user): 0.13 s
+
+colors bitstream size 229191 B
+colors processing time (user): 0.405 s
+
+Total bitstream size 302041 B
+Processing time (wall): 2.177 s
+Processing time (user): 0.545 s

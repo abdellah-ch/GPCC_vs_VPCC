@@ -1,0 +1,144 @@
+# CMD: /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2-probes/bin/PccAppDecoder --compressedStreamPath=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_searchRadiusRefineSegmentation_128__full__r0/stream.bin --reconstructedDataPath=/home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_searchRadiusRefineSegmentation_128__full__r0/decoded/dec_%04d.ply --startFrameNumber=690 --nbThread=1 --inverseColorSpaceConversionConfig=/home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hdrconvert/yuv420torgb444.cfg --computeMetrics=0 --computeChecksum=0
+PccAppDecoder v25.0
+
++ Parameters
+	 compressedStreamPath                /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_searchRadiusRefineSegmentation_128__full__r0/stream.bin
+	 reconstructedDataPath               /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_searchRadiusRefineSegmentation_128__full__r0/decoded/dec_%04d.ply
+	 startFrameNumber                    690
+	 colorTransform                      0
+	 nbThread                            1
+	 keepIntermediateFiles               0
+	 video encoding
+	   colorSpaceConversionPath          
+	   videoDecoderOccupancyPath         
+	   videoDecoderGeometryPath          
+	   videoDecoderAttributePath         
+	   inverseColorSpaceConversionConfig /home/abdellahchotta/ecopcc/mpeg-pcc-tmc2/cfg/hdrconvert/yuv420torgb444.cfg
+	   patchColorSubsampling             0
+	   shvcLayerIndex                    8
+Info: Using external color space conversion
++ Parameters
+	   computeChecksum                      0
+	   computeMetrics                       0
+	   startFrameNumber                     690
+	   frameCount                           0
+	   uncompressedDataPath                 
+	   reconstructedDataPath                /home/abdellahchotta/EcoPCC-Bench/results/vpcc_sweep_v1/work/vpcc__8iVFBv2__soldier_0690__vswp_searchRadiusRefineSegmentation_128__full__r0/decoded/dec_%04d.ply
+	   normalDataPath                       
+	   nbThread                             1
+	   resolution                           1023
+	   dropDuplicates                       2
+	   neighborsProc                        1
+	   computeC2c                           1
+	   computeC2p                           1
+	   computeColor                         1
+	   computeLidar                         0
+	   computeReflectance                   0
+	   computeHausdorff                     0
+
++ Parameters
+	   checkConformance                     0
+	   path                                 
+	   levelIdc                             30
+	   fps                                  30
+
+
+PCCBitstreamReader read: 
+  v3cUnit: size =       33 type =  0 V3C_VPS 
+  v3cUnit: size =      915 type =  1 V3C_AD 
+  v3cUnit: size =     3824 type =  2 V3C_OVD 
+  v3cUnit: size =    11291 type =  3 V3C_GVD 
+  v3cUnit: size =    31445 type =  4 V3C_AVD 
+PCCBitstreamReader decode: 
+  v3cUnit: size =       33 type =  0 V3C_VPS 
+    v3cParameterSet 
+  v3cUnit: size =      915 type =  1 V3C_AD 
+    atlasSubStream 
+        seiMessage: type = 66 GEOMETRY_SMOOTHING payloadSize = 5 
+  v3cUnit: size =     3824 type =  2 V3C_OVD 
+    videoSubStream 
+      occupancy map video  ->3820 B 
+  v3cUnit: size =    11291 type =  3 V3C_GVD 
+    videoSubStream 
+      geometry video  ->11287 B 
+  v3cUnit: size =    31445 type =  4 V3C_AVD 
+    videoSubStream 
+      attribute video  ->31441 B 
+ ptl.getToolConstraintsPresentFlag() = 0 
+checkProfile return 0 
+---profileReconstructionIdc(1)-------
+pixelDeinterleavingType      : 1
+pointLocalReconstructionType : 1
+reconstructEomType           : 1
+duplicatedPointRemovalType   : 1
+reconstructRawType           : 1
+applyGeoSmoothingType        : 1
+applyAttrSmoothingType       : 1
+applyAttrTransferFilterType  : 1
+applyOccupanySynthesisType   : 0
+---------------------------------------
+setTileSizeAndLocation frameIndex = 0 
+createPatchFrameDataStructure Frame = 0 Tiles = 0 atlasIndex = 0 atglIndex 0 
+getCodedCodecId profileCodecGroupIdc = 1 codecCodecId = 1 
+getCodedCodecId profileCodecGroupIdc = 1 codecCodecId = 1 
+CodecCodecId: ProfileCodecGroupIdc = 1 occupancyCodecId = 1 geometry = 1 auxGeo = 0 
+=> Video decoder : occupancy = 4 geometry = 4 
+ Decode 0 size = 3820 
+byteStreamVideoCoder = 1 codecId = 4 
+isAvc = 0 isVvc = 0 
+PCCVirtualVideoDecoder: create codecId = 4 
+ decompress codecId = 4 size(T) = 1 
+POC    0 TId: 0 ( I-SLICE, QP  8 ) [DT  0.006] [L0 ] [L1 ] [:,(unk)] 
+write output frame 0 size = 320 320 bit depth = 8 - 8 = 0 in 1 bytes buffers ( ChromaSub. = 2 )
+Decoded frame = 320 x 320 8 bits is444 = 0 NumFrames = 1 
+*******Video Decoding: Geometry ********
+ Decode G size = 11287 
+byteStreamVideoCoder = 1 codecId = 4 
+isAvc = 0 isVvc = 0 
+PCCVirtualVideoDecoder: create codecId = 4 
+ decompress codecId = 4 size(T) = 2 
+POC    0 TId: 0 ( I-SLICE, QP 24 ) [DT  0.063] [L0 ] [L1 ] [MD5:784a42d3f0cdf08d12237082a9381100,85574aebeef03eb355bf8541955d06ea,85574aebeef03eb355bf8541955d06ea,(OK)] 
+write output frame 0 size = 1280 1280 bit depth = 10 - 8 = 2 in 2 bytes buffers ( ChromaSub. = 2 )
+POC    1 TId: 0 ( P-SLICE, QP 24 ) [DT  0.033] [L0 0 ] [L1 ] [MD5:d09cd7d3a41e44c71e1630df59cd4e04,85574aebeef03eb355bf8541955d06ea,85574aebeef03eb355bf8541955d06ea,(OK)] 
+write output frame 1 size = 1280 1280 bit depth = 10 - 8 = 2 in 2 bytes buffers ( ChromaSub. = 2 )
+Decoded frame = 1280 x 1280 8 bits is444 = 0 NumFrames = 2 
+geometry video ->11285 B
+getCodedCodecId profileCodecGroupIdc = 1 codecCodecId = 1 
+CodecId attributeCodecId = 4 
+*******Video Decoding: Attribute ********
+ Decode T size = 31441 
+byteStreamVideoCoder = 1 codecId = 4 
+isAvc = 0 isVvc = 0 
+PCCVirtualVideoDecoder: create codecId = 4 
+ decompress codecId = 4 size(T) = 2 
+POC    0 TId: 0 ( I-SLICE, QP 32 ) [DT  0.068] [L0 ] [L1 ] [MD5:cb455fc5fcb3a99d1a53685b6e5a2630,48021f67a9609d89c1e3c371da5b55e2,95dc1e8b35553cd25792f15373ab6c58,(OK)] 
+write output frame 0 size = 1280 1280 bit depth = 10 - 8 = 2 in 2 bytes buffers ( ChromaSub. = 2 )
+POC    1 TId: 0 ( P-SLICE, QP 35 ) [DT  0.021] [L0 0 ] [L1 ] [MD5:da346ae41fc69492d541a389afdea650,faf50c946b5e086baf899c943ae925de,199c08dd9e812f4a0f1dad379d6cafe4,(OK)] 
+write output frame 1 size = 1280 1280 bit depth = 10 - 8 = 2 in 2 bytes buffers ( ChromaSub. = 2 )
+Decoded frame = 1280 x 1280 8 bits is444 = 0 NumFrames = 2 
+ColorConverter configuration : YUV420ToYUV444 bitdepth = 8 filter = 0 videoSrc 2 frames 
+attribute video  ->31439 B
+generate point cloud of 1 frames 
+call generatePointCloud() 
+call generatePointCloud() 
+generatePointCloud pbfEnableFlag_ = 0 
+frame 0, tile 0: regularPoints 1075690
+frame 0, tile 0: regularPoints+eomPoints 1075690
+frame 0, tile 0: regularPoints+eomPoints+rawPoints 1075690
+start colorPointCloud attIdx = 0 / 1 ] 
+isAttributes444 = 0 Format = 2 
+Bitstream stat: 
+  Header:                            11 B        88 b
+    V3CUnitSize[ V3C_VPS ]:        33 B       264 b
+    V3CUnitSize[ V3C_AD  ]:       915 B      7320 b
+    V3CUnitSize[ V3C_OVD ]:      3824 B     30592 b ( Ocm video =      3820 B )
+    V3CUnitSize[ V3C_GVD ]:     11291 B     90328 b ( Geo video =     11287 B +         0 B +         0 B +         0 B )
+    V3CUnitSize[ V3C_AVD ]:     31445 B    251560 b ( Tex video =     31441 B + (        0 B +         0 B) +         0 B )
+  TotalMetadata:                   4791 B     38328 b 
+  TotalGeometry:                  11287 B     90296 b 
+  TotalAttribute:                   31441 B    251528 b 
+  Total:                          47519 B    380152 b 
+Processing time (wall): 5.361 s
+Processing time (user.self): 2.57 s
+Processing time (user.children): 0 s
+Peak memory: 436104 KB

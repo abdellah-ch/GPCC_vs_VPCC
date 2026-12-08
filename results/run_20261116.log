@@ -1,0 +1,421 @@
+/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+results -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=5.39 W (sd 1.50)
+[warmup] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r4
+[warmup] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[1/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r1
+[2/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r4
+[3/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[4/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r4
+[5/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r3
+[6/310] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r4
+[7/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_46|full|r4
+[8/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_16|full|r4
+[9/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_5|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[10/310] gpcc|8iVFBv2|longdress_1300|gsens_base|full|r3
+[11/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1536|full|r1
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[12/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p5|full|r4
+[13/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p5|full|r2
+[14/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1024|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[15/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_5|full|r0
+[16/310] gpcc|8iVFBv2|longdress_1300|gsens_lifting|full|r3
+[17/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[18/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p5|full|r0
+[19/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_8|full|r3
+[20/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p9375|full|r1
+[idle] after_chain_20: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.73 W (sd 0.02)
+[21/310] vpcc|8iVFBv2|longdress_1300|vsens_base|full|r1
+[22/310] vpcc|8iVFBv2|soldier_0690|vsens_map_0|full|r4
+[23/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_4|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[24/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_32|full|r2
+[25/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_20|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[26/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_20|full|r3
+[27/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_28|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[28/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_5|full|r0
+[29/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1024|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[30/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r3
+[31/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_32|full|r0
+[32/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_8|full|r4
+[33/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r1
+[34/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_20|full|r1
+[35/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_5|full|r3
+[36/310] vpcc|8iVFBv2|soldier_0690|vsens_map_0|full|r2
+[37/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_2|full|r4
+[38/310] vpcc|8iVFBv2|longdress_1300|vsens_base|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[39/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_28|full|r3
+[40/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_32|full|r1
+[idle] after_chain_40: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.77 W (sd 0.07)
+[41/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_1|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[42/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1024|full|r4
+[43/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p875|full|r2
+[44/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_8|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[45/310] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r1
+[46/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_27|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[47/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_40|full|r4
+[48/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1024|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[49/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_20|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[50/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_1|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[51/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_16|full|r1
+[52/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r0
+[53/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_46|full|r0
+[54/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_5|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[55/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p5|full|r3
+[56/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_1|full|r0
+[57/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_8|full|r1
+[58/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_8|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[59/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_1|full|r4
+[60/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_2|full|r2
+[idle] after_chain_60: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.54 W (sd 0.05)
+[61/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1536|full|r2
+[62/310] vpcc|8iVFBv2|soldier_0690|vsens_map_0|full|r1
+[63/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p9375|full|r3
+[64/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_8|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[65/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p875|full|r1
+[66/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1024|full|r0
+[67/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p875|full|r3
+[68/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_16|full|r0
+[69/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_8|full|r2
+[70/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_46|full|r2
+[71/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_27|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[72/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p875|full|r3
+[73/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_2|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[74/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[75/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_20|full|r0
+[76/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r0
+[77/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r0
+[78/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_22|full|r2
+[79/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_32|full|r0
+[80/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r3
+[idle] after_chain_80: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.79 W (sd 0.06)
+[81/310] gpcc|8iVFBv2|longdress_1300|gsens_base|full|r1
+[82/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_2|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[83/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_32|full|r1
+[84/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_46|full|r3
+[85/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_5|full|r2
+[86/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_20|full|r2
+[87/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p5|full|r4
+[88/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_2|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[89/310] vpcc|8iVFBv2|longdress_1300|vsens_base|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[90/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_37|full|r3
+[91/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_28|full|r1
+[92/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_5|full|r1
+[93/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_37|full|r1
+[94/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1536|full|r4
+[95/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_1|full|r1
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[96/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p5|full|r0
+[97/310] vpcc|8iVFBv2|soldier_0690|vsens_base|full|r3
+[98/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_28|full|r1
+[99/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p9375|full|r1
+[100/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_5|full|r4
+[idle] after_chain_100: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.74 W (sd 0.05)
+[101/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_22|full|r3
+[102/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_8|full|r4
+[103/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_46|full|r1
+[104/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p5|full|r3
+[105/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p5|full|r1
+[106/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r0
+[107/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_42|full|r3
+[108/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_8|full|r3
+[109/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_8|full|r0
+[110/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_16|full|r2
+[111/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_2|full|r4
+[112/310] gpcc|8iVFBv2|soldier_0690|gsens_base|full|r2
+[113/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_22|full|r0
+[114/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_20|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[115/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_8|full|r3
+[116/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p875|full|r4
+[117/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_20|full|r4
+[118/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r2
+[119/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_20|full|r3
+[120/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_2|full|r3
+[idle] after_chain_120: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.76 W (sd 0.05)
+[121/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_20|full|r1
+[122/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_16|full|r4
+[123/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_22|full|r1
+[124/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_42|full|r4
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[125/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p9375|full|r2
+[126/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_4|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[127/310] gpcc|8iVFBv2|longdress_1300|gsens_lifting|full|r1
+[128/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_22|full|r2
+[129/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r2
+[130/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_20|full|r1
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[131/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_28|full|r3
+[132/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_28|full|r4
+[133/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_2|full|r1
+[134/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p9375|full|r3
+[135/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_2|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[136/310] gpcc|8iVFBv2|longdress_1300|gsens_lifting|full|r2
+[137/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p9375|full|r4
+[138/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_40|full|r1
+[139/310] gpcc|8iVFBv2|soldier_0690|gsens_base|full|r3
+[140/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_2|full|r0
+[idle] after_chain_140: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.75 W (sd 0.04)
+[141/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_27|full|r1
+[142/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_22|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[143/310] gpcc|8iVFBv2|longdress_1300|gsens_base|full|r2
+[144/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_28|full|r0
+[145/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_8|full|r0
+[146/310] vpcc|8iVFBv2|soldier_0690|vsens_map_0|full|r0
+[147/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r1
+[148/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_28|full|r2
+[149/310] gpcc|8iVFBv2|soldier_0690|gsens_lifting|full|r0
+[150/310] gpcc|8iVFBv2|soldier_0690|gsens_base|full|r4
+[151/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_32|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[152/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_32|full|r4
+[153/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1536|full|r2
+[154/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_28|full|r3
+[155/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_37|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[156/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_8|full|r3
+[157/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p25|full|r0
+[158/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1536|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[159/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1536|full|r0
+[160/310] gpcc|8iVFBv2|longdress_1300|gsens_base|full|r0
+[idle] after_chain_160: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.74 W (sd 0.03)
+[161/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_40|full|r0
+[162/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r2
+[163/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_2|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[164/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_32|full|r3
+[165/310] vpcc|8iVFBv2|longdress_1300|vsens_base|full|r4
+[166/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_4|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[167/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_16|full|r3
+[168/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_2|full|r0
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[169/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_27|full|r1
+[170/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_20|full|r1
+[171/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_8|full|r2
+[172/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1536|full|r3
+[173/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_37|full|r4
+[174/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_40|full|r4
+[175/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_16|full|r0
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[176/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_28|full|r4
+[177/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1536|full|r0
+[178/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_40|full|r0
+[179/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p875|full|r1
+[180/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_4|full|r1
+[idle] after_chain_180: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.73 W (sd 0.03)
+[181/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_42|full|r1
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[182/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p25|full|r2
+[183/310] vpcc|8iVFBv2|soldier_0690|vsens_base|full|r4
+[184/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_2|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[185/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_32|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[186/310] vpcc|8iVFBv2|soldier_0690|vsens_map_0|full|r3
+[187/310] vpcc|8iVFBv2|soldier_0690|vsens_base|full|r1
+[188/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_46|full|r3
+[189/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_1|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[190/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_37|full|r2
+[191/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_42|full|r0
+[192/310] gpcc|8iVFBv2|longdress_1300|gsens_base|full|r4
+[193/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_40|full|r3
+[194/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r1
+[195/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_37|full|r4
+[196/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1536|full|r1
+[197/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p5|full|r2
+[198/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_8|full|r0
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[199/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_2|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[200/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_42|full|r2
+[idle] after_chain_200: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.74 W (sd 0.06)
+[201/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_2|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[202/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r2
+[203/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_16|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[204/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1024|full|r4
+[205/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_8|full|r4
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[206/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_46|full|r2
+[207/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_46|full|r0
+[208/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_27|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[209/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_2|full|r2
+[210/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_20|full|r0
+[211/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r4
+[212/310] gpcc|8iVFBv2|soldier_0690|gsens_base|full|r0
+[213/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_32|full|r1
+[214/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_2|full|r1
+[preflight] waiting: temperature 86 C > 80 C (let the machine cool down)
+[215/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p9375|full|r4
+[216/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_32|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[217/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r1
+[218/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p9375|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[219/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_5|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[220/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_40|full|r2
+[idle] after_chain_220: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.74 W (sd 0.04)
+[221/310] gpcc|8iVFBv2|soldier_0690|gsens_lifting|full|r3
+[222/310] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r2
+[223/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_28|full|r4
+[224/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p875|full|r4
+[225/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_22|full|r1
+[226/310] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[227/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p25|full|r3
+[228/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_46|full|r1
+[229/310] gpcc|8iVFBv2|longdress_1300|gsens_lifting|full|r0
+[230/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_20|full|r2
+[231/310] gpcc|8iVFBv2|soldier_0690|gsens_lifting|full|r1
+[232/310] vpcc|8iVFBv2|longdress_1300|vsens_base|full|r3
+[233/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_1|full|r0
+[234/310] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r0
+[235/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1024|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[236/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_20|full|r4
+[237/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_2|full|r1
+[238/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_22|full|r1
+[239/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_2|full|r2
+[240/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p875|full|r2
+[idle] after_chain_240: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.76 W (sd 0.04)
+[241/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r3
+[242/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_20|full|r4
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[243/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_27|full|r2
+[244/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_32|full|r0
+[245/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_20|full|r2
+[246/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_28|full|r2
+[247/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_28|full|r4
+[248/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_20|full|r0
+[249/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_1|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[250/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_28|full|r2
+[251/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p875|full|r0
+[252/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p9375|full|r2
+[253/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_37|full|r0
+[254/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_40|full|r3
+[255/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_37|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[256/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_20|full|r3
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[257/310] vpcc|8iVFBv2|longdress_1300|vsens_occ_8|full|r1
+[258/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_22|full|r4
+[259/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_22|full|r3
+[260/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_28|full|r0
+[idle] after_chain_260: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.74 W (sd 0.04)
+[261/310] vpcc|8iVFBv2|soldier_0690|vsens_base|full|r0
+[262/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_28|full|r2
+[263/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p9375|full|r0
+[264/310] gpcc|8iVFBv2|soldier_0690|gsens_lifting|full|r2
+[265/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_5|full|r4
+[266/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_8|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[267/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p25|full|r1
+[268/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1024|full|r3
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[269/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_22|full|r3
+[270/310] gpcc|8iVFBv2|longdress_1300|gsens_lifting|full|r4
+[271/310] vpcc|8iVFBv2|soldier_0690|vsens_gqp_20|full|r4
+[272/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_22|full|r2
+[273/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_37|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[274/310] vpcc|8iVFBv2|longdress_1300|vsens_nn_8|full|r4
+[275/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_22|full|r0
+[276/310] vpcc|8iVFBv2|longdress_1300|vsens_thr_4|full|r3
+[277/310] gpcc|8iVFBv2|soldier_0690|gsens_lifting|full|r4
+[278/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_40|full|r1
+[279/310] gpcc|8iVFBv2|soldier_0690|gsens_base|full|r1
+[280/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_32|full|r2
+[idle] after_chain_280: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.76 W (sd 0.07)
+[281/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r4
+[282/310] vpcc|8iVFBv2|soldier_0690|vsens_img_1024|full|r1
+[283/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p5|full|r1
+[284/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1024|full|r1
+[285/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_16|full|r3
+[286/310] gpcc|8iVFBv2|soldier_0690|gsens_qp_40|full|r2
+[287/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_28|full|r1
+[288/310] vpcc|8iVFBv2|soldier_0690|vsens_base|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[289/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_27|full|r3
+[290/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_8|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[291/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_37|full|r3
+[292/310] vpcc|8iVFBv2|longdress_1300|vsens_img_1536|full|r3
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[293/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_27|full|r3
+[294/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_22|full|r4
+[295/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_16|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[296/310] vpcc|8iVFBv2|soldier_0690|vsens_nn_32|full|r4
+[297/310] vpcc|8iVFBv2|soldier_0690|vsens_seg_1|full|r4
+[298/310] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r3
+[299/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_28|full|r0
+[300/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_27|full|r0
+[idle] after_chain_300: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.54 W (sd 0.03)
+[301/310] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p875|full|r0
+[302/310] gpcc|8iVFBv2|soldier_0690|gsens_pqs_0p25|full|r4
+[303/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_32|full|r2
+[304/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_28|full|r3
+[305/310] vpcc|8iVFBv2|longdress_1300|vsens_seg_1|full|r2
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[306/310] gpcc|8iVFBv2|longdress_1300|gsens_qp_46|full|r4
+[307/310] vpcc|8iVFBv2|soldier_0690|vsens_occ_2|full|r2
+[308/310] vpcc|8iVFBv2|longdress_1300|vsens_aqp_22|full|r0
+[309/310] vpcc|8iVFBv2|longdress_1300|vsens_gqp_28|full|r1
+[310/310] vpcc|8iVFBv2|soldier_0690|vsens_aqp_27|full|r2
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.72 W (sd 0.05)
+[done] {'ok': 310, 'failed': 0, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/tables
+figures -> 43 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/report.md

@@ -1,0 +1,12 @@
+[
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "longdress",
+    "frame": 1300,
+    "path": "/home/abdellahchotta/ecopcc/data/longdress_vox10_1300.ply",
+    "frame_id": "longdress_1300",
+    "original_points": 857966,
+    "bytes": 19408770,
+    "sha256": "da32b3ee5e3c3d83407c31a75acc08c22ed137ece83339d056547c41a266b001"
+  }
+]

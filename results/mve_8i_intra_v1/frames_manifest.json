@@ -1,0 +1,62 @@
+[
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "longdress",
+    "frame": 1300,
+    "path": "/home/abdellahchotta/ecopcc/data/longdress_vox10_1300.ply",
+    "frame_id": "longdress_1300",
+    "original_points": 857966,
+    "bytes": 19408770,
+    "sha256": "da32b3ee5e3c3d83407c31a75acc08c22ed137ece83339d056547c41a266b001"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "longdress",
+    "frame": 1349,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/longdress/Ply/longdress_vox10_1349.ply",
+    "frame_id": "longdress_1349",
+    "original_points": 813959,
+    "bytes": 18515877,
+    "sha256": "5026f49b451bf16c281afbddbfc9c760491d49d34ebdff5b607d83820f240185"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "longdress",
+    "frame": 1350,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/longdress/Ply/longdress_vox10_1350.ply",
+    "frame_id": "longdress_1350",
+    "original_points": 806806,
+    "bytes": 18352361,
+    "sha256": "a95da8d62a9e54b81b21c3022e3dba4e009773e86d6081e62d5906ff8a55aefb"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "soldier",
+    "frame": 690,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/soldier/Ply/soldier_vox10_0690.ply",
+    "frame_id": "soldier_0690",
+    "original_points": 1089091,
+    "bytes": 24274354,
+    "sha256": "873b9e187d10314501daa041b52fbf1b1355db6974f40f9eb5d4da47ebfcd1a6"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "soldier",
+    "frame": 834,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/soldier/Ply/soldier_vox10_0834.ply",
+    "frame_id": "soldier_0834",
+    "original_points": 1095416,
+    "bytes": 24198026,
+    "sha256": "157716ffa38515b48ddfabba3dfc7f427eb9e4a9cc13abbc4ead078325cfb513"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "soldier",
+    "frame": 835,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/soldier/Ply/soldier_vox10_0835.ply",
+    "frame_id": "soldier_0835",
+    "original_points": 1101691,
+    "bytes": 24336453,
+    "sha256": "dae728c05bfd5a8be8e86e5e21107863c4e9fb6111be2d31c04d463e6813a377"
+  }
+]

@@ -1,0 +1,2 @@
+AtlasFrameIndex = 0
+ MD5 checksum = 9b2a57604d60aefed8ac3f161a803552

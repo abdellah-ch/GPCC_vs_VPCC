@@ -1,0 +1,28 @@
+# CMD: /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13-probes/build/tmc3/tmc3 -c /home/abdellahchotta/ecopcc/mpeg-pcc-tmc13/cfg/octree-predlift/lossy-geom-lossy-attrs/soldier_vox10_0690/r04/decoder.cfg --compressedStreamPath=/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/work/gpcc__8iVFBv2__soldier_0690__gsens_lifting__full__r3/stream.bin --reconstructedDataPath=/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/work/gpcc__8iVFBv2__soldier_0690__gsens_lifting__full__r3/decoded.ply --outputBinaryPly=0
+MPEG PCC tmc3 version release-v23.0-rc2-0-ga3d15c5+dirty
++ Effective configuration parameters
+    mode                  : 1
+    firstFrameNum         : 0
+    frameCount            : 1
+    reconstructedDataPath : "/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/work/gpcc__8iVFBv2__soldier_0690__gsens_lifting__full__r3/decoded.ply"
+    uncompressedDataPath  : ""
+    compressedStreamPath  : "/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/work/gpcc__8iVFBv2__soldier_0690__gsens_lifting__full__r3/stream.bin"
+    postRecolorPath       : ""
+    preInvScalePath       : ""
+    convertPlyColourspace : 1
+    outputBinaryPly       : 0
+    outputUnitLength      : 1
+    outputScaling         : 1 (External)
+    outputPrecisionBits   : -1
+    skipOctreeLayers : 0
+    decodeMaxPoints  : 0
+
+positions bitstream size 65976 B
+positions processing time (user): 0.116 s
+
+colors bitstream size 30098 B
+colors processing time (user): 0.204 s
+
+Total bitstream size 96132 B
+Processing time (wall): 2.114 s
+Processing time (user): 0.329 s

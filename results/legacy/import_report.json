@@ -1,0 +1,13 @@
+{
+  "converted": [
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/color/color_sweep.csv"
+  ],
+  "raw_copied": [
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/gpcc.csv",
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/gpcc_ascii_input.csv",
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/gpcc1.csv",
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/gpcc_run2.csv",
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/color/color_sweep_v1_flag_ignored.csv",
+    "/home/abdellahchotta/EcoPCC-Bench/results/legacy/original/results/lossless/lossless.csv"
+  ]
+}

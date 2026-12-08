@@ -1,0 +1,64 @@
+{
+  "cpu_vendor": "amd",
+  "cpu_model": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "kernel": "7.0.0-43-generic",
+  "ac_online": true,
+  "battery_status": "Full",
+  "domains": [
+    {
+      "key": "powercap:package-0",
+      "scope": "cpu_package",
+      "path": "/sys/class/powercap/intel-rapl:0/energy_uj",
+      "reliability": "estimate",
+      "note": "AMD RAPL package energy is produced by an on-die power model (socket/SoC scope, no DRAM domain). Valid for comparisons on the same machine; not a physical measurement of the laptop.",
+      "readable": true,
+      "problem": "",
+      "wrap_range_j": 65532.610987,
+      "update_period_s": 0.0010018880002462538,
+      "update_period_p90_s": 0.0010254620003252058,
+      "quantum_j": 0.009627,
+      "changes": 599,
+      "sanity": {
+        "idle_w": 3.3112661242272234,
+        "busy_1core_w": 14.18452743715096,
+        "rises_under_load": true
+      }
+    },
+    {
+      "key": "powercap:package-0/core",
+      "scope": "cpu_cores",
+      "path": "/sys/class/powercap/intel-rapl:0/intel-rapl:0:0/energy_uj",
+      "reliability": "unreliable",
+      "note": "On AMD the powercap 'core' zone reads the core-energy MSR of a single core context and reports very low values; do not use it.",
+      "readable": true,
+      "problem": "",
+      "wrap_range_j": 65532.610987,
+      "update_period_s": 0.0010012594993895618,
+      "update_period_p90_s": 0.0010461216013936793,
+      "quantum_j": 0.00058,
+      "changes": 599
+    },
+    {
+      "key": "battery:BAT0",
+      "scope": "whole_system_battery",
+      "path": "/sys/class/power_supply/BAT0/energy_now",
+      "reliability": "coarse",
+      "note": "Battery gauge: whole laptop, only while discharging (charger unplugged), updates every few seconds; use for windows of minutes, not stages.",
+      "readable": true,
+      "problem": "",
+      "wrap_range_j": null
+    }
+  ],
+  "perf": {
+    "available": true,
+    "events": [
+      "power/energy-pkg/"
+    ],
+    "note": "perf power/energy-pkg/ reads the same RAPL MSR; use it as a cross-check, not a second sensor"
+  },
+  "verdict": [
+    "powercap:package-0 is valid on this AMD CPU: since Linux 5.11 the powercap driver exposes AMD Zen RAPL MSRs under the historical 'intel-rapl' name. It is a MODEL-BASED estimate of the CPU package/SoC (no DRAM domain), so report it as 'CPU package energy (AMD RAPL estimate)', never as laptop energy.",
+    "The powercap 'core' zone is excluded on AMD (known to under-report).",
+    "Whole-laptop energy needs either the battery gauge (unplugged, long windows) or an external meter (`ecopcc attach-external`, see docs/energy_measurement.md)."
+  ]
+}

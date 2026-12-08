@@ -1,0 +1,7 @@
+dataset,sequence,band,best_bpp_total,best_encode_elapsed_s,best_decode_elapsed_s,best_encode_energy_above_idle_j,best_decode_energy_above_idle_j,best_codec_energy_above_idle_j,best_pipeline_energy_above_idle_j
+8iVFBv2,longdress,D1 65.9-67.4 dB,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32
+8iVFBv2,longdress,D1 67.4-68.9 dB,gpcc:gsens_qp_46,gpcc:gsens_lifting,gpcc:gsens_lifting,gpcc:gsens_qp_46,gpcc:gsens_qp_46,gpcc:gsens_qp_46,gpcc:gsens_qp_46
+8iVFBv2,longdress,D1 68.9-70.4 dB,vpcc:vsens_aqp_42,gpcc:gsens_pqs_0p875,gpcc:gsens_pqs_0p875,gpcc:gsens_pqs_0p875,vpcc:vsens_occ_2,gpcc:gsens_pqs_0p875,gpcc:gsens_pqs_0p875
+8iVFBv2,soldier,D1 65.0-66.8 dB,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_gqp_32,vpcc:vsens_occ_8,vpcc:vsens_gqp_32,vpcc:vsens_occ_8,vpcc:vsens_occ_8
+8iVFBv2,soldier,D1 66.8-68.6 dB,vpcc:vsens_gqp_28,gpcc:gsens_lifting,gpcc:gsens_lifting,gpcc:gsens_lifting,vpcc:vsens_map_0,gpcc:gsens_lifting,gpcc:gsens_lifting
+8iVFBv2,soldier,D1 68.6-70.4 dB,vpcc:vsens_aqp_42,gpcc:gsens_pqs_0p875,gpcc:gsens_pqs_0p875,gpcc:gsens_pqs_0p875,vpcc:vsens_occ_2,gpcc:gsens_pqs_0p9375,gpcc:gsens_pqs_0p9375

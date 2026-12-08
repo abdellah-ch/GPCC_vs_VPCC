@@ -1,0 +1,21 @@
+{
+  "energy_domain": "powercap:package-0",
+  "idle_power_w": [
+    3.681723792455763,
+    2.437405977828784
+  ],
+  "idle_drift_pct": -33.79715276786151,
+  "idle_pooled_w": 3.0595648851422736,
+  "idle_pooled_std_w": 1.107766567802877,
+  "idle_windows_excluded": 0,
+  "n_measured_rows": 143,
+  "n_below_resolution": 43,
+  "chains_ok": 20,
+  "chains_with_sampler_wrap_risk": 0,
+  "sampler_max_gap_s": 0.024822918,
+  "chains_failed": 0,
+  "orchestration_gap_median_pct": 0.2745780556332551,
+  "nondeterministic_bitstreams": 0,
+  "probe_rows": 60,
+  "probe_coverage_pct": {}
+}

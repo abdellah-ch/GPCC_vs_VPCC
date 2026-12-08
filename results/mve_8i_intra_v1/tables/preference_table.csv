@@ -1,0 +1,7 @@
+dataset,sequence,band,best_bpp_total,best_encode_elapsed_s,best_decode_elapsed_s,best_encode_energy_above_idle_j,best_decode_energy_above_idle_j,best_codec_energy_above_idle_j,best_pipeline_energy_above_idle_j
+8iVFBv2,longdress,D1 66.3-67.7 dB,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1
+8iVFBv2,longdress,D1 67.7-69.1 dB,vpcc:ai_r2,gpcc:lossygeom_raht_r04,vpcc:ai_r2,gpcc:lossygeom_raht_r04,vpcc:ai_r2,gpcc:lossygeom_raht_r04,gpcc:lossygeom_raht_r04
+8iVFBv2,longdress,D1 69.1-70.4 dB,vpcc:ai_r3,gpcc:lossygeom_raht_r05,vpcc:ai_r3,gpcc:lossygeom_raht_r06,vpcc:ai_r3,gpcc:lossygeom_raht_r06,gpcc:lossygeom_raht_r06
+8iVFBv2,soldier,D1 66.0-67.4 dB,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1,vpcc:ai_r1
+8iVFBv2,soldier,D1 67.4-68.9 dB,vpcc:ai_r2,gpcc:lossygeom_raht_r04,vpcc:ai_r2,gpcc:lossygeom_raht_r04,vpcc:ai_r2,gpcc:lossygeom_raht_r04,gpcc:lossygeom_raht_r04
+8iVFBv2,soldier,D1 68.9-70.4 dB,vpcc:ai_r3,gpcc:lossygeom_raht_r05,vpcc:ai_r3,gpcc:lossygeom_raht_r05,vpcc:ai_r3,gpcc:lossygeom_raht_r05,gpcc:lossygeom_raht_r05

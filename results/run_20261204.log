@@ -1,0 +1,2 @@
+ERROR: no readable energy counter: energy would be recorded as UNAVAILABLE. After every reboot run scripts/setup_energy_permissions.sh (or once with --persist), then `ecopcc detect-energy` (set energy.require_energy: false to run time-only on purpose)
+fix the errors above (or use --skip-validation at your own risk)

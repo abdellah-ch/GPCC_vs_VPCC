@@ -1,0 +1,19 @@
+dataset,sequence,reference,test,quality,metric,value_pct,shared_q_lo,shared_q_hi,status,interpretation
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal d1_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal d1_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal d1_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal d2_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal d2_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal d2_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal y_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal y_psnr
+8iVFBv2,longdress,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal y_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal d1_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal d1_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d1_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal d1_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal d2_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal d2_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,d2_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal d2_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-rate,,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less bpp at equal y_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-time (encode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less encode at equal y_psnr
+8iVFBv2,soldier,gpcc:lossygeom_raht,vpcc:ai,y_psnr,BD-time (decode),,,,"need >= 4 points per curve (have 3, 3)",vpcc:ai vs gpcc:lossygeom_raht: negative = vpcc:ai needs less decode at equal y_psnr

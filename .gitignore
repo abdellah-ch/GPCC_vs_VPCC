@@ -2,9 +2,3 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-external/
-results/*
-!results/README.md
-data/*
-!data/README.md
-*.egg-info/

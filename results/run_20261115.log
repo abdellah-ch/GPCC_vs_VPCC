@@ -1,0 +1,366 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/__main__.py", line 3, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/cli.py", line 258, in main
+    return a.fn(a)
+           ~~~~^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/cli.py", line 119, in cmd_run
+    return cmd_analyze(argparse.Namespace(result_dir=store.dir))
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/cli.py", line 127, in cmd_analyze
+    res = analyze(a.result_dir)
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/analysis/aggregate.py", line 298, in analyze
+    w = chains_wide(d, s, dom) if not s.empty else pd.DataFrame()
+        ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/src/ecopcc/analysis/aggregate.py", line 156, in chains_wide
+    w = rq.set_index("chain_id").join(pd.DataFrame(piv), how="left").reset_index()
+                                      ~~~~~~~~~~~~^^^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/frame.py", line 533, in __init__
+    mgr = dict_to_mgr(data, index, columns, dtype=dtype, copy=copy)
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/internals/construction.py", line 463, in dict_to_mgr
+    return arrays_to_mgr(arrays, columns, index, dtype=dtype, consolidate=copy)
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/internals/construction.py", line 121, in arrays_to_mgr
+    arrays, refs = _homogenize(arrays, index, dtype)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/internals/construction.py", line 574, in _homogenize
+    val = val.reindex(index)
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/series.py", line 6035, in reindex
+    return super().reindex(
+           ~~~~~~~~~~~~~~~^
+        index=index,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        copy=copy,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/generic.py", line 5544, in reindex
+    return self._reindex_axes(
+           ~~~~~~~~~~~~~~~~~~^
+        axes, level, limit, tolerance, method, fill_value
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).__finalize__(self, method="reindex")
+    ^
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/generic.py", line 5566, in _reindex_axes
+    new_index, indexer = ax.reindex(
+                         ~~~~~~~~~~^
+        labels, level=level, limit=limit, tolerance=tolerance, method=method
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/indexes/base.py", line 4450, in reindex
+    raise ValueError("cannot reindex on an axis with duplicate labels")
+ValueError: cannot reindex on an axis with duplicate labels
+results -> /home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.75 W (sd 0.02)
+[warmup] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r7
+[1/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r2
+[2/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r7
+[3/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r8
+[4/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r3
+[5/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r6
+[6/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r0
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[7/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r0
+[8/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r9
+[9/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r4
+[10/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r4
+[11/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r1
+[12/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r9
+[13/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r2
+[14/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r5
+[15/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r3
+[16/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r7
+[17/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r5
+[18/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r4
+[19/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r3
+[20/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r4
+[idle] after_chain_20: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.75 W (sd 0.04)
+[21/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r0
+[22/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r7
+[23/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r5
+[24/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r1
+[25/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r2
+[26/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r6
+[27/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r6
+[28/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r8
+[29/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r6
+[30/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r3
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[31/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r5
+[32/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r7
+[33/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r9
+[34/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r6
+[35/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r7
+[36/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r5
+[37/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r7
+[38/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r5
+[39/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r8
+[40/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r1
+[idle] after_chain_40: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.75 W (sd 0.04)
+[41/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r7
+[42/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r5
+[43/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r6
+[44/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r1
+[45/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r6
+[46/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r2
+[47/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r4
+[48/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r8
+[49/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r6
+[50/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r9
+[51/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r9
+[52/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r0
+[53/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r2
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[54/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r0
+[55/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r1
+[56/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r9
+[57/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r5
+[58/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r4
+[59/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r3
+[60/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r4
+[idle] after_chain_60: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.91 W (sd 0.29)
+[61/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r1
+[62/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r5
+[63/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r7
+[64/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r3
+[65/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r8
+[66/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r1
+[67/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r4
+[68/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r8
+[69/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r7
+[70/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r3
+[71/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r0
+[72/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r2
+[73/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r1
+[74/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r6
+[75/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r0
+[76/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r5
+[77/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r1
+[78/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r4
+[79/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r3
+[80/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r4
+[idle] after_chain_80: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.57 W (sd 0.05)
+[81/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r8
+[82/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r0
+[83/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r4
+[84/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r2
+[85/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r2
+[86/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r1
+[87/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r5
+[88/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r7
+[89/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r3
+[90/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r2
+[91/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r9
+[92/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r7
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[93/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r6
+[94/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r7
+[95/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r6
+[96/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r2
+[97/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r8
+[98/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r3
+[99/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r0
+[100/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r8
+[idle] after_chain_100: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.78 W (sd 0.04)
+[101/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r7
+[102/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r2
+[103/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r9
+[104/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r5
+[105/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r9
+[106/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r3
+[107/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r1
+[108/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r2
+[109/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r4
+[110/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r0
+[111/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r9
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[112/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r8
+[113/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r9
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[114/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r2
+[115/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r2
+[116/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r7
+[117/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r1
+[118/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r0
+[119/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r2
+[120/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r8
+[idle] after_chain_120: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.78 W (sd 0.04)
+[121/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r9
+[122/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r3
+[123/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r7
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[124/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r8
+[125/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r4
+[126/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r5
+[127/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r1
+[128/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r3
+[129/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r4
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[130/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r0
+[131/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r7
+[132/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r8
+[133/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r4
+[134/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r5
+[135/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r1
+[136/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r5
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[137/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r7
+[138/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r1
+[139/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r5
+[140/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r6
+[idle] after_chain_140: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.76 W (sd 0.04)
+[141/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r8
+[142/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r3
+[143/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r7
+[144/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r8
+[145/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r2
+[146/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r0
+[147/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r7
+[148/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r0
+[149/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r6
+[150/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r6
+[151/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r1
+[152/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r4
+[153/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r8
+[154/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r6
+[155/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r4
+[156/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r5
+[157/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r7
+[158/239] vpcc|8iVFBv2|soldier_0690|ai_r3|geometry_only|r0
+[159/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r0
+[160/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r2
+[idle] after_chain_160: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.80 W (sd 0.06)
+[161/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r1
+[162/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r0
+[163/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r8
+[164/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r9
+[165/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r9
+[preflight] waiting: temperature 82 C > 80 C (let the machine cool down)
+[166/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r1
+[167/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r8
+[168/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r2
+[169/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r6
+[preflight] waiting: temperature 83 C > 80 C (let the machine cool down)
+[170/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r5
+[171/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r4
+[172/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r6
+[173/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r4
+[174/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r9
+[175/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r3
+[176/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r1
+[177/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|geometry_only|r4
+[178/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r2
+[179/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r1
+[180/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r0
+[idle] after_chain_180: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.86 W (sd 0.04)
+[181/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r9
+[182/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r8
+[183/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r8
+[184/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r5
+[185/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r0
+[186/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r2
+[187/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r3
+[188/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r1
+[189/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r3
+[190/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|geometry_only|r0
+[191/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r0
+[192/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r4
+[193/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r2
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[194/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r5
+[195/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|full|r3
+[196/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r2
+[preflight] waiting: temperature 84 C > 80 C (let the machine cool down)
+[197/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r3
+[198/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|full|r3
+[199/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r7
+[200/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r9
+[idle] after_chain_200: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.79 W (sd 0.03)
+[201/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r8
+[202/239] vpcc|8iVFBv2|soldier_0690|ai_r1|full|r7
+[203/239] vpcc|8iVFBv2|longdress_1300|ai_r3|geometry_only|r3
+[204/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r6
+[205/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r9
+[206/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r4
+[207/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r5
+[208/239] vpcc|8iVFBv2|soldier_0690|ai_r5|geometry_only|r9
+[209/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r6
+[210/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r4
+[211/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r1
+[212/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r3
+[213/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r3
+[214/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r0
+[215/239] vpcc|8iVFBv2|soldier_0690|ai_r3|full|r6
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[216/239] vpcc|8iVFBv2|soldier_0690|ai_r5|full|r3
+[217/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r1
+[218/239] vpcc|8iVFBv2|longdress_1300|ai_r3|full|r8
+[219/239] vpcc|8iVFBv2|longdress_1300|ai_r1|geometry_only|r9
+[220/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|geometry_only|r9
+[idle] after_chain_220: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.81 W (sd 0.03)
+[221/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r9
+[222/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r5
+[223/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r5
+[224/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|full|r7
+[225/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r0
+[226/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r6
+[227/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r9
+[228/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r1
+[229/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r02|geometry_only|r6
+[230/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r04|full|r6
+[231/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r04|full|r2
+[232/239] vpcc|8iVFBv2|soldier_0690|ai_r1|geometry_only|r7
+[233/239] vpcc|8iVFBv2|longdress_1300|ai_r1|full|r6
+[234/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r0
+[235/239] vpcc|8iVFBv2|longdress_1300|ai_r5|geometry_only|r5
+[236/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r02|full|r2
+[237/239] gpcc|8iVFBv2|longdress_1300|lossygeom_raht_r06|geometry_only|r8
+[238/239] gpcc|8iVFBv2|soldier_0690|lossygeom_raht_r06|geometry_only|r8
+[239/239] vpcc|8iVFBv2|longdress_1300|ai_r5|full|r4
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.64 W (sd 0.09)
+[done] {'ok': 239, 'failed': 0, 'skipped_already_done': 1, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/stage_profiling_v1'}
+/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+/usr/lib/python3/dist-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/usr/lib/python3/dist-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/lib/python3/dist-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+results -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=7.05 W (sd 3.29)
+[warmup] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r4
+[warmup] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r1
+[preflight] waiting: temperature 87 C > 80 C (let the machine cool down)
+[1/6] vpcc|8iVFBv2|soldier_0690|vsens_thr_4|full|r1
+[preflight] waiting: temperature 81 C > 80 C (let the machine cool down)
+[2/6] gpcc|8iVFBv2|soldier_0690|gsens_qp_22|full|r4
+[3/6] vpcc|8iVFBv2|longdress_1300|vsens_nn_32|full|r3
+[4/6] gpcc|8iVFBv2|longdress_1300|gsens_pqs_0p25|full|r4
+[5/6] vpcc|8iVFBv2|longdress_1300|vsens_aqp_42|full|r3
+[6/6] vpcc|8iVFBv2|longdress_1300|vsens_map_0|full|r4
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.82 W (sd 0.12)
+[done] {'ok': 6, 'failed': 0, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/tables
+figures -> 12 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/energy_sensitivity_v1/report.md

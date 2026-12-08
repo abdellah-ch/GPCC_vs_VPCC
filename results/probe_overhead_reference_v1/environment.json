@@ -1,0 +1,44 @@
+{
+  "hostname": "abdellah",
+  "kernel": "7.0.0-43-generic",
+  "machine": "x86_64",
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "cpu_vendor": "amd",
+  "cpu_model": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "logical_cpus": 12,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "machine_state": {
+    "governors": [
+      "performance"
+    ],
+    "boost": "enabled",
+    "epp": [
+      "performance"
+    ],
+    "platform_profile": null,
+    "ac_online": true,
+    "battery_status": "Charging",
+    "load1": 0.10302734375,
+    "busy_cores_1s": 0.03999999999999959,
+    "max_temp_c": 51.5
+  },
+  "ecopcc_version": "1.0.0",
+  "codecs": {
+    "gpcc": {
+      "implementation": "TMC13",
+      "declared_version": "release-v23.0-rc2",
+      "git_commit": "a3d15c5e73bae20fbe2ec79be60994038a66dc8d",
+      "git_describe": "release-v23.0-rc2"
+    },
+    "vpcc": {
+      "implementation": "TMC2",
+      "declared_version": "release-v25.0",
+      "git_commit": "d47e6ce879206b8a7881ecabce9e1ad2e8254a38",
+      "git_describe": "release-v25.0"
+    }
+  }
+}

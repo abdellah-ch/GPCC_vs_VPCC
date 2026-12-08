@@ -1,0 +1,4 @@
+**********GEOMETRY_SMOOTHING_ESEI***********
+SEI66MD5 = 22bb19c16d6587357ec7dab3c4a39593
+AtlasFrameIndex = 0
+HLSMD5 = 804a44a59e921e7c73a94a34bcebccfe
