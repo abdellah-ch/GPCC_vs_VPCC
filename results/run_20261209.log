@@ -1,0 +1,274 @@
+ERROR: no readable energy counter: energy would be recorded as UNAVAILABLE. After every reboot run scripts/setup_energy_permissions.sh (or once with --persist), then `ecopcc detect-energy` (set energy.require_energy: false to run time-only on purpose)
+fix the errors above (or use --skip-validation at your own risk)
+ERROR: no readable energy counter: energy would be recorded as UNAVAILABLE. After every reboot run scripts/setup_energy_permissions.sh (or once with --persist), then `ecopcc detect-energy` (set energy.require_energy: false to run time-only on purpose)
+fix the errors above (or use --skip-validation at your own risk)
+/home/abdellahchotta/EcoPCC-Bench/.venv/lib/python3.14/site-packages/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+results -> /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1
+[preflight] waiting: 0.31 CPU cores busy during the 1 s check > 0.3 (background activity)
+[idle] start: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=5.30 W (sd 1.78)
+[warmup] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_1|full|r2
+[preflight] waiting: 1.98 CPU cores busy during the 1 s check > 0.3 (background activity)
+[1/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_1|full|r2
+[2/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_6|full|r1
+[3/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_16|full|r2
+[4/228] gpcc|8iVFBv2|soldier_0690|gswp_base|full|r0
+[5/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_0|full|r0
+[6/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_2|full|r1
+[7/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_4|full|r2
+[8/228] gpcc|8iVFBv2|longdress_1300|gswp_base|full|r1
+[9/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_4|full|r1
+[10/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_8|full|r1
+[11/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtSubnodePredictionEnabled_0|full|r2
+[12/228] gpcc|8iVFBv2|soldier_0690|gswp_base|full|r1
+[13/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r1
+[14/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_2|full|r1
+[15/228] gpcc|8iVFBv2|longdress_1300|gswp_bitwiseOccupancyCoding_0|full|r0
+[16/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_4|full|r0
+[17/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_2|full|r0
+[18/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_2|full|r1
+[19/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_0|full|r2
+[20/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_4|full|r0
+[idle] after_chain_20: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.83 W (sd 0.04)
+[21/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_0|full|r0
+[22/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_500|full|r1
+[23/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_1|full|r1
+[24/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_2000|full|r1
+[25/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_2|full|r0
+[26/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_0|full|r2
+[27/228] gpcc|8iVFBv2|soldier_0690|gswp_bitwiseOccupancyCoding_0|full|r1
+[28/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_4|full|r0
+[29/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_2|full|r0
+[30/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_2|full|r1
+[31/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_4|full|r2
+[32/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_2|full|r2
+[33/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_8|full|r0
+[34/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_6|full|r2
+[35/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_0|full|r0
+[36/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_2|full|r2
+[37/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_2|full|r1
+[38/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_2000|full|r0
+[39/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtSubnodePredictionEnabled_0|full|r1
+[40/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourUseDistWeightedAvgFwd_0|full|r2
+[idle] after_chain_40: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.82 W (sd 0.03)
+[41/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_2|full|r2
+[42/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_2|full|r2
+[43/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_10000|full|r1
+[44/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_4|full|r2
+[45/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_4|full|r1
+[46/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_0|full|r1
+[47/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r2
+[48/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r0
+[49/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_4|full|r2
+[50/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_2|full|r2
+[51/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_2|full|r2
+[52/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_200000|full|r2
+[53/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourUseDistWeightedAvgFwd_0|full|r1
+[54/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_0|full|r1
+[55/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_2|full|r0
+[56/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_2|full|r0
+[57/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_4|full|r1
+[58/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_2|full|r2
+[59/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_1|full|r0
+[60/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionEnabled_0|full|r2
+[idle] after_chain_60: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.88 W (sd 0.09)
+[61/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_2|full|r2
+[62/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_2000|full|r0
+[63/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionEnabled_0|full|r1
+[64/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourUseDistWeightedAvgFwd_0|full|r1
+[65/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_8|full|r0
+[66/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_0|full|r2
+[67/228] gpcc|8iVFBv2|longdress_1300|gswp_base|full|r0
+[68/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_2|full|r0
+[69/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_2|full|r0
+[70/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_3|full|r1
+[71/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_2|full|r2
+[72/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionEnabled_0|full|r2
+[73/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_10|full|r1
+[74/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtSubnodePredictionEnabled_0|full|r0
+[75/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_12|full|r1
+[76/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_200000|full|r0
+[77/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_0|full|r1
+[78/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_0|full|r0
+[79/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_16|full|r0
+[80/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_4|full|r0
+[idle] after_chain_80: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.79 W (sd 0.04)
+[81/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_2|full|r0
+[82/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_4|full|r2
+[83/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_4|full|r0
+[84/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_10000|full|r2
+[85/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_6|full|r0
+[86/228] gpcc|8iVFBv2|soldier_0690|gswp_adjacentChildContextualization_0|full|r0
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__soldier_0690__gswp_adjacentChildContextualization_0__full__r0/encode.log)
+[87/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_2|full|r0
+[88/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_4|full|r1
+[89/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_4|full|r0
+[90/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_0|full|r2
+[91/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_6|full|r2
+[92/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_200000|full|r0
+[93/228] gpcc|8iVFBv2|longdress_1300|gswp_base|full|r2
+[94/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_24|full|r1
+[95/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_4|full|r2
+[96/228] gpcc|8iVFBv2|longdress_1300|gswp_bitwiseOccupancyCoding_0|full|r2
+[97/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_2|full|r1
+[98/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_10000|full|r2
+[99/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_2|full|r2
+[100/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_10000|full|r0
+[idle] after_chain_100: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.86 W (sd 0.09)
+[101/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_0|full|r1
+[102/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourUseDistWeightedAvgFwd_0|full|r2
+[103/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_10|full|r1
+[104/228] gpcc|8iVFBv2|longdress_1300|gswp_bitwiseOccupancyCoding_0|full|r1
+[105/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_3|full|r2
+[106/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_2|full|r0
+[107/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_24|full|r2
+[108/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_4|full|r0
+[109/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_0|full|r0
+[110/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_2|full|r0
+[111/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_2|full|r0
+[112/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_2|full|r1
+[113/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtSubnodePredictionEnabled_0|full|r1
+[114/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_4|full|r2
+[115/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_2|full|r1
+[116/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_2|full|r2
+[117/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_10|full|r2
+[118/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_10|full|r0
+[119/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_0|full|r1
+[120/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_4|full|r2
+[idle] after_chain_120: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.80 W (sd 0.04)
+[121/228] gpcc|8iVFBv2|soldier_0690|gswp_adjacentChildContextualization_0|full|r2
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__soldier_0690__gswp_adjacentChildContextualization_0__full__r2/encode.log)
+[122/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_4|full|r2
+[123/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_6|full|r0
+[124/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_4|full|r1
+[125/228] gpcc|8iVFBv2|longdress_1300|gswp_adjacentChildContextualization_0|full|r0
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__longdress_1300__gswp_adjacentChildContextualization_0__full__r0/encode.log)
+[126/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_16|full|r2
+[127/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_4|full|r0
+[128/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_4|full|r1
+[129/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_24|full|r2
+[130/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_4|full|r2
+[131/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_10|full|r0
+[132/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_10000|full|r1
+[133/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_4|full|r0
+[134/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionEnabled_0|full|r0
+[135/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_3|full|r0
+[136/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_4|full|r2
+[137/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_6|full|r1
+[138/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_2|full|r2
+[139/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_24|full|r0
+[140/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_16|full|r1
+[idle] after_chain_140: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.88 W (sd 0.08)
+[141/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_4|full|r0
+[142/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_2000|full|r2
+[143/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourUseDistWeightedAvgFwd_0|full|r0
+[144/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_10000|full|r0
+[145/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold0_4|full|r0
+[146/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_4|full|r2
+[147/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_2000|full|r1
+[148/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_2|full|r1
+[149/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_0|full|r0
+[150/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_3|full|r0
+[151/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_1|full|r0
+[152/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_500|full|r2
+[153/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r1
+[154/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_0|full|r0
+[155/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r2
+[156/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_4|full|r1
+[157/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_6|full|r0
+[158/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_2000|full|r2
+[159/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_500|full|r1
+[160/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_8|full|r1
+[idle] after_chain_160: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.81 W (sd 0.03)
+[161/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_2|full|r1
+[162/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_2|full|r0
+[163/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_0|full|r2
+[164/228] gpcc|8iVFBv2|soldier_0690|gswp_base|full|r2
+[165/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_4|full|r0
+[166/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold1_2|full|r1
+[167/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_12|full|r1
+[168/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_2|full|r1
+[169/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_200000|full|r1
+[170/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_12|full|r0
+[171/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtSubnodePredictionEnabled_0|full|r2
+[172/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourUseDistWeightedAvgFwd_0|full|r0
+[173/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_6|full|r1
+[174/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_24|full|r0
+[175/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_500|full|r0
+[176/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_4|full|r1
+[177/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_200000|full|r1
+[178/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_2|full|r0
+[179/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_6|full|r1
+[180/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionSearchRange_200000|full|r2
+[idle] after_chain_180: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.81 W (sd 0.03)
+[181/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_24|full|r1
+[182/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourSearchRange_2|full|r0
+[183/228] gpcc|8iVFBv2|longdress_1300|gswp_adjacentChildContextualization_0|full|r2
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__longdress_1300__gswp_adjacentChildContextualization_0__full__r2/encode.log)
+[184/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_2|full|r0
+[185/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_6|full|r2
+[186/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtSubnodePredictionEnabled_0|full|r0
+[187/228] gpcc|8iVFBv2|longdress_1300|gswp_neighbourAvailBoundaryLog2_2|full|r1
+[188/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionEnabled_0|full|r0
+[189/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_8|full|r2
+[190/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionThreshold0_0|full|r1
+[191/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_1|full|r2
+[192/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_12|full|r2
+[193/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_2|full|r1
+[194/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0|full|r0
+[195/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_2|full|r2
+[196/228] gpcc|8iVFBv2|longdress_1300|gswp_inferredDirectCodingMode_0|full|r0
+[197/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_500|full|r0
+[198/228] gpcc|8iVFBv2|soldier_0690|gswp_bitwiseOccupancyCoding_0|full|r0
+[199/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionThreshold1_10|full|r2
+[200/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_6|full|r0
+[idle] after_chain_200: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.82 W (sd 0.02)
+[201/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_12|full|r2
+[202/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_0|full|r2
+[203/228] gpcc|8iVFBv2|soldier_0690|gswp_adjacentChildContextualization_0|full|r1
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__soldier_0690__gswp_adjacentChildContextualization_0__full__r1/encode.log)
+[204/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_3|full|r1
+[205/228] gpcc|8iVFBv2|soldier_0690|gswp_rahtPredictionEnabled_0|full|r1
+[206/228] gpcc|8iVFBv2|soldier_0690|gswp_inferredDirectCodingMode_3|full|r2
+[207/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourSearchRange_4|full|r1
+[208/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursBwd_4|full|r1
+[209/228] gpcc|8iVFBv2|longdress_1300|gswp_adjacentChildContextualization_0|full|r1
+   FAILED: encoder failed rc=-11 (see /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/logs/gpcc__8iVFBv2__longdress_1300__gswp_adjacentChildContextualization_0__full__r1/encode.log)
+[210/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_2|full|r2
+[211/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_16|full|r0
+[212/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_2|full|r2
+[213/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_2|full|r1
+[214/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_4|full|r1
+[215/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_0|full|r2
+[216/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_8|full|r2
+[217/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_0|full|r1
+[218/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursFwd_16|full|r1
+[219/228] gpcc|8iVFBv2|longdress_1300|gswp_rahtPredictionSearchRange_500|full|r2
+[220/228] gpcc|8iVFBv2|longdress_1300|gswp_recolourNumNeighboursBwd_2|full|r1
+[idle] after_chain_220: measuring idle power for 20s - do not touch the machine
+[idle] powercap:package-0=2.82 W (sd 0.03)
+[221/228] gpcc|8iVFBv2|soldier_0690|gswp_bitwiseOccupancyCoding_0|full|r2
+[222/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_12|full|r0
+[223/228] gpcc|8iVFBv2|soldier_0690|gswp_intra_pred_max_node_size_log2_2|full|r2
+[224/228] gpcc|8iVFBv2|soldier_0690|gswp_maxNumQtBtBeforeOt_0|full|r1
+[225/228] gpcc|8iVFBv2|longdress_1300|gswp_maxNumQtBtBeforeOt_0|full|r2
+[226/228] gpcc|8iVFBv2|longdress_1300|gswp_intra_pred_max_node_size_log2_4|full|r1
+[227/228] gpcc|8iVFBv2|soldier_0690|gswp_recolourNumNeighboursFwd_1|full|r1
+[228/228] gpcc|8iVFBv2|soldier_0690|gswp_neighbourAvailBoundaryLog2_6|full|r2
+[idle] end: measuring idle power for 60s - do not touch the machine
+[idle] powercap:package-0=2.82 W (sd 0.05)
+[done] {'ok': 222, 'failed': 6, 'skipped_already_done': 0, 'dir': '/home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1'}
+tables -> /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/tables
+figures -> 39 files
+report -> /home/abdellahchotta/EcoPCC-Bench/results/gpcc_sweep_v1/report.md

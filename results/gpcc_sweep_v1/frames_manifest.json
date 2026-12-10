@@ -1,0 +1,22 @@
+[
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "longdress",
+    "frame": 1300,
+    "path": "/home/abdellahchotta/ecopcc/data/longdress_vox10_1300.ply",
+    "frame_id": "longdress_1300",
+    "original_points": 857966,
+    "bytes": 19408770,
+    "sha256": "da32b3ee5e3c3d83407c31a75acc08c22ed137ece83339d056547c41a266b001"
+  },
+  {
+    "dataset": "8iVFBv2",
+    "sequence": "soldier",
+    "frame": 690,
+    "path": "/home/abdellahchotta/ecopcc/data/8iVFBv2/soldier/Ply/soldier_vox10_0690.ply",
+    "frame_id": "soldier_0690",
+    "original_points": 1089091,
+    "bytes": 24274354,
+    "sha256": "873b9e187d10314501daa041b52fbf1b1355db6974f40f9eb5d4da47ebfcd1a6"
+  }
+]

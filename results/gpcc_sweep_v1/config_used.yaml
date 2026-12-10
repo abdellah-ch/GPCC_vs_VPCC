@@ -1,0 +1,891 @@
+datasets:
+  8iVFBv2:
+    description: 8i Voxelized Full Bodies v2 (JPEG Pleno database / MPEG PCC CTC),
+      10-bit voxels, RGB, 30 fps
+    root: ~/ecopcc/data/8iVFBv2
+    attribute: rgb
+    geometry_bitdepth: 10
+    frame_rate: 30
+    codecs:
+    - gpcc
+    - vpcc
+    sequences:
+      longdress:
+        path_pattern: longdress/Ply/longdress_vox10_{frame:04d}.ply
+        files:
+          1300: ~/ecopcc/data/longdress_vox10_1300.ply
+        frame_range:
+        - 1051
+        - 1350
+        ctc_frame: 1300
+        gpcc_cfg_name: longdress_vox10_1300
+        vpcc_sequence_cfg: sequence/longdress_vox10.cfg
+        geometry_peak: 1023
+      soldier:
+        path_pattern: soldier/Ply/soldier_vox10_{frame:04d}.ply
+        frame_range:
+        - 536
+        - 835
+        ctc_frame: 690
+        gpcc_cfg_name: soldier_vox10_0690
+        vpcc_sequence_cfg: sequence/soldier_vox10.cfg
+        geometry_peak: 1023
+      loot:
+        path_pattern: loot/Ply/loot_vox10_{frame:04d}.ply
+        frame_range:
+        - 1000
+        - 1299
+        ctc_frame: 1200
+        gpcc_cfg_name: loot_vox10_1200
+        vpcc_sequence_cfg: sequence/loot_vox10.cfg
+        geometry_peak: 1023
+      redandblack:
+        path_pattern: redandblack/Ply/redandblack_vox10_{frame:04d}.ply
+        frame_range:
+        - 1450
+        - 1749
+        ctc_frame: 1550
+        gpcc_cfg_name: redandblack_vox10_1550
+        vpcc_sequence_cfg: sequence/redandblack_vox10.cfg
+        geometry_peak: 1023
+  kitti_sample:
+    description: KITTI-style LiDAR scans (.bin), user-provided sample frames
+    root: ~/ecopcc/data/kitti/velodyne_points/data
+    attribute: reflectance
+    attribute_peak: 65535
+    geometry_bitdepth: 18
+    frame_rate: 10
+    codecs:
+    - gpcc
+    sequences:
+      drive_sample:
+        path_pattern: '{frame:010d}.bin'
+        frame_range:
+        - 0
+        - 107
+        voxel_step_m: 0.001
+        prep_xyz_type: int
+        gpcc_cfg_name: ford_01_q1mm
+        geometry_peak: 30000
+_sources:
+- /home/abdellahchotta/EcoPCC-Bench/configs/quality.yaml
+- /home/abdellahchotta/EcoPCC-Bench/configs/experiments/11_gpcc_sweep.yaml
+gpcc:
+  name: G-PCC
+  implementation: TMC13+probes
+  version: release-v23.0-rc2
+  source_dir: ~/ecopcc/mpeg-pcc-tmc13-probes
+  executable: '{source_dir}/build/tmc3/tmc3'
+  cfg_root: ~/ecopcc/mpeg-pcc-tmc13/cfg
+  decoder_extra_args:
+  - --outputBinaryPly=0
+  differential:
+    enabled: false
+    geometry_only_encoder_args:
+    - --disableAttributeCoding=1
+  log_patterns:
+    encode:
+      geometry_bytes: positions bitstream size (\d+) B
+      attribute_bytes: (?:colors|reflectances) bitstream size (\d+) B
+      geometry_time_s: 'positions processing time \(user\): ([\d.]+) s'
+      attribute_time_s: '(?:colors|reflectances) processing time \(user\): ([\d.]+)
+        s'
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_s: 'Processing time \(user\): ([\d.]+) s'
+    decode:
+      geometry_time_s: 'positions processing time \(user\): ([\d.]+) s'
+      attribute_time_s: '(?:colors|reflectances) processing time \(user\): ([\d.]+)
+        s'
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_s: 'Processing time \(user\): ([\d.]+) s'
+  operating_points:
+    lossygeom_raht_r01:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 1
+    lossygeom_raht_r02:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 2
+    lossygeom_raht_r03:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 3
+    lossygeom_raht_r04:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 4
+    lossygeom_raht_r05:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 5
+    lossygeom_raht_r06:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy
+      family: lossygeom_raht
+      rate_index: 6
+    raht_r01:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 1
+      qp: 51
+    raht_r02:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 2
+      qp: 46
+    raht_r03:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 3
+      qp: 40
+    raht_r04:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 4
+      qp: 34
+    raht_r05:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 5
+      qp: 28
+    raht_r06:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: raht
+      rate_index: 6
+      qp: 22
+    raht_nopred_r01:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 1
+      qp: 51
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r02:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 2
+      qp: 46
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r03:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 3
+      qp: 40
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r04:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 4
+      qp: 34
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r05:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 5
+      qp: 28
+      extra_args:
+      - --rahtPredictionEnabled=0
+    raht_nopred_r06:
+      cfg: octree-raht/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: raht_nopred
+      rate_index: 6
+      qp: 22
+      extra_args:
+      - --rahtPredictionEnabled=0
+    lifting_r01:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r01
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 1
+      qp: 51
+    lifting_r02:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r02
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 2
+      qp: 46
+    lifting_r03:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r03
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 3
+      qp: 40
+    lifting_r04:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 4
+      qp: 34
+    lifting_r05:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r05
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 5
+      qp: 28
+    lifting_r06:
+      cfg: octree-predlift/lossless-geom-lossy-attrs/{gpcc_cfg_name}/r06
+      kind: lossy_attributes_only
+      family: lifting
+      rate_index: 6
+      qp: 22
+    lossless:
+      cfg: octree-predlift/lossless-geom-lossless-attrs/{gpcc_cfg_name}
+      kind: lossless
+      family: lossless
+    gswp_base:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      sweeps:
+        recolourNumNeighboursFwd: 8
+        recolourNumNeighboursBwd: 1
+        recolourSearchRange: 1
+        recolourUseDistWeightedAvgFwd: 1
+        recolourSkipAvgIfIdenticalSourcePointPresentFwd: 1
+        neighbourAvailBoundaryLog2: 8
+        intra_pred_max_node_size_log2: 6
+        maxNumQtBtBeforeOt: 4
+        inferredDirectCodingMode: 1
+        adjacentChildContextualization: 1
+        bitwiseOccupancyCoding: 1
+        rahtPredictionSearchRange: 50000
+        rahtPredictionEnabled: 1
+        rahtSubnodePredictionEnabled: 1
+        rahtPredictionThreshold0: 2
+        rahtPredictionThreshold1: 6
+    gswp_recolourNumNeighboursFwd_1:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=1
+      sweeps:
+        recolourNumNeighboursFwd: 1
+    gswp_recolourNumNeighboursFwd_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=2
+      sweeps:
+        recolourNumNeighboursFwd: 2
+    gswp_recolourNumNeighboursFwd_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=4
+      sweeps:
+        recolourNumNeighboursFwd: 4
+    gswp_recolourNumNeighboursFwd_12:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=12
+      sweeps:
+        recolourNumNeighboursFwd: 12
+    gswp_recolourNumNeighboursFwd_16:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=16
+      sweeps:
+        recolourNumNeighboursFwd: 16
+    gswp_recolourNumNeighboursFwd_24:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursFwd=24
+      sweeps:
+        recolourNumNeighboursFwd: 24
+    gswp_recolourNumNeighboursBwd_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursBwd=2
+      sweeps:
+        recolourNumNeighboursBwd: 2
+    gswp_recolourNumNeighboursBwd_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursBwd=4
+      sweeps:
+        recolourNumNeighboursBwd: 4
+    gswp_recolourNumNeighboursBwd_8:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourNumNeighboursBwd=8
+      sweeps:
+        recolourNumNeighboursBwd: 8
+    gswp_recolourSearchRange_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourSearchRange=2
+      sweeps:
+        recolourSearchRange: 2
+    gswp_recolourSearchRange_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourSearchRange=4
+      sweeps:
+        recolourSearchRange: 4
+    gswp_recolourUseDistWeightedAvgFwd_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourUseDistWeightedAvgFwd=0
+      sweeps:
+        recolourUseDistWeightedAvgFwd: 0
+    gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --recolourSkipAvgIfIdenticalSourcePointPresentFwd=0
+      sweeps:
+        recolourSkipAvgIfIdenticalSourcePointPresentFwd: 0
+    gswp_neighbourAvailBoundaryLog2_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        neighbourAvailBoundaryLog2: 2
+      sweeps:
+        neighbourAvailBoundaryLog2: 2
+    gswp_neighbourAvailBoundaryLog2_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        neighbourAvailBoundaryLog2: 4
+      sweeps:
+        neighbourAvailBoundaryLog2: 4
+    gswp_neighbourAvailBoundaryLog2_6:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        neighbourAvailBoundaryLog2: 6
+      sweeps:
+        neighbourAvailBoundaryLog2: 6
+    gswp_intra_pred_max_node_size_log2_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        intra_pred_max_node_size_log2: 0
+      sweeps:
+        intra_pred_max_node_size_log2: 0
+    gswp_intra_pred_max_node_size_log2_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        intra_pred_max_node_size_log2: 2
+      sweeps:
+        intra_pred_max_node_size_log2: 2
+    gswp_intra_pred_max_node_size_log2_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        intra_pred_max_node_size_log2: 4
+      sweeps:
+        intra_pred_max_node_size_log2: 4
+    gswp_maxNumQtBtBeforeOt_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        maxNumQtBtBeforeOt: 0
+      sweeps:
+        maxNumQtBtBeforeOt: 0
+    gswp_maxNumQtBtBeforeOt_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        maxNumQtBtBeforeOt: 2
+      sweeps:
+        maxNumQtBtBeforeOt: 2
+    gswp_maxNumQtBtBeforeOt_6:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        maxNumQtBtBeforeOt: 6
+      sweeps:
+        maxNumQtBtBeforeOt: 6
+    gswp_inferredDirectCodingMode_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --inferredDirectCodingMode=0
+      sweeps:
+        inferredDirectCodingMode: 0
+    gswp_inferredDirectCodingMode_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --inferredDirectCodingMode=2
+      sweeps:
+        inferredDirectCodingMode: 2
+    gswp_inferredDirectCodingMode_3:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --inferredDirectCodingMode=3
+      sweeps:
+        inferredDirectCodingMode: 3
+    gswp_adjacentChildContextualization_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --adjacentChildContextualization=0
+      sweeps:
+        adjacentChildContextualization: 0
+    gswp_bitwiseOccupancyCoding_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --bitwiseOccupancyCoding=0
+      sweeps:
+        bitwiseOccupancyCoding: 0
+    gswp_rahtPredictionSearchRange_500:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        rahtPredictionSearchRange: 500
+      sweeps:
+        rahtPredictionSearchRange: 500
+    gswp_rahtPredictionSearchRange_2000:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        rahtPredictionSearchRange: 2000
+      sweeps:
+        rahtPredictionSearchRange: 2000
+    gswp_rahtPredictionSearchRange_10000:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        rahtPredictionSearchRange: 10000
+      sweeps:
+        rahtPredictionSearchRange: 10000
+    gswp_rahtPredictionSearchRange_200000:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+        rahtPredictionSearchRange: 200000
+      sweeps:
+        rahtPredictionSearchRange: 200000
+    gswp_rahtPredictionEnabled_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtPredictionEnabled=0
+      sweeps:
+        rahtPredictionEnabled: 0
+    gswp_rahtSubnodePredictionEnabled_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtSubnodePredictionEnabled=0
+      sweeps:
+        rahtSubnodePredictionEnabled: 0
+    gswp_rahtPredictionThreshold0_0:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtPredictionThreshold0=0
+      sweeps:
+        rahtPredictionThreshold0: 0
+    gswp_rahtPredictionThreshold0_4:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtPredictionThreshold0=4
+      sweeps:
+        rahtPredictionThreshold0: 4
+    gswp_rahtPredictionThreshold1_2:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtPredictionThreshold1=2
+      sweeps:
+        rahtPredictionThreshold1: 2
+    gswp_rahtPredictionThreshold1_10:
+      cfg: octree-raht/lossy-geom-lossy-attrs/{gpcc_cfg_name}/r04
+      kind: lossy
+      family: gswp
+      cfg_edits:
+        positionQuantizationScale: 0.75
+        qp: 34
+      extra_args:
+      - --rahtPredictionThreshold1=10
+      sweeps:
+        rahtPredictionThreshold1: 10
+vpcc:
+  name: V-PCC
+  implementation: TMC2
+  version: release-v25.0
+  source_dir: ~/ecopcc/mpeg-pcc-tmc2
+  encoder: '{source_dir}/bin/PccAppEncoder'
+  decoder: '{source_dir}/bin/PccAppDecoder'
+  cfg_root: '{source_dir}/cfg'
+  common_cfg: common/ctc-common.cfg
+  threads: 1
+  encoder_extra_args:
+  - --computeMetrics=0
+  - --computeChecksum=0
+  decoder_extra_args:
+  - --inverseColorSpaceConversionConfig={cfg_root}/hdrconvert/yuv420torgb444.cfg
+  - --computeMetrics=0
+  - --computeChecksum=0
+  differential:
+    enabled: false
+    geometry_only_encoder_args:
+    - --noAttributes=1
+  log_patterns:
+    encode:
+      geometry_video_bytes: 'sizeGeometryVideo: (\d+)'
+      attribute_video_bytes: attribute video ->(\d+) B
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_self_s: 'Processing time \(user\.self\): ([\d.]+) s'
+      peak_memory_kb: 'Peak memory: (\d+) KB'
+    decode:
+      processing_time_wall_s: 'Processing time \(wall\): ([\d.]+) s'
+      processing_time_user_self_s: 'Processing time \(user\.self\): ([\d.]+) s'
+      peak_memory_kb: 'Peak memory: (\d+) KB'
+  operating_points:
+    ai_r1:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r1.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 1
+    ai_r2:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r2.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 2
+    ai_r3:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 3
+    ai_r4:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r4.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 4
+    ai_r5:
+      condition: condition/ctc-all-intra.cfg
+      rate: rate/ctc-r5.cfg
+      frame_count: 1
+      kind: lossy
+      family: ai
+      rate_index: 5
+    ra32_r1:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r1.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 1
+    ra32_r2:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r2.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 2
+    ra32_r3:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r3.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 3
+    ra32_r4:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r4.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 4
+    ra32_r5:
+      enabled: false
+      condition: condition/ctc-random-access.cfg
+      rate: rate/ctc-r5.cfg
+      frame_count: 32
+      kind: lossy
+      family: ra32
+      rate_index: 5
+    lossless:
+      condition: condition/ctc-all-intra-lossless-geometry-attribute.cfg
+      rate: null
+      frame_count: 1
+      kind: lossless
+      family: lossless
+energy:
+  backend: auto
+  require_energy: true
+  powercap_root: /sys/class/powercap
+  hwmon_root: /sys/class/hwmon
+  power_supply_root: /sys/class/power_supply
+  vendor_override: null
+  exclude_reliability:
+  - unreliable
+  include_battery: false
+  primary_domain: null
+  sampling_interval_s: 0.02
+  min_reliable_window_s: 0.2
+  save_traces: true
+  idle_baseline_s: 60
+  idle_every_n_chains: 20
+  idle_interleaved_s: 20
+  preflight:
+    governor: performance
+    require_ac: true
+    max_busy_cores: 0.3
+    max_temp_c: 80
+    on_fail: wait
+    wait_s: 30
+    max_wait_s: 600
+quality:
+  enabled: true
+  metrics:
+  - d1
+  - d2
+  - color
+  k_normals: 12
+  pc_error:
+    enabled: false
+    executable: ${ECOPCC_HOME}/external/bin/pc_error
+    mse_space: 1
+    threads: 1
+    normals: estimated
+    extra_args: []
+    patterns: {}
+results_dir: ${ECOPCC_HOME}/results
+experiment:
+  id: gpcc_sweep_v1
+  description: 'G-PCC one-factor-at-a-time sweep around CTC r04 (octree + RAHT): recolouring,
+    octree geometry and RAHT parameters, stage probes, boost OFF.'
+  codecs:
+  - gpcc
+  frames:
+  - dataset: 8iVFBv2
+    sequence: longdress
+    strategy: ctc
+  - dataset: 8iVFBv2
+    sequence: soldier
+    strategy: ctc
+  operating_points:
+    gpcc:
+    - gswp_base
+    - gswp_recolourNumNeighboursFwd_1
+    - gswp_recolourNumNeighboursFwd_2
+    - gswp_recolourNumNeighboursFwd_4
+    - gswp_recolourNumNeighboursFwd_12
+    - gswp_recolourNumNeighboursFwd_16
+    - gswp_recolourNumNeighboursFwd_24
+    - gswp_recolourNumNeighboursBwd_2
+    - gswp_recolourNumNeighboursBwd_4
+    - gswp_recolourNumNeighboursBwd_8
+    - gswp_recolourSearchRange_2
+    - gswp_recolourSearchRange_4
+    - gswp_recolourUseDistWeightedAvgFwd_0
+    - gswp_recolourSkipAvgIfIdenticalSourcePointPresentFwd_0
+    - gswp_neighbourAvailBoundaryLog2_2
+    - gswp_neighbourAvailBoundaryLog2_4
+    - gswp_neighbourAvailBoundaryLog2_6
+    - gswp_intra_pred_max_node_size_log2_0
+    - gswp_intra_pred_max_node_size_log2_2
+    - gswp_intra_pred_max_node_size_log2_4
+    - gswp_maxNumQtBtBeforeOt_0
+    - gswp_maxNumQtBtBeforeOt_2
+    - gswp_maxNumQtBtBeforeOt_6
+    - gswp_inferredDirectCodingMode_0
+    - gswp_inferredDirectCodingMode_2
+    - gswp_inferredDirectCodingMode_3
+    - gswp_adjacentChildContextualization_0
+    - gswp_bitwiseOccupancyCoding_0
+    - gswp_rahtPredictionSearchRange_500
+    - gswp_rahtPredictionSearchRange_2000
+    - gswp_rahtPredictionSearchRange_10000
+    - gswp_rahtPredictionSearchRange_200000
+    - gswp_rahtPredictionEnabled_0
+    - gswp_rahtSubnodePredictionEnabled_0
+    - gswp_rahtPredictionThreshold0_0
+    - gswp_rahtPredictionThreshold0_4
+    - gswp_rahtPredictionThreshold1_2
+    - gswp_rahtPredictionThreshold1_10
+  repetitions: 3
+  sweep_analysis:
+    energy_metric: encode_energy_above_idle_j
+    quality_metrics:
+    - d1_psnr
+    - d2_psnr
+    - y_psnr
+    max_quality_drop_db: 1.0
+    max_bytes_increase_pct: 5.0
+    top_n_stage_comparison: 3
